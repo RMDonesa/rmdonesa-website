@@ -1,15 +1,17 @@
 <?php
+// Voucher login. POST JSON: {password} to log in, {action:"status"} to check, {action:"logout"}.
 header('Content-Type: application/json');
+header('Cache-Control: no-store');
+require_once __DIR__ . '/../../../lib/voucher_auth.php';
 
-$data = json_decode(file_get_contents("php://input"), true);
-$inputPassword = $data["password"] ?? "";
+$data = json_decode(file_get_contents('php://input'), true) ?: [];
+$action = $data['action'] ?? 'login';
 
-require_once __DIR__ . '/../../../lib/env.php';
-$correctPassword = env('VOUCHER_VIEWER_PASSWORD');
-
-if ($correctPassword !== '' && hash_equals($correctPassword, (string) $inputPassword)) {
-    echo json_encode(["success" => true]);
+if ($action === 'status') {
+    echo json_encode(['success' => voucher_logged_in()]);
+} elseif ($action === 'logout') {
+    voucher_logout();
+    echo json_encode(['success' => true]);
 } else {
-    echo json_encode(["success" => false]);
+    echo json_encode(['success' => voucher_login((string) ($data['password'] ?? ''))]);
 }
-?>

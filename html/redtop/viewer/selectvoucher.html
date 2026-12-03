@@ -306,7 +306,11 @@ let currentVoucher = '';
 
 async function loadVouchers() {
   try {
-    const res = await fetch('Vouchers.json');  
+    const res = await fetch('vouchers.php?type=regular');
+    if (res.status === 401) {
+      new bootstrap.Modal(document.getElementById("loginModal")).show();
+      return;
+    }
     if (!res.ok) throw new Error("Failed to fetch vouchers.");
     vouchers = await res.json();
     displayGroupButtons();
@@ -395,33 +399,21 @@ document.getElementById('manualInput').addEventListener('input', function() {
 });
 
 window.addEventListener("DOMContentLoaded", () => {
-  const savedPassword = localStorage.getItem("savedPassword");
+  // Older versions kept the password in the browser; remove it. Login now lives in a server session.
+  localStorage.removeItem("savedPassword");
+  const showLogin = () => new bootstrap.Modal(document.getElementById("loginModal")).show();
 
-  if (savedPassword) {
-    fetch("auth.php", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password: savedPassword })
-    })
-    .then(res => res.json())
-    .then(data => {
-      if (data.success) {
-        loadVouchers();
-      } else {
-        localStorage.removeItem("savedPassword");
-        const loginModal = new bootstrap.Modal(document.getElementById("loginModal"));
-        loginModal.show();
-      }
-    })
-    .catch(err => {
-      console.error("Auto-login error:", err);
-      const loginModal = new bootstrap.Modal(document.getElementById("loginModal"));
-      loginModal.show();
-    });
-  } else {
-    const loginModal = new bootstrap.Modal(document.getElementById("loginModal"));
-    loginModal.show();
-  }
+  fetch("auth.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "status" })
+  })
+  .then(res => res.json())
+  .then(data => data.success ? loadVouchers() : showLogin())
+  .catch(err => {
+    console.error("Session check error:", err);
+    showLogin();
+  });
 });
 
 let errorCount = 0;
@@ -453,7 +445,6 @@ function checkPassword() {
     if (data.success) {
       errorCount = 0;
       loginError.style.display = "none";
-      localStorage.setItem("savedPassword", inputValue);
       
       const loginModalEl = document.getElementById("loginModal");
       const loginModal = bootstrap.Modal.getInstance(loginModalEl) || new bootstrap.Modal(loginModalEl);

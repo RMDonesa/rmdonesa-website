@@ -1,4 +1,7 @@
 <?php
+// Login required (session from auth.php).
+require_once __DIR__ . '/../../../lib/voucher_auth.php';
+voucher_require_login();
 header('Content-Type: application/json');
 
 // Pull daily wifi codes directly from Orange Pi Flask server
