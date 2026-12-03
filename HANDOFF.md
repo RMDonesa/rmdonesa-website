@@ -1,14 +1,16 @@
 # Session Handoff
-- **Current branch:** main (after chore/remove-movies-auth merges)
+- **Current branch:** feat/voucher-login (PR to main, then /deploy-site)
 - **Last AI used:** Claude Code (Opus 5.5), 2026-12-03
 - **Completed & verified:**
-  - Site import (PR #1) and `/deploy-site` (PR #2) merged; NAS live folder is a git checkout of main, deployed with `/deploy-site`
-  - Secrets in gitignored `.env` via `lib/env.php`; TMDB token in gitignored `movies/movie/js/tmdb-config.js` (both copied to NAS)
+  - Site import, `/deploy-site` and cleanups merged (PRs #1-#4); NAS live folder is a git checkout of main
+  - Secrets in gitignored `.env` via `lib/env.php` (2 keys left: VOUCHER_VIEWER_PASSWORD, TMDB_TOKEN); TMDB token in gitignored `movies/movie/js/tmdb-config.js`
   - nginx `deny` rules block auth.json, master_keys.json, config2.js, .env, .git, movies/*.php (backups in `nginx/site-confs-backup/`)
-  - Legacy + movies login files (validate_auth/redirect/admin_generate_link.php, master_keys.json) parked in NAS `appdata/rmdonesa_web_legacy/`
-  - Full pre-git backup: `/mnt/cache_drive/backups/rmdonesa_web-20261203.tar.gz`
-- **Kept (live):** `html/redtop/viewer/auth.json` (voucher viewer login)
-- **Open (user; agent is blocked from editing .env*):** delete unused keys from `.env` (local + NAS) and `.env.example`:
-  `CHR_*`, `LAZY_ROUTER_*`, `ROUTER_API_*`, `PORTAL_ADMIN_PASS`, `TELEGRAM_*`, `MOVIES_SECRET_KEY`, `MOVIES_MASTER_KEYS`
+  - Legacy + movies login files parked in NAS `appdata/rmdonesa_web_legacy/`; full pre-git backup `/mnt/cache_drive/backups/rmdonesa_web-20261203.tar.gz`
+- **This branch (voucher login):** server-side session (`lib/voucher_auth.php`); all redtop PHP need login except
+  `manage_vouchers.php?action=consume` (Redtop MikroTik, unchanged); voucher lists via `viewer/vouchers.php`;
+  generator/template/audit pages load `redtop/auth-gate.js`; browser no longer stores the password
+- **After deploy:** add nginx deny for `/redtop/**/(Refund)Vouchers.json` + `generator/voucherprint/` on NAS (not in repo)
+- **Not verified yet:** end-to-end login in a browser; router consume after the change
 - **Known orphans:** `RMP/ovpn_form.html` (posts to removed submit_ovpn.php); legacy `RMP/voucher` viewer has no auth.json
+- **Later (ask first, touches router):** secret key on the router's consume URL
 - **Exact next step:** /grill-me
