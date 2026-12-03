@@ -603,6 +603,14 @@
       .nav-links a { margin-left: 0; margin-right: 1.25rem; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/portfolio/motion.css">
+  <link rel="stylesheet" href="viz.css">
+  <script src="/assets/portfolio/motion.js" defer></script>
+  <script src="js/hero-map.js" defer></script>
+  <script src="js/failover-sim.js" defer></script>
+  <script src="js/thermal.js" defer></script>
+  <script src="js/dc-ups.js" defer></script>
+  <script src="js/siren.js" defer></script>
 </head>
 <body>
 
@@ -622,7 +630,8 @@
   </nav>
 
   <!-- Hero Block -->
-  <header class="hero">
+  <header class="hero hero-grid">
+    <div>
     <div class="badge">General Santos City • Network Engineering &amp; Custom IoT Systems</div>
     <h1>Custom Network Engineering, IoT Systems &amp; 3D Prototyping in General Santos City.</h1>
     <p class="hero-p">
@@ -635,10 +644,12 @@
       <a href="mailto:rmdonesa@gmail.com" class="btn btn-primary">
         Direct Email
       </a>
-      <a href="mailto:rmdonesa@gmail.com" class="btn btn-outline">
-        Send an Email
+      <a href="#systems" class="btn btn-outline">
+        See the builds ↓
       </a>
     </div>
+    </div>
+    <div class="viz hero-map reveal" id="hero-map"></div>
   </header>
 
   <!-- Core Competencies -->
@@ -647,7 +658,7 @@
       <h2>MikroTik RouterOS Tuning, Custom Dashboards &amp; Edge Services</h2>
       <p>I build modular solutions around your existing equipment or design end-to-end controllers from scratch.</p>
     </div>
-    <div class="domain-grid">
+    <div class="domain-grid reveal-stagger">
       <div class="domain-card">
         <h3>MikroTik Network Tuning &amp; Hotspots</h3>
         <p>Eliminate bufferbloat and latency spikes under heavy traffic using advanced Queue Trees (CAKE / FQ-CoDel). Tailor captive hotspot portals with voucher systems (JuanFi or custom login flows) for commercial venues, cafes, and multi-tenant boarding facilities in Mindanao.</p>
@@ -673,7 +684,7 @@
       <h2>Tailored IoT Automation &amp; Embedded Hardware Engineering</h2>
       <p>My builds aren't one-size-fits-all. Here are real-world architectures I can build and deploy for your facility:</p>
     </div>
-    <div class="custom-solutions-grid">
+    <div class="custom-solutions-grid reveal-stagger">
       <div class="solution-card">
         <h3>🖧 1-Click Router &amp; Server Dashboards</h3>
         <p>A unified interface for network operations. Execute custom RouterOS scripts (clean cache, reboot with parameters, force ISP line changes, or wipe dynamic host leases) with one click, paired with automated off-site config backups.</p>
@@ -716,7 +727,7 @@
     </div>
 
     <!-- Demonstration 1 -->
-    <article class="project-card">
+    <article class="project-card reveal" id="build-failover">
       <div class="project-header">
         <div class="project-tags">MIKROTIK • QUEUES • HOTSPOTS • ZERO-IDLE FAILOVER</div>
         <div class="project-title">Autonomous Multi-WAN Failover &amp; Hotspot Profile Throttling</div>
@@ -738,6 +749,8 @@
           <p><strong>The Practical Need:</strong> Backup cellular connections burn money and electricity if left running 24/7, while heavy users can quickly saturate an emergency backup link.</p>
           <p><strong>The Implemented Solution:</strong> The router pings target anchors continuously. On line failure, it signals a local relay to boot the backup modem, re-routes traffic, and automatically swaps hotspot guest profiles to lightweight tiers to conserve data until primary fiber returns.</p>
         </div>
+        <div class="viz" id="failover-sim"></div>
+        <p class="build-aside">Why I built it: a 5G modem left on all day "just in case" wastes power and data. Now it stays off until the fiber actually drops.</p>
         <div class="project-desc">
           Demonstrates advanced RouterOS Netwatch scripting, interface byte metering, and dynamic hotspot profile switching.
         </div>
@@ -767,7 +780,7 @@
     </article>
 
     <!-- Demonstration 2 -->
-    <article class="project-card">
+    <article class="project-card reveal" id="build-cooling">
       <div class="project-header">
         <div class="project-tags">CUSTOM DASHBOARD • GOODWE REST API • LOCAL TUYA • CHART.JS</div>
         <div class="project-title">Custom Unified Equipment Dashboard &amp; Automated Active Cooling</div>
@@ -789,6 +802,8 @@
           <p><strong>The Practical Need:</strong> High-value equipment (inverters, server racks, solar gear) often comes with scattered mobile apps, cloud delays, and overheating risks during heavy midday operation.</p>
           <p><strong>The Implemented Solution:</strong> A self-hosted responsive control panel querying the equipment API directly. When core temperatures hit 50°C, the system commands local Wi-Fi relays to run external cooling fans over the LAN, cooling the hardware down before shutting off automatically.</p>
         </div>
+        <div class="viz" id="thermal-viz"></div>
+        <p class="build-aside">Why I built it: three apps to check one inverter, and none of them could switch on a fan. The panel reads the inverter directly and acts on its own.</p>
         <div class="project-desc">
           Demonstrates custom Flask dashboard engineering, third-party API polling (DirectSEMS), and closed-loop thermal hysteresis.
         </div>
@@ -809,7 +824,7 @@
     </article>
 
     <!-- Demonstration 3 -->
-    <article class="project-card">
+    <article class="project-card reveal" id="build-ups">
       <div class="project-header">
         <div class="project-tags">SOLID-STATE DC UPS • 24V LIFEPO4 • ZERO-DROP RELAYS</div>
         <div class="project-title">Zero-Lag Direct-DC Battery Backup for Network Racks</div>
@@ -831,6 +846,8 @@
           <p><strong>The Practical Need:</strong> Standard AC UPS equipment suffers from inverter lag, battery degradation, and noisy alarms that can still cause router reboots during voltage sags.</p>
           <p><strong>The Implemented Solution:</strong> Direct DC battery bus paralleled with mains power using ideal diodes. During brownouts or line cuts, switchover is sub-millisecond with zero reboot risk, regulated by custom charge-management logic.</p>
         </div>
+        <div class="viz" id="dcups-viz"></div>
+        <p class="build-aside">Why I built it: an AC UPS still let the router reboot on short power blinks. With the battery on the same DC bus, nothing in the rack notices a cut.</p>
         <div class="project-desc">
           Demonstrates microcontroller sensor telemetry, automated relay contactors, and inrush-protected power distribution.
         </div>
@@ -857,7 +874,7 @@
     </article>
 
     <!-- Demonstration 4 -->
-    <article class="project-card">
+    <article class="project-card reveal" id="build-siren">
       <div class="project-header">
         <div class="project-tags">EARTHQUAKE TELEMETRY • WEBHOOKS • VOICE NOTIFICATION</div>
         <div class="project-title">Sensor-Driven Emergency Siren &amp; Broadcast Announcer</div>
@@ -879,6 +896,8 @@
           <p><strong>The Practical Need:</strong> Mobile phone earthquake and emergency alerts are easily missed when phones are muted or charging in another room.</p>
           <p><strong>The Implemented Solution:</strong> Android emergency system alerts are ingested instantly via local webhooks, activating high-decibel sirens and spoken voice announcements across the facility.</p>
         </div>
+        <div class="viz" id="siren-viz"></div>
+        <p class="build-aside">Why I built it: a phone on silent in another room won't wake anyone up. A siren and a spoken alert will.</p>
         <div class="project-desc">
           Demonstrates Android emergency broadcast webhook integration, neural TTS dispatch, and offline sensor-loss fallback logic.
         </div>
@@ -904,7 +923,7 @@
       <h2>Turnkey Hardware &amp; Custom Enclosures</h2>
       <p>I design and 3D-print custom PETG housings for Single Board Computers and relays, delivering ready-to-mount appliances from my General Santos workshop.</p>
     </div>
-    <div class="hardware-grid">
+    <div class="hardware-grid reveal-stagger">
       <div class="hw-card">
         <div class="hw-badge">TURNKEY BOX</div>
         <h3>Failover Orchestrator Node</h3>
@@ -938,6 +957,32 @@
     </div>
   </section>
 
+  <!-- How a job usually goes -->
+  <section id="process">
+    <div class="section-head">
+      <h2>How a Job Usually Goes</h2>
+      <p>No sales deck. Mostly messages, a site look, and testing on my own bench first.</p>
+    </div>
+    <ol class="process reveal">
+      <li>
+        <h3>Tell me what keeps breaking</h3>
+        <p>Router model, what's plugged into what, and the thing that annoys you most. Photos of the rack help more than specs.</p>
+      </li>
+      <li>
+        <h3>Site visit or remote look</h3>
+        <p>Around GenSan, Polomolok and Koronadal I come over. Farther out, we do it over a remote session and a WireGuard tunnel.</p>
+      </li>
+      <li>
+        <h3>Built and tested here first</h3>
+        <p>Scripts, relays and enclosures run on my own setup before they touch yours, so the first install isn't the test.</p>
+      </li>
+      <li>
+        <h3>Handover you can live with</h3>
+        <p>You get the buttons, a config backup, and a short plain-English note on what each part does and how to undo it.</p>
+      </li>
+    </ol>
+  </section>
+
   <!-- Grounding FAQ -->
   <section id="faq">
     <div class="section-head">
@@ -945,27 +990,27 @@
       <p>How I approach custom automation requirements and client setups.</p>
     </div>
 
-    <div class="faq-block">
+    <div class="faq-block reveal">
       <div class="faq-q">Where are you based and do you handle on-site installations?</div>
       <div class="faq-a">I am based in General Santos City (South Cotabato, Philippines). I handle on-site networking and physical smart device integrations across Region XII / Mindanao, and remote server and network orchestrations worldwide.</div>
     </div>
 
-    <div class="faq-block">
+    <div class="faq-block reveal">
       <div class="faq-q">Can you build custom web dashboards for MikroTik routers or Linux servers?</div>
       <div class="faq-a">Yes. I build custom web interfaces that turn complex Winbox scripts (reboots, ISP switching, host clearing) into 1-click dashboard buttons, complete with real-time interface metrics, hotspot user tracking, and automated disaster recovery config backups.</div>
     </div>
 
-    <div class="faq-block">
+    <div class="faq-block reveal">
       <div class="faq-q">Do your smart home and automation setups require continuous internet?</div>
       <div class="faq-a">No. I design offline-first setups using local LAN protocols (such as Tuya Local). Your switches, relays, sensors, and automations continue working at instant local speeds without cloud delays or internet dependency.</div>
     </div>
 
-    <div class="faq-block">
+    <div class="faq-block reveal">
       <div class="faq-q">Can you build custom IoT setups for gates, cameras, or irrigation?</div>
       <div class="faq-a">Yes. I design custom controller setups using ESP32, ESP8266, or Orange Pi hardware. This includes connecting RTSP security camera feeds to live relay control buttons (lighting, alarms), driving DC solenoid gate strikes, or orchestrating automated sensor-based irrigation valves.</div>
     </div>
 
-    <div class="faq-block">
+    <div class="faq-block reveal">
       <div class="faq-q">How can we work together?</div>
       <div class="faq-a">You can hire me through Upwork for contract milestones, or message me directly via WhatsApp or email with your setup requirements.</div>
     </div>
@@ -978,7 +1023,7 @@
       <h2>General Santos City &amp; Regional On-Site Deployment</h2>
       <p>Local hardware deployment, network rack engineering, and additive manufacturing across SOCCSKSARGEN.</p>
     </div>
-    <div class="domain-grid">
+    <div class="domain-grid reveal-stagger">
       <div class="domain-card">
         <h3>📍 On-Site Engineering in GenSan</h3>
         <p>Direct on-premise rack installation, multi-WAN setup, and local network optimization across General Santos City, Polomolok, and Koronadal. Hands-on deployment for boarding houses, private offices, and hospitality venues.</p>
