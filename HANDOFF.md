@@ -1,21 +1,18 @@
 # Session Handoff
-- **Current branch:** import/site (pushed; not merged to main)
+- **Current branch:** feat/deploy-site (PR to main pending)
 - **Last AI used:** Claude Code (Opus 5.5), 2026-12-03
 - **Completed & verified:**
-  - Site imported from NAS `/mnt/cache_drive/appdata/rmdonesa_web` (html/ + movies/), media/logs/backups/runtime data excluded
-  - Secrets moved to `.env` (repo root, gitignored) via `lib/env.php`; TMDB token -> gitignored `movies/movie/js/tmdb-config.js`
-  - AGENTS.md rewritten for the website; secret re-scan of tracked files is clean
-  - nginx `deny` rules on NAS (`site-confs/default.conf`, `movies.conf`; backups in `nginx/site-confs-backup/`) block auth.json, master_keys.json, config2.js, .env, .git, movies/*.php -> 404
-  - Access logs (Aug 27-Dec 3): no one fetched the real secret files before the block
-  - Legacy removed (user-approved): RMP/voucher/{auth.json,test.php}, RMP/submit_ovpn.php, RMP/lazy/config2.js, api/senduser.php
-    -> NAS copies moved to `/mnt/cache_drive/appdata/rmdonesa_web_legacy/` (not served); removed from git
-- **Kept (live):** html/redtop/viewer/auth.json; movies master_keys.json + its PHP (blocked; movies has no PHP so this auth is inert)
-- **Not verified:** PHP changes untested (no php locally); NAS still runs the old files
-- **Open cleanups (agent can't edit .env*, user to do):**
-  - remove `CHR_*`, `LAZY_ROUTER_*`, `ROUTER_API_*`, `PORTAL_ADMIN_PASS`, `TELEGRAM_*` from `.env` and `.env.example`
-  - local `html/RMP/lazy/config2.js` (gitignored, has Telegram token) can be deleted
-  - orphans: `RMP/ovpn_form.html` posts to removed submit_ovpn.php; `RMP/voucher/auth.php` + viewer pages now have no auth.json
+  - Site import merged to main (PR #1); secrets in gitignored `.env` via `lib/env.php`; legacy files parked on NAS in `appdata/rmdonesa_web_legacy/`
+  - nginx `deny` rules block auth.json, master_keys.json, config2.js, .env, .git, movies/*.php (backups in `nginx/site-confs-backup/`)
+  - NAS live folder is now a git checkout of main (ee53fb3): read-only deploy key `/boot/config/ssh/root/rmdonesa_deploy_ed25519`, SSH alias `github-rmdonesa`
+  - `.env` + `tmdb-config.js` copied to NAS; switch verified: both domains 200, wrong-password auth.php -> `{"success":false}`, movies app loads TMDB (80 posters)
+  - Backup before switch: `/mnt/cache_drive/backups/rmdonesa_web-20261203.tar.gz`
+  - New `/deploy-site` skill (`.agents/skills/deploy-site`, linked in `.claude/skills`); AGENTS.md Deploy section updated
+- **Not verified:** `/deploy-site` not yet run end to end (first real deploy will be its test)
+- **Open cleanups (user; agent can't edit .env*):**
+  - remove `CHR_*`, `LAZY_ROUTER_*`, `ROUTER_API_*`, `PORTAL_ADMIN_PASS`, `TELEGRAM_*` from `.env` (local + NAS) and `.env.example`
+  - delete local `html/RMP/lazy/config2.js`; orphan `RMP/ovpn_form.html`; legacy `RMP/voucher` viewer has no auth.json
+  - decide fate of movies auth set (master_keys.json + PHP; inert, movies has no PHP)
 - **Exact next step:**
-  1. Optional: rotate router passwords if reused elsewhere; decide fate of movies auth set
-  2. Approve deploy plan: `git init` on NAS repo root tracking origin, place `.env` + `tmdb-config.js`; then build `/deploy-site` skill modeled on `/deploy-opi`
-  3. Merge import/site -> main, then /grill-me
+  1. Merge feat/deploy-site PR, then run `/deploy-site` once (pulls only .agents/AGENTS/HANDOFF changes: safe first test)
+  2. Then /grill-me
