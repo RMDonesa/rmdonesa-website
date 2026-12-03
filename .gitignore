@@ -1,0 +1,10 @@
+.env
+*.pem
+*.key
+*.sqlite3
+dist/
+__pycache__/
+.venv/
+node_modules/
+.DS_Store
+.claude/settings.local.json
