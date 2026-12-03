@@ -1,21 +1,29 @@
-# Session Handoff
-- **Current branch:** feat/portfolio-motion (not pushed, no PR yet; main = PRs #1-#6; NAS live = 9ac26a5)
-- **Last AI used:** Claude Code (Opus 5.5), 2026-12-03
-- **Completed & verified:**
-  - Site imported from NAS; NAS live folder (`/mnt/cache_drive/appdata/rmdonesa_web`) is a git checkout of main
-  - Deploys: `/deploy-site` (read-only deploy key `/boot/config/ssh/root/rmdonesa_deploy_ed25519`, SSH alias `github-rmdonesa`)
-  - Secrets in gitignored `.env` via `lib/env.php` (keys: VOUCHER_VIEWER_PASSWORD, TMDB_TOKEN); TMDB token also in gitignored `movies/movie/js/tmdb-config.js`
-  - nginx `deny` rules (NAS `site-confs/default.conf`, `movies.conf`; backups in `nginx/site-confs-backup/`) block .env, .git, auth.json, master_keys.json, config2.js, movies/*.php, raw voucher JSON + voucherprint/
-  - Legacy and movies login files parked in NAS `appdata/rmdonesa_web_legacy/`; pre-git backup `/mnt/cache_drive/backups/rmdonesa_web-20261203.tar.gz`
-  - Voucher login (redtop): server session, tested live: logged out -> 401/404, logged in -> lists + print batches load, one login covers viewer/generator/audit, router `consume` still works
-- **Portfolio motion (this branch):** shared `html/assets/portfolio/motion.{css,js}`; automation `viz.css` + `js/{hero-map,failover-sim,thermal,dc-ups,siren}.js`; 3d-printing `viz.css` + `js/{print-hero,materials,settings-explainer}.js`. Checked at 375px + desktop in local preview. New copy ("Why I built it", process strips, heat-test spots) needs Rey's fact check
-- **Local preview:** `.claude/launch.json` (untracked) serves html/ on :8791
-- **Current bug / blocker:** none
-- **Known issues (pre-existing, not urgent):**
-  - Generator page calls `http://10.0.100.40:5000` from the browser: blocked as mixed content on HTTPS, so "Home OPi" always shows Offline
-  - Generator calls `check_connection.php`, which doesn't exist (404)
-  - Logged-out status checks create empty session files in the container's `/tmp/redtop_sessions` (cleaned after 30 days); fix: skip session_start when no `redtop_sess` cookie
-  - Orphans: `RMP/ovpn_form.html` (posts to removed submit_ovpn.php); legacy `RMP/voucher` viewer has no auth.json
-  - Viewer JSON symlinks (`viewer/*.json -> ../generator/*.json`) are not in git: recreate if rebuilding from GitHub
-- **Later (ask first, touches router):** secret key on the router's consume URL
-- **Exact next step:** Rey reviews copy, then push feat/portfolio-motion, PR, merge, /deploy-site
+# HANDOFF
+
+- **Date:** 2026-12-03
+- **Current branch:** `fix/movies-tmdb-token` (PR #8 open, pushed; not merged or deployed)
+- **Last AI used:** Claude Code desktop, Opus 5.5
+
+## Completed & verified
+- Diagnosed the "Invalid API key" (TMDB status_code 7) error on movies.rmdonesa.com. The token (`TMDB_TOKEN`) is valid and the live site worked. The error matches requests that carry no token (a stale or missing `tmdb-config.js` cached during today's deploy, or a TMDB URL opened directly).
+- New `movies/movie/js/tmdb-guard.js`: loads `tmdb-config.js` with a cache-buster, starts `app_updated5.js` only once the token is set, and shows a red banner plus a Reload button when the config is missing or empty, or TMDB returns 401.
+- Removed the TV button. The Anime button now goes to https://reanime.cz/.
+- Tested locally (preview `movies-static`, port 8792): normal load, missing config (banner), 401 (banner), header shows only Anime with the new link.
+
+## Files modified
+- `movies/index.html`, `movies/movie/js/tmdb-guard.js` (new), `movies/movie/js/app_updated5.js`
+- `.claude/launch.json` (movies-static), `docs/CODEMAP.md`, `docs/CODEMAP.generated.md`
+
+## Not verified / risks
+- Not tested on the live site yet. Cloudflare caches JS for 4h: `app_updated5.js` is cache-busted by the guard, and `tmdb-guard.js?v=1` is new, so it is fresh. Bump `?v=` in `index.html` when the guard changes.
+- `anime.html` and `main.html` remain in the repo but are no longer linked from the header.
+- Pre-existing: the floating-button script at the bottom of `index.html` throws a TypeError (its element is commented out).
+
+## Current bug / blocker
+- None.
+
+## Exact next step
+- Merge PR #8 (https://github.com/RMDonesa/rmdonesa-website/pull/8) into `main`, run `/deploy-site`, then hard-refresh movies.rmdonesa.com and confirm posters plus the single Anime button.
+
+## Suggested model for next step
+- Sonnet 5.5 (routine merge and deploy).
