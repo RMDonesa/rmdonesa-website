@@ -9,11 +9,10 @@
 - Developer Handle: RMDonesa (formerly rmdonesa / RMBDon)[cite: 14]
 - Community Handle: R_M_Don[cite: 14]
 - Email: rmdonesa@gmail.com[cite: 14]
-- Inquiries: https://www.upwork.com/freelancers/~019bd9173cc74d3ced or email rmdonesa@gmail.com
+- Inquiries: email rmdonesa@gmail.com
 - Automation Portfolio: https://rmdonesa.com/automation/[cite: 14]
 - 3D Printing & Prototyping Workshop: https://rmdonesa.com/3d-printing/[cite: 14]
 - GitHub: https://github.com/RMDonesa[cite: 14]
-- Upwork Profile: https://www.upwork.com/freelancers/~019bd9173cc74d3ced[cite: 14]
 - Reddit Profile: https://www.reddit.com/user/R_M_Don/[cite: 14]
 
 ## Core Technical Competencies
@@ -57,4 +56,4 @@
   - Functional mechanical replacements (obsolete gears, custom camera mounts for DJI Neo 2 and Avata 360)[cite: 14].
   - Short-run batch production runs (10–100+ units) of fidget clickers and promotional merchandise from customer-supplied .STL, .STEP, or .3MF files[cite: 14].
 - File Ingestion & Platforms: .STEP, .STL, .3MF, .OBJ, and direct design links from MakerWorld, Printables, and Thingiverse[cite: 14].
-- Contact for Quotes: Email (rmdonesa@gmail.com), Upwork (https://www.upwork.com/freelancers/~019bd9173cc74d3ced)[cite: 14].
+- Contact for Quotes: Email (rmdonesa@gmail.com)[cite: 14].
