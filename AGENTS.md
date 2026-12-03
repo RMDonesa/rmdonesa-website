@@ -9,7 +9,7 @@
   - `RMP/` — hotspot/voucher tools and MikroTik scripts; `RMP/lazy/` captive-portal templates.
   - `redtop/` — voucher generator + viewer. `api/` — router/device panel endpoints.
   - `3d-printing/`, `automation/`, `dns/`, `kurifot/` — portfolio pages.
-- `movies/` — web root of movies.rmdonesa.com (static player; its PHP is not executed).
+- `movies/` — web root of movies.rmdonesa.com (static player, no PHP; old login files are in the legacy folder).
 - Legacy files removed 2026-12-03 are parked on the NAS in `appdata/rmdonesa_web_legacy/` (not served).
 - `lib/env.php` — `.env` loader; `.env` lives at repo root, outside both web roots.
 
