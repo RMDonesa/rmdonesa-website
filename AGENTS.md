@@ -10,11 +10,12 @@
   - `redtop/` — voucher generator + viewer. `api/` — router/device panel endpoints.
   - `3d-printing/`, `automation/`, `dns/`, `kurifot/` — portfolio pages.
 - `movies/` — web root of movies.rmdonesa.com (static player; its PHP is not executed).
+- Legacy files removed 2026-12-03 are parked on the NAS in `appdata/rmdonesa_web_legacy/` (not served).
 - `lib/env.php` — `.env` loader; `.env` lives at repo root, outside both web roots.
 
 ## Secrets
 - Never hardcode keys or passwords. PHP reads them with `env('KEY')` from `.env`; list every key in `.env.example`.
-- Browser JS can't read `.env`: use a gitignored `*.js` config plus a committed `*.example.js` (`tmdb-config.js`, `config2.js`).
+- Browser JS can't read `.env`: use a gitignored `*.js` config plus a committed `*.example.js` (`tmdb-config.js`).
 - Never put secrets in files under `html/` or `movies/`: everything there is downloadable.
 - Output compiled/encrypted builds to `dist/` (gitignored) so `main` stays readable.
 
@@ -22,7 +23,7 @@
 - Runtime data the PHP writes (voucher JSON, `voucherprint/`, `router_data.json`, logs) and media (`Downloads/`, `3d-printing/timelapse|gallery`, `kurifot/download/`) stay on the NAS. A deploy must never overwrite or delete them.
 
 ## Hardware & safety
-- Ask before changing MikroTik/RouterOS code (`RMP/voucher/*`, `RMP/submit*.php`, `api/senduser.php`, `*.rsc`): it controls real routers and customer access.
+- Ask before changing MikroTik/RouterOS code (`RMP/voucher/*`, `RMP/submit.php`, `*.rsc`): it controls real routers and customer access.
 - Work on a feature branch, never directly on main. Commit small working checkpoints.
 - Coding style: keep new files modular (under 250 lines). Explain all changes clearly.
 

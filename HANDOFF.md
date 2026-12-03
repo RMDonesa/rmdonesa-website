@@ -3,15 +3,19 @@
 - **Last AI used:** Claude Code (Opus 5.5), 2026-12-03
 - **Completed & verified:**
   - Site imported from NAS `/mnt/cache_drive/appdata/rmdonesa_web` (html/ + movies/), media/logs/backups/runtime data excluded
-  - Secrets moved to `.env` (repo root, gitignored) via `lib/env.php`; `.env.example` lists 15 keys
-  - TMDB token -> gitignored `movies/movie/js/tmdb-config.js`; portal/Telegram -> gitignored `html/RMP/lazy/config2.js` (both have `*.example.js`)
+  - Secrets moved to `.env` (repo root, gitignored) via `lib/env.php`; TMDB token -> gitignored `movies/movie/js/tmdb-config.js`
   - AGENTS.md rewritten for the website; secret re-scan of tracked files is clean
+  - nginx `deny` rules on NAS (`site-confs/default.conf`, `movies.conf`; backups in `nginx/site-confs-backup/`) block auth.json, master_keys.json, config2.js, .env, .git, movies/*.php -> 404
+  - Access logs (Aug 27-Dec 3): no one fetched the real secret files before the block
+  - Legacy removed (user-approved): RMP/voucher/{auth.json,test.php}, RMP/submit_ovpn.php, RMP/lazy/config2.js, api/senduser.php
+    -> NAS copies moved to `/mnt/cache_drive/appdata/rmdonesa_web_legacy/` (not served); removed from git
+- **Kept (live):** html/redtop/viewer/auth.json; movies master_keys.json + its PHP (blocked; movies has no PHP so this auth is inert)
 - **Not verified:** PHP changes untested (no php locally); NAS still runs the old files
-- **Files modified:** html/api/senduser.php, html/RMP/submit_ovpn.php, html/RMP/voucher/{test,auth}.php, html/redtop/viewer/auth.php, movies/{validate_auth,admin_generate_link,redirect}.php, movies/index.html, movies/movie/js/*.js, lib/env.php, .gitignore, AGENTS.md
-- **Current bug / blocker (SECURITY):** leaked files now blocked (2026-12-03) by nginx `deny` rules in
-  NAS `site-confs/default.conf` + `movies.conf` (backups in `nginx/site-confs-backup/`); verified 404, pages still 200.
-  Old values were public -> still rotate router/CHR passwords, Telegram token, voucher password, movie keys
+- **Open cleanups (agent can't edit .env*, user to do):**
+  - remove `CHR_*`, `LAZY_ROUTER_*`, `ROUTER_API_*`, `PORTAL_ADMIN_PASS`, `TELEGRAM_*` from `.env` and `.env.example`
+  - local `html/RMP/lazy/config2.js` (gitignored, has Telegram token) can be deleted
+  - orphans: `RMP/ovpn_form.html` posts to removed submit_ovpn.php; `RMP/voucher/auth.php` + viewer pages now have no auth.json
 - **Exact next step:**
-  1. User rotates the leaked secrets, then updates .env
-  2. Approve deploy plan: `git init` on NAS repo root tracking origin, place `.env` + `tmdb-config.js` + `config2.js`, add nginx `deny` for `.git`/`.env`/`lib`; then build `/deploy-site` skill modeled on `/deploy-opi`
+  1. Optional: rotate router passwords if reused elsewhere; decide fate of movies auth set
+  2. Approve deploy plan: `git init` on NAS repo root tracking origin, place `.env` + `tmdb-config.js`; then build `/deploy-site` skill modeled on `/deploy-opi`
   3. Merge import/site -> main, then /grill-me
