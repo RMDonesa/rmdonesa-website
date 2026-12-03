@@ -1,5 +1,5 @@
 # Session Handoff
-- **Current branch:** main (all work merged, PRs #1-#5; NAS live = 9ac26a5)
+- **Current branch:** feat/portfolio-motion (not pushed, no PR yet; main = PRs #1-#6; NAS live = 9ac26a5)
 - **Last AI used:** Claude Code (Opus 5.5), 2026-12-03
 - **Completed & verified:**
   - Site imported from NAS; NAS live folder (`/mnt/cache_drive/appdata/rmdonesa_web`) is a git checkout of main
@@ -8,7 +8,8 @@
   - nginx `deny` rules (NAS `site-confs/default.conf`, `movies.conf`; backups in `nginx/site-confs-backup/`) block .env, .git, auth.json, master_keys.json, config2.js, movies/*.php, raw voucher JSON + voucherprint/
   - Legacy and movies login files parked in NAS `appdata/rmdonesa_web_legacy/`; pre-git backup `/mnt/cache_drive/backups/rmdonesa_web-20261203.tar.gz`
   - Voucher login (redtop): server session, tested live: logged out -> 401/404, logged in -> lists + print batches load, one login covers viewer/generator/audit, router `consume` still works
-- **Files modified (last PR):** lib/voucher_auth.php, html/redtop/auth-gate.js, html/redtop/viewer/{auth,vouchers,delete_voucher,refund_delete_voucher,reconcile_vouchers,get_guest_voucher}.php, viewer/{select,refund}voucher.html, audit.html, generator/{index,template}.html, generator/manage_vouchers.php
+- **Portfolio motion (this branch):** shared `html/assets/portfolio/motion.{css,js}`; automation `viz.css` + `js/{hero-map,failover-sim,thermal,dc-ups,siren}.js`; 3d-printing `viz.css` + `js/{print-hero,materials,settings-explainer}.js`. Checked at 375px + desktop in local preview. New copy ("Why I built it", process strips, heat-test spots) needs Rey's fact check
+- **Local preview:** `.claude/launch.json` (untracked) serves html/ on :8791
 - **Current bug / blocker:** none
 - **Known issues (pre-existing, not urgent):**
   - Generator page calls `http://10.0.100.40:5000` from the browser: blocked as mixed content on HTTPS, so "Home OPi" always shows Offline
@@ -17,4 +18,4 @@
   - Orphans: `RMP/ovpn_form.html` (posts to removed submit_ovpn.php); legacy `RMP/voucher` viewer has no auth.json
   - Viewer JSON symlinks (`viewer/*.json -> ../generator/*.json`) are not in git: recreate if rebuilding from GitHub
 - **Later (ask first, touches router):** secret key on the router's consume URL
-- **Exact next step:** /grill-me (or fix the generator's OPi calls via a PHP proxy)
+- **Exact next step:** Rey reviews copy, then push feat/portfolio-motion, PR, merge, /deploy-site

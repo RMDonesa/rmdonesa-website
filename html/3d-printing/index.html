@@ -853,6 +853,12 @@
       font-size: 0.75rem;
     }
   </style>
+  <link rel="stylesheet" href="../assets/portfolio/motion.css">
+  <link rel="stylesheet" href="viz.css">
+  <script src="../assets/portfolio/motion.js" defer></script>
+  <script src="js/print-hero.js" defer></script>
+  <script src="js/materials.js" defer></script>
+  <script src="js/settings-explainer.js" defer></script>
 </head>
 <body>
 
@@ -873,7 +879,8 @@
   </nav>
 
   <!-- Hero Block -->
-  <header class="hero">
+  <header class="hero hero-grid">
+    <div>
     <div class="badge">General Santos City • Rapid Additive Manufacturing</div>
     <h1>Custom 3D Printing &amp; Rapid Prototyping in GenSan. Built for Engineers, Makers &amp; Local Businesses.</h1>
     <p class="hero-p">
@@ -886,10 +893,12 @@
       <a href="mailto:rmdonesa@gmail.com?subject=3D%20Printing%20Quote%20Request%20-%20GenSan" class="btn btn-outline">
         Email File (.STL / .STEP)
       </a>
-      <a href="https://www.upwork.com/freelancers/~019bd9173cc74d3ced" class="btn btn-primary" target="_blank" rel="noopener">
-        Hire via Upwork
+      <a href="https://github.com/RMDonesa" class="btn btn-outline" target="_blank" rel="noopener">
+        GitHub
       </a>
     </div>
+    </div>
+    <div class="viz print-hero reveal" id="print-hero"></div>
   </header>
 
   <!-- Core Capabilities Section -->
@@ -898,7 +907,7 @@
       <h2>Core Additive Manufacturing Capabilities</h2>
       <p>Precision FDM printing tuned for dimensional tolerances, heat resistance, and clean surface finishes.</p>
     </div>
-    <div class="domain-grid">
+    <div class="domain-grid reveal-stagger">
       <div class="domain-card">
         <h3>Functional &amp; Engineering Parts</h3>
         <p>Replacement gears, motor mounts, brackets, adapter flanges, and camera rigs printed in impact-resistant, weather-tolerant PETG with high infill densities and optimized layer bond orientation.</p>
@@ -924,7 +933,7 @@
       <h2>Engineering Filaments &amp; Post-Processing Finishes</h2>
       <p>Every spool is stored in actively dehumidified dryboxes (Sunlu S4 / FixDry) to guarantee zero stringing and maximum layer cohesion.</p>
     </div>
-    <div class="domain-grid">
+    <div class="domain-grid reveal-stagger">
       <div class="domain-card">
         <h3>PETG (Primary Inventory)</h3>
         <p>Our workhorse engineering material. Resists heat up to 75°C, withstands intense tropical UV exposure, and absorbs mechanical shock without shattering. Ideal for automotive brackets, solar housings, and drone accessories.</p>
@@ -954,6 +963,16 @@
         <span class="tech-pill">Adhesion Primed</span>
       </div>
     </div>
+    <div class="viz reveal" id="materials-viz"></div>
+  </section>
+
+  <!-- What moves the quote -->
+  <section id="settings">
+    <div class="section-head">
+      <h2>What Actually Changes the Price</h2>
+      <p>Two slicer settings decide most of the grams and hours. Tap through them to see why a "simple" part can take longer than it looks.</p>
+    </div>
+    <div class="viz reveal" id="settings-viz"></div>
   </section>
 
   <!-- Hardware & Machines Section -->
@@ -962,7 +981,7 @@
       <h2>Production Hardware &amp; Toolhead Specs</h2>
       <p>High-speed CoreXY kinematic architectures ensuring micron-level layer consistency and zero bed-fling ringing.</p>
     </div>
-    <div class="hardware-grid">
+    <div class="hardware-grid reveal-stagger">
       <div class="hw-card">
         <div class="hw-badge accent">MULTI-TOOLHEAD COREXY</div>
         <h3>Multi-Material / Multi-Toolhead Rig</h3>
@@ -1005,7 +1024,7 @@
       <h2>Custom Use Cases &amp; Practical Applications</h2>
       <p>Real-world parts engineered and printed right here in General Santos City:</p>
     </div>
-    <div class="custom-solutions-grid">
+    <div class="custom-solutions-grid reveal-stagger">
       <div class="solution-card">
         <h3>🔌 Electronics &amp; SBC Enclosures</h3>
         <p>Custom-ventilated housings for Orange Pi, Raspberry Pi, ESP32 relay modules, and MikroTik auxiliary brackets with DIN rail clips or wall mounts.</p>
@@ -1061,6 +1080,41 @@
     </div>
   </section>
 
+  <!-- From file to your hands -->
+  <section id="process">
+    <div class="section-head">
+      <h2>From File to Your Hands</h2>
+      <p>What happens after you hit send. Most small jobs go through all five steps in a day or two.</p>
+    </div>
+    <ol class="flow-steps reveal">
+      <li>
+        <h3>Send what you have</h3>
+        <p>An STL or STEP, a MakerWorld link, or just a photo of the broken part next to a ruler.</p>
+        <span class="when">you</span>
+      </li>
+      <li>
+        <h3>Slice &amp; quote</h3>
+        <p>We slice it on the real printer profile and send back grams, print hours, and a price.</p>
+        <span class="when">same day</span>
+      </li>
+      <li>
+        <h3>Print</h3>
+        <p>Filament comes straight out of the dryer, so PETG prints clean instead of stringy.</p>
+        <span class="when">hours, not days</span>
+      </li>
+      <li>
+        <h3>Clean up &amp; finish</h3>
+        <p>Supports off, edges checked, fit tested. Resin doming or sealer if you asked for it.</p>
+        <span class="when">optional finishes</span>
+      </li>
+      <li>
+        <h3>Pickup or delivery</h3>
+        <p>Maxim or Lalamove around GenSan, a mall meetup, or J&amp;T / LBC farther out.</p>
+        <span class="when">often within 24h</span>
+      </li>
+    </ol>
+  </section>
+
   <!-- Local Logistics & Courier Fulfillment Section -->
   <section id="logistics">
     <div class="section-head">
@@ -1068,7 +1122,7 @@
       <p>We operate an agile, home-based production lab. All orders are packed and dispatched safely via local couriers.</p>
     </div>
     <div class="logistics-card">
-      <div class="logistics-grid">
+      <div class="logistics-grid reveal-stagger">
         <div class="logistics-item">
           <h4>🛵 Maxim / Lalamove (Instant Delivery)</h4>
           <p>Book door-to-door motorcycle or car pickup directly to your residence or business within General Santos City and Polomolok as soon as the print finishes.</p>
@@ -1092,27 +1146,27 @@
       <p>Everything you need to know about pricing, file submission, materials, and turnaround.</p>
     </div>
 
-    <div class="faq-block">
+    <div class="faq-block reveal">
       <div class="faq-q">What file formats do you accept for 3D printing in General Santos City?</div>
       <div class="faq-a">We accept <strong>.STEP</strong> (preferred for mechanical accuracy), <strong>.STL</strong>, <strong>.3MF</strong>, and <strong>.OBJ</strong>. If you do not have CAD software, you can browse free ready-to-print designs on repositories like <a href="https://makerworld.com" target="_blank" rel="noopener" style="color:var(--accent);">MakerWorld</a>, <a href="https://printables.com" target="_blank" rel="noopener" style="color:var(--accent);">Printables</a>, or <a href="https://thingiverse.com" target="_blank" rel="noopener" style="color:var(--accent);">Thingiverse</a> and send us the URL.</div>
     </div>
 
-    <div class="faq-block">
+    <div class="faq-block reveal">
       <div class="faq-q">How does pricing work? Is there a minimum order?</div>
       <div class="faq-a">Pricing is based on material weight in grams, machine printing time, and any required CAD preparation or post-processing. There is no minimum order quantity—we happily print single one-off replacement brackets or batch runs of 50+ fidget clickers and personalized tags.</div>
     </div>
 
-    <div class="faq-block">
+    <div class="faq-block reveal">
       <div class="faq-q">Why do you recommend PETG over standard PLA for functional parts?</div>
       <div class="faq-a">Standard PLA deforms and sags under prolonged sun exposure or inside hot vehicles (glass transition ~55°C). We use PETG as our primary material because it withstands tropical temperatures up to 75°C, resists impact, and does not degrade under outdoor UV exposure.</div>
     </div>
 
-    <div class="faq-block">
+    <div class="faq-block reveal">
       <div class="faq-q">How fast can I get my printed parts?</div>
       <div class="faq-a">Single items and personalized tags submitted before midday can often be printed and ready for Maxim delivery within 24 hours. Batch runs are scheduled based on plate machine hours, with firm delivery dates confirmed upfront.</div>
     </div>
 
-    <div class="faq-block">
+    <div class="faq-block reveal">
       <div class="faq-q">Can you print multi-color designs in a single piece?</div>
       <div class="faq-a">Yes. Our enclosed CoreXY machines feature automated multi-color feeding. This allows dual-color or 4-color designs (such as white text embedded directly into a black tag or vibrant character toys) without needing glue or separate parts.</div>
     </div>
@@ -1129,8 +1183,8 @@
       <a href="mailto:rmdonesa@gmail.com?subject=3D%20Printing%20File%20Quote%20-%20GenSan" class="btn btn-outline">
         rmdonesa@gmail.com
       </a>
-      <a href="https://www.upwork.com/freelancers/~019bd9173cc74d3ced" class="btn btn-primary" target="_blank" rel="noopener">
-        Work on Upwork
+      <a href="https://github.com/RMDonesa" class="btn btn-outline" target="_blank" rel="noopener">
+        GitHub
       </a>
     </div>
   </section>
@@ -1141,8 +1195,7 @@
       <a href="/">Home</a> • 
       <a href="/automation/">Network &amp; IoT Automation</a> • 
       <a href="/llms.txt">llms.txt</a> • 
-      <a href="https://github.com/RMDonesa" target="_blank" rel="noopener">GitHub</a> • 
-      <a href="https://www.upwork.com/freelancers/~019bd9173cc74d3ced" target="_blank" rel="noopener">Upwork</a>
+      <a href="https://github.com/RMDonesa" target="_blank" rel="noopener">GitHub</a>
     </p>
   </footer>
 </div>
@@ -1186,7 +1239,8 @@
 
     uniqueImages.forEach(file => {
       const itemDiv = document.createElement('div');
-      itemDiv.className = 'gallery-item';
+      itemDiv.className = 'gallery-item fade-in';
+      itemDiv.style.animationDelay = Math.min(galleryGrid.children.length, 12) * 60 + 'ms';
 
       const img = document.createElement('img');
       img.src = galleryPath + encodeURIComponent(file);
@@ -1298,6 +1352,8 @@
     const modal = document.getElementById('image-modal');
     modal.classList.remove('active');
   }
+
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
   document.addEventListener('DOMContentLoaded', () => {
     loadImages();
