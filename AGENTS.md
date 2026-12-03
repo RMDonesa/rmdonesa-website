@@ -33,8 +33,9 @@
 - Live data (router status, vouchers, devices) must show loading, error and stale states.
 
 ## Deploy
-- Not automated yet: proposed `git pull` on the NAS + `/deploy-site` skill (see HANDOFF.md).
-- First deploy needs `.env` and `movies/movie/js/tmdb-config.js` copied to the NAS by hand.
+- Use `/deploy-site`: the NAS live folder is a git checkout of `main` (read-only deploy key, remote `github-rmdonesa`); deploy = `git pull --ff-only` + `chown -R nobody:users`. No container restart.
+- `.env` and `movies/movie/js/tmdb-config.js` live only on the NAS (and locally); add new `.env` keys there by hand before deploying.
+- Never edit live files on the NAS; commit, merge to main, then deploy.
 
 ## Token efficiency
 - Search with targeted grep/find before reading; read only the lines you need.
