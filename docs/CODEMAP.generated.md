@@ -1,0 +1,646 @@
+# Code index (generated, do not edit by hand)
+
+Made by `python3 scripts/codemap.py`. Line numbers are exact as of the last run.
+Use it with grep: `grep -n solar docs/CODEMAP.generated.md`, then read only that line range in the source.
+Feature-level map: `docs/CODEMAP.md`.
+
+## File inventory
+
+| File | Lines | Page title |
+| --- | --- | --- |
+| `index.html` | 35 | Welcome to our server |
+| `html/index.php` | 202 | Rey Maurice Donesa | Personal Hub |
+| `html/3d-printing/index.html` | 1365 | 3D Printing &amp; Prototyping GenSan | RM 3D |
+| `html/3d-printing/viz.css` | 61 |  |
+| `html/3d-printing/js/materials.js` | 93 |  |
+| `html/3d-printing/js/print-hero.js` | 83 |  |
+| `html/3d-printing/js/settings-explainer.js` | 88 |  |
+| `html/RMP/check.php` | 10 |  |
+| `html/RMP/code.php` | 98 | RM Wi-Fi Access |
+| `html/RMP/gcash.html` | 180 | RM Voucher Purchase |
+| `html/RMP/generator.html` | 181 | WireGuard Configuration Generator |
+| `html/RMP/index.html` | 30 | OpenVPN MikroTik Configuration |
+| `html/RMP/ovpn_form.html` | 65 | OpenVPN Connection Form |
+| `html/RMP/submit.php` | 40 |  |
+| `html/RMP/test.html` | 79 | Device and Browser Checklist |
+| `html/RMP/testpassword.html` | 59 | Password Obfuscator |
+| `html/RMP/testtest.html` | 81 | MikroTik Debugging |
+| `html/RMP/voucher.html` | 57 | Base64 URL Encoder for Voucher Code |
+| `html/RMP/check/Chris/1/check.php` | 10 |  |
+| `html/RMP/check/JeffT/1/check.php` | 10 |  |
+| `html/RMP/lazy/active.html` | 22 | Portal active |
+| `html/RMP/lazy/config.js` | 17 |  |
+| `html/RMP/lazy/lazy.html` | 80 | Lazy Portal Admin |
+| `html/RMP/lazy/user.html` | 22 | Portal users |
+| `html/RMP/voucher/add-user-bulk.php` | 41 |  |
+| `html/RMP/voucher/add-user.php` | 73 |  |
+| `html/RMP/voucher/auth.php` | 16 |  |
+| `html/RMP/voucher/check_connection.php` | 34 |  |
+| `html/RMP/voucher/delete_voucher.php` | 33 |  |
+| `html/RMP/voucher/disconnect.php` | 24 |  |
+| `html/RMP/voucher/generate_vouchers.php` | 39 |  |
+| `html/RMP/voucher/generator.html` | 915 | Generator |
+| `html/RMP/voucher/guest.php` | 32 |  |
+| `html/RMP/voucher/log_script_submission.php` | 15 |  |
+| `html/RMP/voucher/log_user_login.php` | 28 |  |
+| `html/RMP/voucher/refund_delete_voucher.php` | 33 |  |
+| `html/RMP/voucher/refundvoucher.html` | 650 | RM Voucher |
+| `html/RMP/voucher/save_json.php` | 52 |  |
+| `html/RMP/voucher/save_refundjson.php` | 52 |  |
+| `html/RMP/voucher/selectvoucher.html` | 658 | RM Voucher |
+| `html/RMP/voucher/send_script.php` | 67 |  |
+| `html/RMP/voucher/ssend_script.html` | 187 | MikroTik API Terminal |
+| `html/RMP/voucher/template.html` | 356 | Print Vouchers |
+| `html/RMP/voucher/css/voucher.css` | 68 |  |
+| `html/api/generator.html` | 57 | ID Code Generator |
+| `html/api/index.html` | 111 | Tuya Device Control |
+| `html/api/panel.php` | 736 | RM Remote |
+| `html/api/wifi_codes.php` | 111 | RM Wifi Codes |
+| `html/assets/portfolio/motion.css` | 162 |  |
+| `html/assets/portfolio/motion.js` | 113 |  |
+| `html/automation/index.html` | 1068 | Systems, Network &amp; IoT Automation | General Santos City  |
+| `html/automation/viz.css` | 63 |  |
+| `html/automation/js/dc-ups.js` | 118 |  |
+| `html/automation/js/failover-sim.js` | 144 |  |
+| `html/automation/js/hero-map.js` | 38 |  |
+| `html/automation/js/siren.js` | 51 |  |
+| `html/automation/js/thermal.js` | 133 |  |
+| `html/dns/index.html` | 300 | Network & DNS Cache Reset | RM Portal |
+| `html/redtop/auth-gate.js` | 49 |  |
+| `html/redtop/generator/index.html` | 599 | RM Voucher Generator |
+| `html/redtop/generator/manage_vouchers.php` | 218 |  |
+| `html/redtop/generator/template.html` | 593 | Print Vouchers |
+| `html/redtop/generator/css/voucher.css` | 68 |  |
+| `html/redtop/generator/js/generate.js` | 142 |  |
+| `html/redtop/viewer/audit.html` | 162 | Redtop MikroTik Voucher Auditor |
+| `html/redtop/viewer/auth.php` | 18 |  |
+| `html/redtop/viewer/delete_voucher.php` | 33 |  |
+| `html/redtop/viewer/get_guest_voucher.php` | 19 |  |
+| `html/redtop/viewer/reconcile_vouchers.php` | 104 |  |
+| `html/redtop/viewer/refund_delete_voucher.php` | 33 |  |
+| `html/redtop/viewer/refundvoucher.html` | 596 | RM Voucher |
+| `html/redtop/viewer/selectvoucher.html` | 603 | RM Voucher |
+| `html/redtop/viewer/vouchers.php` | 19 |  |
+| `lib/env.php` | 27 |  |
+| `lib/voucher_auth.php` | 77 |  |
+| `movies/OthersMain.html` | 25 | RM Anime Stream |
+| `movies/anime.html` | 67 | RM Anime Stream |
+| `movies/index.html` | 129 | RM Movies |
+| `movies/main.html` | 414 | RM TV |
+| `movies/series.js` | 1 |  |
+| `movies/movie/css/style.css` | 324 |  |
+| `movies/movie/js/app.js` | 997 |  |
+| `movies/movie/js/app_updated5.js` | 69 |  |
+| `movies/movie/js/tmdb-config.example.js` | 3 |  |
+| `movies/movie/js/tmdb-config.js` | 2 |  |
+| `movies/movie/js/2026/app_updated5.js` | 1257 |  |
+| `movies/player/index.html` | 124 | Playing Media - RM Movies |
+
+
+## html/index.php (202 lines)
+
+**Functions**
+
+- 148 `spawnSinglePeeker()`
+- 188 `peekingLoop()`
+
+
+## html/api/panel.php (736 lines)
+
+**Functions**
+
+- 279 `checkAdmin()`
+- 297 `renderDevices()`
+- 328 `getDeviceTypeText()`
+- 332 `generateButtonsHTML()`
+- 536 `showNotification()`
+- 561 `openScriptModal()`
+- 592 `copyScript()`
+- 614 `closeModal()`
+- 694 `showTab()`
+- 711 `copyCode()`
+
+
+## html/api/wifi_codes.php (111 lines)
+
+**Functions**
+
+- 99 `copyCode()`
+
+
+## html/redtop/generator/manage_vouchers.php (218 lines)
+
+**Functions**
+
+- 22 `read_json()`
+- 28 `write_json()`
+
+
+## lib/env.php (27 lines)
+
+**Functions**
+
+- 4 `env()`
+
+
+## lib/voucher_auth.php (77 lines)
+
+**Functions**
+
+- 8 `voucher_session_start()`
+- 34 `voucher_logged_in()`
+- 40 `voucher_login()`
+- 53 `voucher_logout()`
+- 61 `voucher_require_login()`
+
+
+## html/3d-printing/index.html (1365 lines)
+
+**Landmark comments**
+
+- 13 <!-- OpenGraph / Social Meta -->
+- 21 <!-- JSON-LD Entity Schema 1: LocalBusiness & ProfessionalService -->
+- 136 <!-- JSON-LD Entity Schema 2: FAQPage -->
+- 881 <!-- Hero Block -->
+- 904 <!-- Core Capabilities Section -->
+- 930 <!-- Materials & Finishing Section -->
+- 969 <!-- What moves the quote -->
+- 978 <!-- Hardware & Machines Section -->
+- 1021 <!-- Custom Applications Section -->
+- 1059 <!-- Clean Visual Prints Gallery Section -->
+- 1071 <!-- Print Timelapses Section (YouTube Powered) -->
+- 1083 <!-- From file to your hands -->
+- 1118 <!-- Local Logistics & Courier Fulfillment Section -->
+- 1142 <!-- FAQ Section -->
+- 1175 <!-- Contact Callout -->
+- 1203 <!-- Modal / Lightbox for Full-Scale Photos -->
+
+**Modals**
+
+- 1204 modal `image-modal`
+- 1206 modal `modal-img`
+
+
+## html/RMP/gcash.html (180 lines)
+
+**Landmark comments**
+
+- 128 <!-- Options will be populated dynamically using JavaScript -->
+
+
+## html/RMP/generator.html (181 lines)
+
+
+## html/RMP/ovpn_form.html (65 lines)
+
+
+## html/RMP/test.html (79 lines)
+
+
+## html/RMP/testpassword.html (59 lines)
+
+
+## html/RMP/testtest.html (81 lines)
+
+
+## html/RMP/voucher.html (57 lines)
+
+
+## html/RMP/lazy/lazy.html (80 lines)
+
+**Modals**
+
+- 66 modal `modal_content`
+- 70 modal `modal_footer`
+- 71 modal `modal_close_button`
+
+
+## html/RMP/voucher/generator.html (915 lines)
+
+**Landmark comments**
+
+- 209 <!-- Generator -->
+- 214 <!-- <h6 class=" -->
+- 219 <!-- Vendo Name -->
+- 225 <!-- Prefix, Voucher Length, Characters, Type -->
+- 227 <!-- Prefix -->
+- 235 <!-- Voucher Length -->
+- 247 <!-- Characters -->
+- 260 <!-- Type -->
+- 273 <!-- Price & Quantity -->
+- 285 <!-- Duration & Validity -->
+- 287 <!-- Limit Uptime -->
+- 299 <!-- Validity -->
+- 312 <!-- Data Package -->
+- 320 <!-- Profile, Server, IP -->
+- 390 <!-- info Modal -->
+- 415 <!-- Login Modal -->
+- 418 <!-- Text centered here -->
+- 444 <!-- Add this Bootstrap modal somewhere in your HTML -->
+
+**Modals**
+
+- 391 modal `infoModal`
+- 398 modal `modalprint`
+- 416 modal `loginModal`
+- 420 modal `loginModalLabel`
+- 445 modal `pushModal`
+- 449 modal `pushModalLabel`
+
+
+## html/RMP/voucher/refundvoucher.html (650 lines)
+
+**Modals**
+
+- 205 modal `loginModal`
+- 268 modal `voucherModal`
+- 288 modal `manualDeleteModal`
+- 299 modal `guestModal`
+
+
+## html/RMP/voucher/selectvoucher.html (658 lines)
+
+**Modals**
+
+- 206 modal `loginModal`
+- 269 modal `voucherModal`
+- 289 modal `manualDeleteModal`
+- 300 modal `guestModal`
+
+
+## html/RMP/voucher/ssend_script.html (187 lines)
+
+**Landmark comments**
+
+- 60 <!-- Login Section -->
+- 78 <!-- Script Section (Visible only after login) -->
+
+
+## html/RMP/voucher/template.html (356 lines)
+
+**Modals**
+
+- 129 modal `settingsModal`
+
+
+## html/api/generator.html (57 lines)
+
+
+## html/api/index.html (111 lines)
+
+
+## html/automation/index.html (1068 lines)
+
+**Landmark comments**
+
+- 13 <!-- OpenGraph / Social Meta -->
+- 21 <!-- JSON-LD Entity Graph for AI & Search Indexers -->
+- 100 <!-- JSON-LD FAQ Schema for Rich Snippets & AI Retrieval Grounding -->
+- 631 <!-- Hero Block -->
+- 654 <!-- Core Competencies -->
+- 680 <!-- Tailored IoT Applications (Scope Demonstrations) -->
+- 721 <!-- Proven Builds with Measured Metrics -->
+- 728 <!-- Demonstration 1 -->
+- 781 <!-- Demonstration 2 -->
+- 825 <!-- Demonstration 3 -->
+- 875 <!-- Demonstration 4 -->
+- 919 <!-- Turnkey Hardware Section -->
+- 959 <!-- How a job usually goes -->
+- 985 <!-- Grounding FAQ -->
+- 1018 <!-- Contact Callout -->
+- 1019 <!-- Local Service Coverage & 3D Additive Workshop -->
+
+
+## html/dns/index.html (300 lines)
+
+**Landmark comments**
+
+- 22 <!-- Header Section -->
+- 33 <!-- Client Diagnostics Badge Grid -->
+- 51 <!-- Live Reachability Probe -->
+- 85 <!-- Step 1: Terminal Flush Command Box -->
+- 100 <!-- Instruction List -->
+- 103 <!-- Terminal Command Display -->
+- 112 <!-- Step 2: Browser Memory / Socket Pool Flush -->
+- 130 <!-- Footer -->
+
+
+## html/redtop/generator/index.html (599 lines)
+
+**Landmark comments**
+
+- 97 <!-- Live System Badges -->
+- 110 <!-- Vendo Name -->
+- 116 <!-- Prefix, Voucher Length, Characters, Type -->
+- 158 <!-- Voucher Destination Toggle (Regular vs Refund) -->
+- 170 <!-- Price & Quantity -->
+- 182 <!-- Duration & Validity -->
+- 203 <!-- Data Package -->
+- 209 <!-- Profile, Server, IP -->
+- 226 <!-- Action Buttons -->
+- 262 <!-- Info Modal -->
+- 278 <!-- Push Progress Modal -->
+
+**Modals**
+
+- 263 modal `infoModal`
+- 270 modal `modalprint`
+- 279 modal `pushModal`
+- 283 modal `pushModalLabel`
+
+
+## html/redtop/generator/template.html (593 lines)
+
+**Modals**
+
+- 200 modal `importModal`
+- 217 modal `settingsModal`
+
+
+## html/redtop/viewer/audit.html (162 lines)
+
+
+## html/redtop/viewer/refundvoucher.html (596 lines)
+
+**Modals**
+
+- 198 modal `loginModal`
+- 259 modal `voucherModal`
+- 279 modal `manualDeleteModal`
+- 290 modal `guestModal`
+
+
+## html/redtop/viewer/selectvoucher.html (603 lines)
+
+**Modals**
+
+- 198 modal `loginModal`
+- 259 modal `voucherModal`
+- 279 modal `manualDeleteModal`
+- 290 modal `guestModal`
+
+
+## movies/anime.html (67 lines)
+
+
+## movies/index.html (129 lines)
+
+**Landmark comments**
+
+- 17 <!-- <canvas id="snowCanvas"></canvas> -->
+
+
+## movies/main.html (414 lines)
+
+**Landmark comments**
+
+- 234 <!-- Credentials Box -->
+- 285 <!-- Buttons will be dynamically generated here by JavaScript -->
+
+**Modals**
+
+- 342 modal `modal`
+- 344 modal `closeModal`
+
+
+## movies/player/index.html (124 lines)
+
+
+## html/3d-printing/js/materials.js (93 lines)
+
+**Functions**
+
+- 58 `heat()`
+- 76 `mat()`
+
+
+## html/3d-printing/js/print-hero.js (83 lines)
+
+**Functions**
+
+- 47 `extents()`
+- 55 `frame()`
+
+
+## html/3d-printing/js/settings-explainer.js (88 lines)
+
+**Functions**
+
+- 37 `drawGrid()`
+- 50 `drawLayers()`
+- 62 `stats()`
+
+
+## html/RMP/lazy/config.js (17 lines)
+
+
+## html/assets/portfolio/motion.js (113 lines)
+
+**Functions**
+
+- 14 `onVisible()`
+- 22 `once()`
+- 28 `sleep()`
+- 31 `initReveal()`
+- 38 `initCountUp()`
+- 60 `initProgress()`
+- 66 `update()`
+- 78 `initPause()`
+- 87 `setState()`
+- 92 `logger()`
+- 109 `init()`
+
+
+## html/automation/js/dc-ups.js (118 lines)
+
+**Functions**
+
+- 9 `box()`
+- 14 `diode()`
+- 19 `w()`
+- 70 `acTrace()`
+- 79 `dcTrace()`
+- 87 `drawTraces()`
+- 101 `set()`
+
+
+## html/automation/js/failover-sim.js (144 lines)
+
+**Functions**
+
+- 9 `node()`
+- 17 `wire()`
+- 64 `clock()`
+- 69 `stamp()`
+- 70 `readout()`
+- 72 `idle()`
+- 79 `doCut()`
+- 118 `doRestore()`
+
+
+## html/automation/js/hero-map.js (38 lines)
+
+
+## html/automation/js/siren.js (51 lines)
+
+**Functions**
+
+- 35 `play()`
+
+
+## html/automation/js/thermal.js (133 lines)
+
+**Functions**
+
+- 17 `simulate()`
+- 36 `x()`
+- 37 `y()`
+- 38 `line()`
+- 41 `bands()`
+- 52 `hline()`
+- 93 `render()`
+
+
+## html/redtop/auth-gate.js (49 lines)
+
+**Functions**
+
+- 5 `post()`
+- 12 `showGate()`
+- 40 `check()`
+
+
+## html/redtop/generator/js/generate.js (142 lines)
+
+**Functions**
+
+- 2 `getMinutes()`
+- 9 `rst()`
+- 15 `pad()`
+- 20 `formatToRouterOSTime()`
+- 27 `generateRandom()`
+- 46 `generateMikrotikScript()`
+- 114 `printvoucher()`
+
+
+## movies/series.js (1 lines)
+
+
+## movies/movie/js/app.js (997 lines)
+
+**Functions**
+
+- 1 `randomIntFromInterval()`
+- 63 `checkDomainLatency()`
+- 75 `getBestDomain()`
+- 93 `initializeBestDomain()`
+- 105 `GetNowPlaying()`
+- 122 `NowPlaying()`
+- 127 `RenderNowPlaying()`
+- 145 `GetTrending()`
+- 162 `Trending()`
+- 167 `RenderTrending()`
+- 185 `GetSimilar()`
+- 207 `Similar()`
+- 212 `RenderSimilar()`
+- 230 `GetRecommendations()`
+- 251 `Recommend()`
+- 256 `RenderRecommend()`
+- 274 `GetTopRated()`
+- 291 `TopRated()`
+- 296 `RenderTopRatedNow()`
+- 319 `GetTopRatedKoreanMovies()`
+- 338 `GetTopRatedKoreanTV()`
+- 357 `TopRatedKoreanMovies()`
+- 363 `TopRatedKoreanTV()`
+- 369 `RenderTopRatedKoreanMovies()`
+- 388 `RenderTopRatedKoreanTV()`
+- 413 `GetPopular()`
+- 430 `Popular()`
+- 435 `RenderPopularNow()`
+- 454 `GetSearchContent()`
+- 503 `SearchResults()`
+- 541 `renderSearchResults()`
+- 595 `lsset()`
+- 598 `RenderMyList()`
+- 612 `GetSeriesList()`
+- 626 `RenderSeriesList()`
+- 649 `ShowModal()`
+- 780 `ShowSeriesModal()`
+- 903 `lsadd()`
+- 928 `lsdel()`
+- 941 `process()`
+- 953 `setStorageValue()`
+- 960 `removeStorageValue()`
+- 967 `getStorageValue()`
+- 970 `setCookie()`
+- 979 `getCookie()`
+- 993 `eraseCookie()`
+
+
+## movies/movie/js/app_updated5.js (69 lines)
+
+
+## movies/movie/js/tmdb-config.example.js (3 lines)
+
+
+## movies/movie/js/tmdb-config.js (2 lines)
+
+
+## movies/movie/js/2026/app_updated5.js (1257 lines)
+
+**Functions**
+
+- 1 `randomIntFromInterval()`
+- 96 `clearCache()`
+- 145 `GetNowPlaying()`
+- 164 `NowPlaying()`
+- 170 `RenderNowPlaying()`
+- 192 `GetTrending()`
+- 212 `DisplayTrendingMovies()`
+- 225 `RenderTrendingMovie()`
+- 253 `GetSimilar()`
+- 278 `displaySimilarMovies()`
+- 291 `renderSimilarMovie()`
+- 318 `GetRecommendations()`
+- 341 `Recommend()`
+- 347 `RenderRecommend()`
+- 374 `GetTopRated()`
+- 393 `TopRated()`
+- 399 `RenderTopRatedNow()`
+- 430 `GetPopular()`
+- 449 `Popular()`
+- 455 `RenderPopularNow()`
+- 483 `lsset()`
+- 486 `RenderMyList()`
+- 501 `FetchTVSeriesList()`
+- 517 `fetchPage()`
+- 552 `FetchTrendingTVSeries()`
+- 561 `fetchPage()`
+- 598 `FetchPopularTVSeries()`
+- 603 `fetchPage()`
+- 645 `GetSeriesList()`
+- 662 `RenderSeriesList()`
+- 693 `GetSearch()`
+- 728 `RenderSearchResult()`
+- 795 `ShowModal()`
+- 800 `ShowSeriesModal()`
+- 809 `ShowModal()`
+- 942 `ShowSeriesModal()`
+- 1094 `lsadd()`
+- 1119 `lsdel()`
+- 1132 `process()`
+- 1144 `setStorageValue()`
+- 1151 `removeStorageValue()`
+- 1158 `getStorageValue()`
+- 1161 `setCookie()`
+- 1170 `getCookie()`
+- 1184 `eraseCookie()`
+- 1198 `startSnow()`
+- 1203 `animate()`
+- 1211 `stopSnow()`
+- 1220 `createSnowflake()`
+- 1233 `updateSnowflakes()`
+
+**Warning, defined more than once (the last one wins):** `fetchPage`, `ShowModal`, `ShowSeriesModal`
+

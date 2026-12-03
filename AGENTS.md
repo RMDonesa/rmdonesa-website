@@ -5,6 +5,7 @@
 - **Never touch:** other containers' ports or configs (`go2rtc`, NPM, Cloudflared, n8n) unless asked.
 
 ## Project map
+- **Start every task with `docs/CODEMAP.md`** (feature map: page, backend, JS and data for each feature). For exact lines, run `grep -n -i "<keyword>" docs/CODEMAP.generated.md`, then read only that range. Do not scan whole folders to find things.
 - `html/` — web root of rmdonesa.com (`index.php`, `llms.txt`, `sitemap.xml`, `robots.txt`).
   - `RMP/` — hotspot/voucher tools and MikroTik scripts; `RMP/lazy/` captive-portal templates.
   - `redtop/` — voucher generator + viewer. `api/` — router/device panel endpoints.
@@ -40,10 +41,10 @@
 - Never edit live files on the NAS; commit, merge to main, then deploy.
 
 ## Token efficiency
-- Search with targeted grep/find before reading; read only the lines you need.
+- CODEMAP first, then targeted grep; read only the lines you need.
 - Don't re-read files you just edited or re-run commands whose output you already have.
 - Skip vendored/minified files (`*.min.js`, `routeros_api.class.php`) unless the task is about them.
 
 ## Relay protocol
 - Session start: read HANDOFF.md, then run git log --oneline -n 10.
-- Before stopping: update HANDOFF.md (under 35 lines), commit as "handoff: <from> to <to>".
+- Session end or near a usage limit: run the `/handoff` skill (updates HANDOFF.md and the code map, then commits).
