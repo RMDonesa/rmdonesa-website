@@ -8,3 +8,38 @@ __pycache__/
 node_modules/
 .DS_Store
 .claude/settings.local.json
+
+# --- website import ---
+.env.*
+!.env.example
+# client-side TMDB token (see tmdb-config.example.js)
+movies/movie/js/tmdb-config.js
+# secrets that used to live in served JSON (now in .env)
+master_keys.json
+auth.json
+# logs written at runtime
+*.log
+error_log
+*_log.txt
+# runtime data written by PHP on the live server (git pull must not clobber it)
+html/RMP/voucher/Vouchers.json
+html/RMP/voucher/RefundVouchers.json
+html/RMP/voucher/guestvoucher.json
+html/RMP/voucher/user_log_2.json
+html/RMP/voucher/script_log_2.json
+html/redtop/generator/Vouchers.json
+html/redtop/generator/RefundVouchers.json
+html/redtop/generator/voucherprint/
+html/redtop/viewer/Vouchers.json
+html/redtop/viewer/RefundVouchers.json
+html/api/router_data.json
+# media and downloads (kept on the NAS only)
+html/Downloads/
+html/3d-printing/timelapse/
+html/3d-printing/gallery/
+html/kurifot/download/
+html/admin/
+backup/
+backup-*/
+# captive-portal config with Telegram bot token (see config2.example.js)
+html/RMP/lazy/config2.js

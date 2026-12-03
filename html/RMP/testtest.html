@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MikroTik Debugging</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 20px;
+        }
+        #log {
+            margin-top: 20px;
+            background: #222;
+            color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-y: auto;
+            height: 400px;
+        }
+        .error {
+            color: red;
+        }
+        .info {
+            color: lightblue;
+        }
+        .success {
+            color: lightgreen;
+        }
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <h1>MikroTik Debugger</h1>
+    <p>This tool helps debug the MikroTik script output to identify issues in the point processing system.</p>
+    <button onclick="fetchLogs()">Fetch Logs</button>
+    <div id="log">
+        <pre>Click "Fetch Logs" to view the script's output...</pre>
+    </div>
+
+    <script>
+        async function fetchLogs() {
+            const logContainer = document.getElementById('log');
+            logContainer.innerHTML = '<pre class="info">Fetching logs...</pre>';
+
+            try {
+                // Simulate MikroTik API data fetch
+                const response = await fetch('https://lazydev.site/portal/noor/validate.php?Voucher=56811CE671AF&PointsPerPiso=100&Amount=0&Database=reymauricedonesa_db');
+                const text = await response.text();
+
+                // Display fetched data
+                logContainer.innerHTML = `<pre class="success">Raw Data:\n${text}</pre>`;
+
+                // Parse known issues (e.g., LoyalUser is "A")
+                if (text.includes('Processing points for A')) {
+                    logContainer.innerHTML += `<pre class="error">Issue Detected: LoyalUser is "A". This indicates a potential problem with the API response or parsing logic in your MikroTik script.</pre>`;
+                }
+
+                // Additional debugging
+                const debugSuggestions = `
+Possible Issues:
+1. Check if the API URL and parameters are correctly formed.
+2. Ensure the API response format matches what your MikroTik script expects.
+3. Review the parsing logic in the script, especially around:
+   - varData extraction
+   - ApiDataArray parsing
+`;
+                logContainer.innerHTML += `<pre class="info">${debugSuggestions}</pre>`;
+            } catch (error) {
+                logContainer.innerHTML = `<pre class="error">Error fetching logs: ${error.message}</pre>`;
+            }
+        }
+    </script>
+</body>
+</html>

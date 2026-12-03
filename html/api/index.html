@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuya Device Control</title>
+    <script>
+        let devices = [];
+
+        // Load Devices from JSON
+        async function loadDevices() {
+            const response = await fetch('devices.json');
+            devices = await response.json();
+            const deviceSelect = document.getElementById("deviceSelect");
+            deviceSelect.innerHTML = '<option value="">Select a Device</option>';
+
+            devices.forEach((device, index) => {
+                if (device.enabled) {
+                    deviceSelect.innerHTML += `<option value="${index}">${device.name}</option>`;
+                }
+            });
+        }
+
+        // Convert Type Number to Text (for Display Purposes)
+        function getDeviceTypeText(type) {
+            return type === 1 ? "Plug" : type === 2 ? "Multi-Socket" : "Light";
+        }
+
+        // Generate Buttons
+        function generateButtons() {
+            const index = document.getElementById("deviceSelect").value;
+            if (index === "") return;
+
+            const device = devices[index];
+            const buttonContainer = document.getElementById("buttons");
+            buttonContainer.innerHTML = `<h3>${device.name} (${getDeviceTypeText(device.type)})</h3>`;
+
+            if (device.type === 2) {  // Multi-Socket (Type 2)
+                for (let i = 1; i <= device.outlets; i++) {
+                    buttonContainer.innerHTML += `
+                        <button onclick="controlDevice('${device.device_id}', ${device.type}, 'on', ${i})">Turn ON Outlet ${i}</button>
+                        <button onclick="controlDevice('${device.device_id}', ${device.type}, 'off', ${i})">Turn OFF Outlet ${i}</button><br>
+                    `;
+                }
+            } else { // Plug (Type 1) or Light (Type 3)
+                buttonContainer.innerHTML += `
+                    <button onclick="controlDevice('${device.device_id}', ${device.type}, 'on')">Turn ON</button>
+                    <button onclick="controlDevice('${device.device_id}', ${device.type}, 'off')">Turn OFF</button>
+                `;
+            }
+
+            generateScripts(device);
+        }
+
+        // Control Device Function
+        function controlDevice(device_id, type, command, outlet = null) {
+            const client_id = "your_client_id";
+            const client_secret = "your_client_secret";
+            let url = `devicecontrol.php?client_id=${client_id}&client_secret=${client_secret}&device_id=${device_id}&type=${type}&command=${command}`;
+            if (outlet) url += `&outlet=${outlet}`;
+            window.open(url, "_blank");
+        }
+
+        // Generate Script Output
+        function generateScripts(device) {
+            const urlScript = document.getElementById("urlScript");
+            const mikrotikScript = document.getElementById("mikrotikScript");
+
+            const baseUrl = `devicecontrol.php?client_id=your_client_id&client_secret=your_client_secret&device_id=${device.device_id}&type=${device.type}`;
+
+            if (device.type === 2) { // Multi-Socket
+                let urlLinks = "";
+                let mikrotikCmds = "";
+
+                for (let i = 1; i <= device.outlets; i++) {
+                    urlLinks += `<b>Outlet ${i}:</b> <a href="${baseUrl}&command=on&outlet=${i}" target="_blank">ON</a> | 
+                                 <a href="${baseUrl}&command=off&outlet=${i}" target="_blank">OFF</a><br>`;
+
+                    mikrotikCmds += `/tool fetch url="${baseUrl}&command=on&outlet=${i}" mode=https; \n`;
+                    mikrotikCmds += `/tool fetch url="${baseUrl}&command=off&outlet=${i}" mode=https; \n`;
+                }
+
+                urlScript.innerHTML = `<b>Direct Links:</b><br>${urlLinks}`;
+                mikrotikScript.innerText = mikrotikCmds;
+            } else { // Plug (Type 1) or Light (Type 3)
+                urlScript.innerHTML = `<b>Direct Links:</b> 
+                    <a href="${baseUrl}&command=on" target="_blank">ON</a> | 
+                    <a href="${baseUrl}&command=off" target="_blank">OFF</a>`;
+
+                mikrotikScript.innerText = `/tool fetch url="${baseUrl}&command=on" mode=https; \n` +
+                                           `/tool fetch url="${baseUrl}&command=off" mode=https; \n`;
+            }
+        }
+
+        window.onload = loadDevices;
+    </script>
+</head>
+<body>
+    <h2>Tuya Device Control</h2>
+
+    <label for="deviceSelect">Select Device:</label>
+    <select id="deviceSelect" onchange="generateButtons()"></select>
+
+    <div id="buttons"></div>
+
+    <h3>Generated Scripts</h3>
+    <div id="urlScript"></div>
+    <pre id="mikrotikScript"></pre>
+</body>
+</html>

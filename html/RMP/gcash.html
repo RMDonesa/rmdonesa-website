@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RM Voucher Purchase</title>
+    
+    <script type="text/javascript">
+      var cachebust = Math.round(new Date().getTime() / 1000);
+      document.write('<link rel="stylesheet" href="https://rmdon23.site/iptv/style.css?v='+cachebust+'">');
+	  
+	  	
+document.addEventListener('contextmenu', event => event.preventDefault());
+document.addEventListener('keydown', function(e) {
+    // F12
+    if (e.keyCode === 123) {
+        e.preventDefault();
+    }
+    // Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C
+    if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) {
+        e.preventDefault();
+    }
+    // Ctrl+U
+    if (e.ctrlKey && e.keyCode === 85) {
+        e.preventDefault();
+    }
+});
+	  
+	  
+	  function clearAllData() {
+      'caches' in window &&
+        caches
+          .keys()
+          .then(function (cacheNames) {
+            cacheNames.forEach(function (cacheName) {
+              caches.delete(cacheName);
+            });
+          })
+          .catch(function (error) {
+            console.error('Failed to clear CacheStorage:', error);
+          });
+      localStorage ? localStorage.clear() : console.error('localStorage is not supported in this browser.');
+      sessionStorage ? sessionStorage.clear() : console.error('sessionStorage is not supported in this browser.');
+      sessionStorage.setItem('cacheCleared', 'true');
+      //window.location.reload(true);
+    }
+    if (!sessionStorage.getItem('cacheCleared')) {
+      clearAllData(); // Automatically clear cache on page load
+    }
+
+	  </script>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        form {
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: var(--form-bg-color);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 18px; /* Increased font size for better readability */
+        }
+
+        button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Dark Mode */
+        :root {
+            --bg-color: #f8f9fa;
+            --form-bg-color: #ffffff;
+            --text-color: #333;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #333;
+                --form-bg-color: #444;
+                --text-color: #eee;
+            }
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 600px) {
+            form {
+                max-width: 90%;
+            }
+
+            input, select, button {
+                padding: 12px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <form id="redirectForm">
+        <label for="mobile">Enter Mobile Number (11 digits):</label><br>
+        <input type="tel" id="mobile" name="mobile" pattern="[0-9]{11}" required><br>
+        <label for="rate">Select Rate:</label><br>
+        <select id="rate" name="rate" required>
+            <!-- Options will be populated dynamically using JavaScript -->
+        </select><br><br>
+        <input type="number" id="rateInput" name="rateInput" style="display: none;"><br><br>
+        <button type="submit">Proceed</button>
+    </form>
+
+    <script>
+        // Function to fetch CSV file and populate dropdown options
+function populateDropdown() {
+    fetch('rates.csv')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.text();
+        })
+        .then(data => {
+            console.log("CSV data loaded:", data); // Log data to verify it's loading
+            const rows = data.trim().split('\n');
+            const selectElement = document.getElementById('rate');
+            const rateInput = document.getElementById('rateInput');
+
+            rows.forEach((row, index) => {
+                if (index !== 0) { // Skip the header row
+                    const [rate, description] = row.split(',');
+                    const optionElement = document.createElement('option');
+                    optionElement.textContent = `${rate.trim()} - ${description.trim()}`;
+                    optionElement.value = rate.trim();
+                    selectElement.appendChild(optionElement);
+                }
+            });
+        })
+        .catch(error => {
+            console.error("Error loading CSV file:", error); // Log any errors
+        });
+}
+
+
+        // Call function to populate dropdown when the page loads
+        populateDropdown();
+
+        // Add event listener to form submission
+        document.getElementById("redirectForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            var mobileNumber = document.getElementById("mobile").value;
+            var rateSelect = document.getElementById("rate");
+            var rate = rateSelect.value === "Others" ? document.getElementById("rateInput").value : rateSelect.value;
+            var redirectUrl = "https://payments.wifree.network/xendit/production/purchase_voucher.php?portal_key=65d79326d79a7&mobile=" + mobileNumber + "&amount=" + rate;
+            window.location.href = redirectUrl;
+        });
+    </script>
+</body>
+</html>

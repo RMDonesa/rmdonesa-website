@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device and Browser Checklist</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+        }
+        .checklist {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #f9f9f9;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <h1>Device and Browser Checklist</h1>
+    <div class="checklist">
+        <p><strong>Operating System:</strong> <span id="os"></span></p>
+        <p><strong>Browser:</strong> <span id="browser"></span></p>
+        <p><strong>WebView Environment:</strong> <span id="webview"></span></p>
+        <p><strong>Screen Dimensions:</strong> <span id="screen"></span></p>
+        <p><strong>User-Agent:</strong> <span id="userAgent"></span></p>
+    </div>
+    <script>
+        function getOperatingSystem(userAgent) {
+            if (/windows/i.test(userAgent)) return "Windows";
+            if (/macintosh|mac os x/i.test(userAgent)) return "macOS";
+            if (/android/i.test(userAgent)) return "Android";
+            if (/iphone|ipad|ipod/i.test(userAgent)) return "iOS";
+            return "Unknown";
+        }
+
+        function getBrowser(userAgent) {
+            if (/vivobrowser/i.test(userAgent)) return "VivoBrowser";
+            if (/chrome/i.test(userAgent) && !/edge|edg|opr/i.test(userAgent)) return "Chrome";
+            if (/safari/i.test(userAgent) && !/chrome|crios/i.test(userAgent)) return "Safari";
+            if (/firefox/i.test(userAgent)) return "Firefox";
+            if (/edg/i.test(userAgent)) return "Edge";
+            if (/opr|opera/i.test(userAgent)) return "Opera";
+            return "Unknown Browser";
+        }
+
+        function isWebView(userAgent) {
+            const standalone = window.navigator.standalone;
+            const webviewIndicators = /(wv|WebView|Version\/[\d.]+ Mobile\/\w+ Safari)/i;
+            return standalone === false || webviewIndicators.test(userAgent) ? "Yes" : "No";
+        }
+
+        function displayChecklist() {
+            const userAgent = navigator.userAgent;
+            const os = getOperatingSystem(userAgent);
+            const browser = getBrowser(userAgent);
+            const webview = isWebView(userAgent);
+            const screenInfo = `${window.innerWidth}x${window.innerHeight}`;
+
+            document.getElementById("os").textContent = os;
+            document.getElementById("browser").textContent = browser;
+            document.getElementById("webview").textContent = webview;
+            document.getElementById("screen").textContent = screenInfo;
+            document.getElementById("userAgent").textContent = userAgent;
+        }
+
+        // Run on page load
+        displayChecklist();
+    </script>
+</body>
+</html>

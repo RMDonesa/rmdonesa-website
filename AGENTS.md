@@ -1,17 +1,44 @@
-# Project Rules & Stack
-- **Local Hardware:** Orange Pi Zero 3 + NAS (`10.0.100.5` running `go2rtc`—never modify `go2rtc` ports).
-- **Domain:** `rmdonesa.com` (n8n + Flask webhooks).
-- **Safety Rule:** Never hardcode API keys or passwords. Output compiled/encrypted builds to `dist/` (ignored in `.gitignore`) so `main` stays unencrypted and reversible.
-- **Coding Style:** Keep files modular (under 250 lines). Explain all changes clearly.
+# rmdonesa.com — Project Rules & Stack
+- **Stack:** static HTML/CSS/JS + plain PHP, served by the `nginx` container (linuxserver/nginx, PHP-FPM) on the Unraid NAS (`ssh nas` = root@10.0.100.5).
+- **Request path:** Cloudflare Tunnel → Nginx Proxy Manager (`rmdonesa.com` → `10.0.100.5:8085`) → `nginx` container. `movies.rmdonesa.com` hits the same container via `movies.conf` (static only, **no PHP**).
+- **NAS paths:** repo root = `/mnt/cache_drive/appdata/rmdonesa_web` (= `/config/www` in the container). Site configs: `/mnt/cache_drive/appdata/nginx/nginx/site-confs/` (`default.conf`, `movies.conf`).
+- **Never touch:** other containers' ports or configs (`go2rtc`, NPM, Cloudflared, n8n) unless asked.
 
-## Hardware safety
-- Ask before changing GPIO relay, MikroTik enrollment, or smoke/earthquake webhook code; they control real devices.
+## Project map
+- `html/` — web root of rmdonesa.com (`index.php`, `llms.txt`, `sitemap.xml`, `robots.txt`).
+  - `RMP/` — hotspot/voucher tools and MikroTik scripts; `RMP/lazy/` captive-portal templates.
+  - `redtop/` — voucher generator + viewer. `api/` — router/device panel endpoints.
+  - `3d-printing/`, `automation/`, `dns/`, `kurifot/` — portfolio pages.
+- `movies/` — web root of movies.rmdonesa.com (static player; its PHP is not executed).
+- `lib/env.php` — `.env` loader; `.env` lives at repo root, outside both web roots.
+
+## Secrets
+- Never hardcode keys or passwords. PHP reads them with `env('KEY')` from `.env`; list every key in `.env.example`.
+- Browser JS can't read `.env`: use a gitignored `*.js` config plus a committed `*.example.js` (`tmdb-config.js`, `config2.js`).
+- Never put secrets in files under `html/` or `movies/`: everything there is downloadable.
+- Output compiled/encrypted builds to `dist/` (gitignored) so `main` stays readable.
+
+## Data & media (NAS only, gitignored)
+- Runtime data the PHP writes (voucher JSON, `voucherprint/`, `router_data.json`, logs) and media (`Downloads/`, `3d-printing/timelapse|gallery`, `kurifot/download/`) stay on the NAS. A deploy must never overwrite or delete them.
+
+## Hardware & safety
+- Ask before changing MikroTik/RouterOS code (`RMP/voucher/*`, `RMP/submit*.php`, `api/senduser.php`, `*.rsc`): it controls real routers and customer access.
 - Work on a feature branch, never directly on main. Commit small working checkpoints.
+- Coding style: keep new files modular (under 250 lines). Explain all changes clearly.
 
 ## UI rules
-- Keep the current stack (Flask + vanilla HTML/CSS/JS) unless a change is agreed first.
+- Keep the current stack (vanilla HTML/CSS/JS + PHP) unless a change is agreed first.
 - Mobile-first: must work at 375px wide and on desktop. Use CSS variables; support dark mode.
-- Live data (solar, battery, relays) must show loading, error and stale states.
+- Live data (router status, vouchers, devices) must show loading, error and stale states.
+
+## Deploy
+- Not automated yet: proposed `git pull` on the NAS + `/deploy-site` skill (see HANDOFF.md).
+- First deploy needs `.env` and `movies/movie/js/tmdb-config.js` copied to the NAS by hand.
+
+## Token efficiency
+- Search with targeted grep/find before reading; read only the lines you need.
+- Don't re-read files you just edited or re-run commands whose output you already have.
+- Skip vendored/minified files (`*.min.js`, `routeros_api.class.php`) unless the task is about them.
 
 ## Relay protocol
 - Session start: read HANDOFF.md, then run git log --oneline -n 10.

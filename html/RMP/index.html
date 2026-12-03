@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenVPN MikroTik Configuration</title>
+</head>
+<body>
+    <h1>OpenVPN MikroTik Configuration</h1>
+    <form action="submit.php" method="post">
+        <label for="user_ip">User MikroTik IP:</label><br>
+        <input type="text" id="user_ip" name="user_ip" required><br>
+        
+        <label for="username">Username:</label><br>
+        <input type="text" id="username" name="username" required><br>
+        
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password" required><br>
+        
+        <label for="secret">OpenVPN Password:</label><br>
+        <input type="text" id="secret" name="secret" required><br>
+        
+        <label for="server_address">CHR Public IP Address:</label><br>
+        <input type="text" id="server_address" name="server_address" required><br>
+        
+        <input type="submit" value="Generate Configuration">
+    </form>
+</body>
+</html>

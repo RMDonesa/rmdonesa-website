@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base64 URL Encoder for Voucher Code</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        input[type="text"] {
+            padding: 8px;
+            width: 300px;
+            font-size: 14px;
+        }
+        button {
+            padding: 8px 12px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        #encodedResult {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Base64 URL Encoder for Voucher Code</h1>
+    <p>Enter your voucher code and click "Encode to Base64" to generate the URL-safe base64 string.</p>
+
+    <input type="text" id="voucherCode" placeholder="Enter voucher code" />
+    <button onclick="encodeToBase64()">Encode to Base64</button>
+
+    <div id="encodedResult"></div>
+
+    <script>
+        function encodeToBase64() {
+            var voucherCode = document.getElementById('voucherCode').value;
+            if (voucherCode.trim() === '') {
+                alert('Please enter a voucher code.');
+                return;
+            }
+
+            // Encode the voucher code to base64
+            var encoded = btoa(voucherCode); // btoa() is used to encode to base64
+            var encodedUrl = "http://10.0.0.1/login?voucher_log=" + encoded; // Construct the full URL with base64 encoded voucher_log
+
+            // Show the base64 encoded URL
+            document.getElementById('encodedResult').innerHTML = `
+                <strong>Generated URL:</strong><br>
+                <a href="${encodedUrl}" target="_blank">${encodedUrl}</a>
+            `;
+        }
+    </script>
+</body>
+</html>

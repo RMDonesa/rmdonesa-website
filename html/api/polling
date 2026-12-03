@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RM Remote</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #181818;
+            color: #ccc;
+            padding: 20px;
+        }
+
+        h2 { text-align: center; }
+
+        .device-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+            padding: 0 20px;
+        }
+
+        .device-card {
+            background-color: #2d2d2d;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .device-card:hover { transform: translateY(-5px); }
+
+        .button-group { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-on { background-color: #28a745; color: white; }
+        .btn-off { background-color: #dc3545; color: white; }
+        .btn-script { background-color: #007bff; color: white; /*width: 100%;*/ margin-top: 10px; }
+
+        .status {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* ✅ MODAL STYLING */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #2d2d2d;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+          /*  width: 400px;*/
+        }
+
+        .btn-close { background-color: #dc3545; color: white; width: 100%; margin-top: 10px; }
+
+        /* ✅ Notification for "Script Copied" */
+        #copyNotification {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.3);
+            font-weight: bold;
+            z-index: 1000;
+        }
+.device-card.offline {
+    opacity: 0.5;
+    pointer-events: none;
+    filter: grayscale(100%);
+}
+.btn-greyed-out {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+/* Notification styles */
+.status-notification {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    font-weight: bold;
+    z-index: 1000;
+    transition: opacity 0.5s ease-in-out;
+    text-align: center; /* Ensures text is centered */
+    white-space: nowrap; /* Prevents text wrapping if needed */
+}
+
+
+.status-notification.error {
+    background: #dc3545; /* Red for errors */
+}
+
+.status-notification.success {
+    background: #28a745; /* Green for success */
+}
+
+
+    </style>
+
+    <script>
+        let devices = [];
+        let isAdmin = false;
+        let currentDeviceIndex = null;
+
+        function checkAdmin() {
+            const urlParams = new URLSearchParams(window.location.search);
+            isAdmin = urlParams.get("user") === "admin";
+        }
+
+        async function loadDevices() {
+            try {
+                checkAdmin();
+                const response = await fetch('/api/devices.json?v=' + Date.now());
+                if (!response.ok) throw new Error('Failed to load JSON');
+
+                devices = await response.json();
+                renderDevices();
+            } catch (error) {
+                console.error("Error loading devices.json:", error);
+            }
+        }
+
+        function renderDevices() {
+    const deviceContainer = document.getElementById("deviceContainer");
+    deviceContainer.innerHTML = '';
+
+    devices.forEach((device, index) => {
+        if (!isAdmin && !device.enabled) {
+            return;
+        }
+
+        let buttonsHTML = generateButtonsHTML(device, index);
+        let scriptButton = isAdmin ? `<button class="btn btn-script" onclick="openScriptModal(${index})">Generate Scripts</button>` : "";
+
+        // Set the offline class based on the device's initial online status
+        let offlineClass = device.online === false ? 'offline' : '';
+
+        deviceContainer.innerHTML += `
+            <div class="device-card ${offlineClass}" id="device-${device.device_id}">
+                <h3>${device.name}</h3>
+                <p>${getDeviceTypeText(device.type)}</p>
+                <div class="status" id="status-${device.device_id}">Loading...</div>
+                <div>${buttonsHTML}</div>
+                ${scriptButton}
+            </div>
+        `;
+
+        getDeviceStatus(device.device_id);
+    });
+}
+
+
+
+        function getDeviceTypeText(type) {
+            return type === 1 ? "Plug" : type === 2 ? "Multi-Socket" : "Light";
+        }
+
+        function generateButtonsHTML(device, index) {
+    let buttons = "";
+
+    // Check if the device is offline
+    let isOffline = !device.online;
+    let deviceClass = isOffline ? 'device-greyed-out' : ''; // Apply greyed-out class to the device if offline
+
+    if (device.type === 2) {  // Multi-socket devices
+    for (let i = 1; i <= device.outlets; i++) {
+        // Get the outlet name from outlet_names or fallback to "Outlet i"
+        let outletName = device.outlet_names ? device.outlet_names[i - 1] : `Outlet ${i}`;
+        let statusSymbol = "--"; // Default unknown state
+        let outletKey = `switch_${i}`;
+        let outletStatus = device.status ? device.status[outletKey] : null;
+        
+        let isEnabled = (device.button_enabled && device.button_enabled[i - 1] !== undefined) 
+                ? device.button_enabled[i - 1] 
+                : true; // Default to true if missing
+
+        let shouldDisable = !isAdmin && !isEnabled; // Disable only if NOT admin and button is disabled in JSON
+
+        // Correctly handle the outlet status
+        if (outletStatus === true) {
+            statusSymbol = "✅"; // On
+        } else if (outletStatus === false) {
+            statusSymbol = "❌"; // Off
+        }
+
+       buttons += `
+    <div class="outlet-container ${deviceClass}">
+        <div style="${shouldDisable ? 'display: none;' : ''}">
+    ${outletName}: <span id="outlet-status-${device.device_id}-${i}">${statusSymbol}</span>
+</div>
+
+        ${shouldDisable ? '' : `
+        <div class="button-group">
+            <button class="btn btn-on" onclick="controlDevice('${device.device_id}', 'on', ${i})">ON</button>
+            <button class="btn btn-off" onclick="controlDevice('${device.device_id}', 'off', ${i})">OFF</button>
+        </div>`}
+    </div>`;
+
+    }
+}
+ else if (device.type === 1) {  // Single-plug devices
+        let statusSymbol = "--"; // Default unknown state
+        let outletStatus = device.status ? device.status.switch_1 : null;
+
+        // Log the specific outlet status for debugging
+        console.log(`Device ${device.device_id} - Outlet 1 Status:`, outletStatus);
+
+        // Handle single-plug status
+        if (outletStatus === true) {
+            statusSymbol = "✅"; // ON
+        } else if (outletStatus === false || outletStatus === null) {
+            statusSymbol = "❌"; // OFF or null means it's off
+        } else {
+            statusSymbol = "--"; // Unknown
+        }
+
+        buttons = `
+            <div class="outlet-container ${deviceClass}">
+                <div>Outlet 1: <span id="outlet-status-${device.device_id}-1">${statusSymbol}</span></div>
+                <div class="button-group">
+                    <button class="btn btn-on" onclick="controlDevice('${device.device_id}', 'on')">ON</button>
+                    <button class="btn btn-off" onclick="controlDevice('${device.device_id}', 'off')">OFF</button>
+                </div>
+            </div>`;
+    } else if (device.type === 3 || device.type === 4) {  // Lights (type 3) or Remote Devices (type 4)
+        let statusSymbol = "--"; // Default unknown state
+        let outletStatus = device.status ? device.status.switch_1 : null; // Assuming light/remote device has only one switch
+
+        // Log the outlet status for debugging
+        console.log(`Device ${device.device_id} - Light/Remote Status:`, outletStatus);
+
+        // Handle Light or Remote Device status
+        if (outletStatus === true) {
+            statusSymbol = "✅"; // On
+        } else if (outletStatus === false) {
+            statusSymbol = "❌"; // Off
+        } else {
+            statusSymbol = "--"; // Unknown
+        }
+
+        buttons = `
+            <div class="outlet-container ${deviceClass}">
+                <div>Light/Remote: <span id="outlet-status-${device.device_id}-1">${statusSymbol}</span></div>
+                <div class="button-group">
+                    <button class="btn btn-on" onclick="controlDevice('${device.device_id}', 'on')">ON</button>
+                    <button class="btn btn-off" onclick="controlDevice('${device.device_id}', 'off')">OFF</button>
+                </div>
+            </div>`;
+    }
+
+    return buttons;
+}
+
+
+
+
+
+
+
+
+
+
+
+        async function getDeviceStatus(device_id) {
+    try {
+        const response = await fetch(`https://momo23.lol/devicestatus.php?device_id=${device_id}`);
+        const data = await response.json();
+
+        console.log("Full API Response for device_id:", device_id);
+        console.log(data);
+
+        let deviceCard = document.getElementById(`device-${device_id}`);
+        let statusElement = document.getElementById(`status-${device_id}`);
+
+        if (data.success) {
+            const isOnline = data.device_info.online !== undefined ? data.device_info.online : true;
+            let statusText = "";
+            let allOutletsOffline = true;
+
+            devices.forEach(device => {
+                if (device.device_id === device_id) {
+                    device.status = {}; // Reset the status map before updating
+
+                    if (device.type === 2) {  // Multi-outlet device
+                        for (let i = 1; i <= device.outlets; i++) {
+                            let outletKey = `switch_${i}`;
+                            let outletStatus = data.device_info.status[outletKey];
+
+                            // Log the outlet status for each outlet
+                            console.log(`Device ${device_id}, Outlet ${i} status:`, outletStatus);
+
+                            device.status[outletKey] = outletStatus;
+
+                            // Dynamically update the status text next to the outlet
+                            let statusSymbol = outletStatus === true ? "✅" : outletStatus === false ? "❌" : "--";
+                            document.getElementById(`outlet-status-${device.device_id}-${i}`).innerText = statusSymbol;
+
+                            // If any outlet is ON, we don't want to grey out the device
+                            if (outletStatus === true) {
+                                allOutletsOffline = false; // At least one outlet is online
+                            }
+                        }
+                    } else if (device.type === 1) {  // Single outlet device
+                        let outletStatus = data.device_info.status.switch_1;
+
+                        // Log the outlet status for single outlet devices
+                        console.log(`Device ${device_id} - Single outlet status:`, outletStatus);
+
+                        // Update the status of outlet 1
+                        let statusSymbol = outletStatus === true ? "✅" : outletStatus === false ? "❌" : "--";
+                        document.getElementById(`outlet-status-${device.device_id}-1`).innerText = statusSymbol;
+                    } else if (device.type === 3 || device.type === 4) {  // Light/Remote Device
+                        let outletStatus = data.device_info.status.switch_1;
+
+                        // Log the outlet status for light/remote devices
+                        console.log(`Device ${device_id} - Light/Remote status:`, outletStatus);
+
+                        // Update the status of outlet 1
+                        let statusSymbol = outletStatus === true ? "✅" : outletStatus === false ? "❌" : "--";
+                        document.getElementById(`outlet-status-${device.device_id}-1`).innerText = statusSymbol;
+                    }
+                }
+            });
+
+            if (!isOnline) {
+                deviceCard.classList.add("offline");
+                statusElement.innerHTML = "😴 Device Offline"; // You can update this as needed
+            } else {
+                deviceCard.classList.remove("offline");
+                statusElement.innerHTML = "💪 Device Online"; // You can update this as needed
+            }
+
+            
+
+        } else {
+            statusElement.innerHTML = `Error: ${data.msg}`;
+            deviceCard.classList.add("offline");
+        }
+    } catch (error) {
+        console.error("❌ Error fetching device status:", error);
+        document.getElementById(`status-${device_id}`).innerHTML = "Error fetching status!";
+        document.getElementById(`device-${device_id}`).classList.add("offline");
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        async function controlDevice(device_id, command, outlet = null) {
+    let url = `https://momo23.lol/devicecontrol.php?device_id=${device_id}&command=${command}`;
+    if (outlet) url += `&type=2&outlet=${outlet}`;
+
+    try {
+        // Send the command
+        await fetch(url);
+
+        // Show success notification
+        showNotification("Command sent successfully!", "success");
+
+        // Refresh the device status after 3 seconds
+        setTimeout(() => getDeviceStatus(device_id), 3000);  // Refresh status after 3 seconds
+    } catch (error) {
+        console.error("❌ Error sending command:", error);
+
+        // Show error notification
+        showNotification("Failed to send the command.", "error");
+    }
+}
+
+
+function showNotification(message, type) {
+    const notification = document.getElementById("statusNotification");
+    notification.innerHTML = message;
+    
+    // Clear any previous types
+    notification.classList.remove("success", "error");
+    
+    // Add the correct type class (success or error)
+    notification.classList.add(type);
+
+    // Display the notification
+    notification.style.display = "block";
+    notification.style.opacity = 1;
+
+    // Hide the notification after 3 seconds
+    setTimeout(() => {
+        notification.style.opacity = 0;
+        setTimeout(() => {
+            notification.style.display = "none";
+        }, 500);  // Wait for opacity transition to finish
+    }, 3000);
+}
+
+
+
+        function openScriptModal(index) {
+            currentDeviceIndex = index;
+            let device = devices[index];
+            let scriptContent = "";
+
+            if (device.type === 2) {
+                for (let i = 1; i <= device.outlets; i++) {
+                    scriptContent += `
+                        <button class="btn btn-on" onclick="copyScript('${device.device_id}', 'on', ${i})">Outlet ${i} ON</button>
+                        <button class="btn btn-off" onclick="copyScript('${device.device_id}', 'off', ${i})">Outlet ${i} OFF</button><br>`;
+                }
+            } else {
+                scriptContent += `
+                    <button class="btn btn-on" onclick="copyScript('${device.device_id}', 'on')">Turn ON</button>
+                    <button class="btn btn-off" onclick="copyScript('${device.device_id}', 'off')">Turn OFF</button>`;
+            }
+
+            document.getElementById("scriptModal").innerHTML = `
+    <div class="modal-content">
+        <h3>Generate Script</h3>
+        <label>
+            <input type="checkbox" id="mikrotikCheckbox"> For Mikrotik
+        </label>
+        <br><br>
+        ${scriptContent}
+        <button class="btn btn-close" onclick="closeModal()">Close</button>
+    </div>`;
+
+            document.getElementById("scriptModal").style.display = "flex";
+        }
+
+        function copyScript(device_id, command, outlet = null) {
+    let isMikrotik = document.getElementById("mikrotikCheckbox")?.checked;
+    let script;
+
+    if (isMikrotik) {
+        let url = `https://momo23.lol/devicecontrol.php?device_id=${device_id}&command=${command}`;
+        if (outlet) url += `&type=2&outlet=${outlet}`;
+        script = `/tool fetch url="${url}" mode=https keep-result=no`;
+    } else {
+        script = `https://momo23.lol/devicecontrol.php?device_id=${device_id}&command=${command}`;
+        if (outlet) script += `&type=2&outlet=${outlet}`;
+    }
+
+    navigator.clipboard.writeText(script).then(() => {
+        document.getElementById("copyNotification").style.display = "block";
+        setTimeout(() => {
+            document.getElementById("copyNotification").style.display = "none";
+        }, 2000);
+    });
+}
+
+
+        function closeModal() {
+            document.getElementById("scriptModal").style.display = "none";
+        }
+
+        setInterval(() => {
+            devices.forEach(device => {
+                getDeviceStatus(device.device_id);
+            });
+        }, 2000);
+
+        window.onload = loadDevices;
+        
+        
+    </script>
+</head>
+<body>
+<h2>RM Device</h2>
+
+<div class="device-container" id="deviceContainer"></div>
+
+<div class="modal" id="scriptModal"></div>
+<div id="copyNotification">✅ Script Copied to Clipboard!</div>
+<!-- Add this below <div class="device-container" id="deviceContainer"></div> -->
+<div id="statusNotification" class="status-notification"></div>
+
+
+</body>
+</html>

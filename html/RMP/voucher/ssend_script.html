@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MikroTik API Terminal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        .container {
+            width: 50%;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        .status-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #28a745;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+            transition: opacity 0.3s;
+        }
+        .terminal {
+            width: 100%;
+            height: 150px;
+            background-color: #000;
+            color: #00ff00;
+            font-family: "Courier New", Courier, monospace;
+            padding: 10px;
+            border: 2px solid #333;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            resize: none;
+        }
+        .btn {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Section -->
+        <div id="loginSection">
+            <h2>Login to MikroTik Router</h2>
+            <form id="loginForm" method="POST" action="send_script.php">
+                <label for="ip">Router IP:</label><br>
+                <input type="text" id="ip" name="ip" placeholder="Enter MikroTik IP" required><br><br>
+
+                <label for="username">Username:</label><br>
+                <input type="text" id="username" name="username" placeholder="Enter Username" required><br><br>
+
+                <label for="password">Password:</label><br>
+                <input type="password" id="password" name="password" placeholder="Enter Password" required><br><br>
+
+                <button type="submit" class="btn">Login</button>
+            </form>
+            <div id="loginStatus" style="color: green;"></div>
+        </div>
+
+        <!-- Script Section (Visible only after login) -->
+        <div id="scriptSection" style="display:none;">
+            <h2>Enter MikroTik Script</h2>
+            <form id="scriptForm" method="POST" action="send_script.php">
+                <label for="script">Script:</label><br>
+                <textarea id="script" name="script" class="terminal" placeholder="Type script commands here..." required></textarea><br><br>
+
+                <button type="submit" class="btn">Send Script</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="statusBox" class="status-box">
+        <p id="statusText"></p>
+    </div>
+
+    <script>
+    const loginForm = document.getElementById('loginForm');
+    const loginStatus = document.getElementById('loginStatus');
+    const loginSection = document.getElementById('loginSection');
+    const scriptSection = document.getElementById('scriptSection');
+
+    // Store credentials after login
+    let storedCredentials = {};
+
+    loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const ip = document.getElementById('ip').value;
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        loginStatus.textContent = 'Logging in...';
+
+        // Send login details to PHP script
+        fetch('send_script.php', {
+            method: 'POST',
+            body: new URLSearchParams({
+                ip: ip,
+                username: username,
+                password: password,
+                login: true // To indicate it's a login request
+            })
+        })
+        .then(response => response.json())  // Parse the JSON response
+        .then(data => {
+            if (data.message === "Login successful") {
+                loginStatus.textContent = 'Logged in successfully!';
+                loginSection.style.display = 'none';  // Hide login section
+                scriptSection.style.display = 'block'; // Show script section
+
+                // ✅ Store credentials for later use
+                storedCredentials = { ip, username, password };
+            } else {
+                loginStatus.textContent = 'Login failed!';
+            }
+        })
+        .catch(error => {
+            loginStatus.textContent = 'Error connecting to MikroTik!';
+            console.error('Error:', error);
+        });
+    });
+
+    const scriptForm = document.getElementById('scriptForm');
+
+    scriptForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const script = document.getElementById('script').value;
+
+        // Make sure we have stored credentials
+        if (!storedCredentials.ip || !storedCredentials.username || !storedCredentials.password) {
+            alert("You must log in first.");
+            return;
+        }
+
+        // Build the payload
+        const payload = new URLSearchParams();
+        payload.append('ip', storedCredentials.ip);
+        payload.append('username', storedCredentials.username);
+        payload.append('password', storedCredentials.password);
+        payload.append('script', script);
+console.log("Sending script with payload:", {
+    ip: storedCredentials.ip,
+    username: storedCredentials.username,
+    password: storedCredentials.password,
+    script: script
+});
+
+        // Send the script
+        fetch('send_script.php', {
+            method: 'POST',
+            body: payload
+        })
+        .then(response => response.json())
+        .then(data => {
+            alert(data.message);
+            console.log("RouterOS Response:", data.responses);
+        })
+        .catch(error => {
+            alert("Failed to send script.");
+            console.error('Script send error:', error);
+            
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Print Vouchers</title>
+    <style>
+        @media print {
+            @page {
+                size: 279.4mm 215.9mm !important;
+                margin: 20mm !important;
+            }
+            .button-group, #settingsModal {
+                display: none !important;
+            }
+            .pagebreak {
+                clear: both;
+                page-break-after: right;
+            }
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 5pt;
+            margin: 0;
+        }
+
+        .parent-div {
+            display: flex;
+            flex-flow: row wrap;
+            justify-content: space-around;
+            padding: 0;
+        }
+
+        .voucher-template {
+            width: calc((215.9mm - 25.4mm) / 3);
+            height: max-content;
+            border: 2px dotted #485460;
+            border-radius: 10px;
+            margin: 5px 0 0 5px;
+            padding: 5px 0 10px 5px;
+            float: left;
+        }
+
+        .vendo-name {
+            color: var(--tag-color, #ff7f50);
+        }
+
+        .voucher-container {
+            padding: 2px 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .voucher-title {
+            display: block;
+            text-align: center;
+            font-weight: bold;
+            font-size: var(--voucher-title-font-size, 2rem);
+        }
+
+        .column-1 { float: left; width: 45%; }
+        .column-2 { float: right; width: 55%; }
+
+        hr { border: 2px solid #485460; }
+
+        .qr-wrapper { margin-top: 7px; text-align: center; }
+        .qr-scan { text-transform: uppercase; font-size: 8px; display: block; }
+        .qr-img { display: inline; margin: 0 auto; max-width: 75px; }
+
+        .voucher-code { text-transform: uppercase; font-weight: bold; }
+        
+        .dtl-col1 { font-size: 13px; float: left; width: 50%; }
+        .dtl-col2 { font-size: 13px; float: right; width: 50%; }
+        .dtl-row { padding: 2px; }
+
+        .row:after { content: ""; display: table; clear: both; }
+
+        .hide { display: none; }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .btn {
+            font-family: inherit;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
+        .btn-print { background-color: #38a169; color: white; }
+        .btn-edit { background-color: #3182ce; color: white; }
+        .btn-clear { background-color: #e53e3e; color: white; }
+        .btn-load { background-color: #805ad5; color: white; }
+    </style>
+</head>
+
+<body>
+    <div class="button-group">
+        <label style="margin-left: 10px;">
+            <input type="radio" name="sourceMode" value="local" checked> Local Storage
+        </label>
+        <label style="margin-left: 10px;">
+            <input type="radio" name="sourceMode" value="json"> Paste JSON
+        </label>
+
+        <label for="vendoName" id="vendoLabel" style="display:none; margin-left:10px;">Vendo Name:</label>
+        <input type="text" id="vendoName" placeholder="Enter Vendo Name" value="Vendo Name" style="display:none; margin-left:5px;" />
+
+        <textarea id="jsonInput" placeholder="Paste your JSON here" style="display:none; width: 100%; margin-top: 0.5rem; height:150px;"></textarea>
+
+        <button id="loadJsonBtn" class="btn btn-load" style="display:none;">Load JSON</button>
+        <button id="printBtn" class="btn btn-print" onclick="window.print()">Print</button>
+        <button id="editBtn" class="btn btn-edit" onclick="openSettingsModal()">Edit</button>
+        <button id="clearBtn" class="btn btn-clear" onclick="window.location.href='generator'">Return to Generator</button>
+    </div>
+
+    <div id="voucherList" class="parent-div hide"></div>
+
+    <div id="settingsModal" style="display:none; position:fixed; top:20%; left:50%; transform:translateX(-50%); background:#fff; padding:20px; border:1px solid #ccc; border-radius:10px; z-index:1000; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h3>Edit Voucher Settings</h3>
+        <label>Tag Color:</label><br>
+        <input type="color" id="tagColorInput" /><br><br>
+
+        <label><input type="checkbox" id="showQRInput" /> Show QR Code</label><br><br>
+
+        <label>Voucher Title Font Size:</label><br>
+        <input type="range" id="fontSizeSlider" min="1" max="4" step="0.1" value="2" />
+        <span id="fontSizeValue">2rem</span><br><br>
+
+        <button class="btn btn-print" onclick="saveSettings()">Save</button>
+        <button class="btn btn-clear" onclick="closeSettingsModal()">Cancel</button>
+    </div>
+
+    <script>
+        let durationData = {};
+        let appSettings = { ip: "10.0.0.1", qrEnabled: true, tagColor: "#ff7f50" };
+
+        // Initialize Page
+        window.onload = async function() {
+            // Load Settings
+            const savedSettings = JSON.parse(localStorage.getItem("voucherSettings")) || {};
+            appSettings = { ...appSettings, ...savedSettings };
+            
+            document.body.style.setProperty('--tag-color', appSettings.tagColor);
+            const savedFontSize = localStorage.getItem('voucherTitleFontSize');
+            if (savedFontSize) {
+                document.body.style.setProperty('--voucher-title-font-size', savedFontSize);
+            }
+
+            // Fetch duration.json
+            try {
+                const res = await fetch('duration.json');
+                if (res.ok) durationData = await res.json();
+            } catch (err) {
+                console.warn('duration.json not found, standard formatting will be used.');
+            }
+
+            // Load data from LocalStorage
+            loadLocalData();
+        };
+
+        function getVoucherTemplate(showQR) {
+            const qrColumn = showQR ? 
+                `<div class="column-1">
+                    <div class="qr-wrapper">
+                        <span class="qr-scan">SCAN QR IMAGE</span>
+                        <img class="qr-img" alt="QR" loading="lazy" src="\${REPLACE_QR_CODE}" />
+                    </div>
+                </div>` : "";
+
+            const column2Style = showQR ? "" : "style='width:100%; display:flex; justify-content:center; align-items:center; flex-direction:column;'";
+
+            return `
+            <div class="voucher-template">
+                <div class="voucher-coupon voucher-wrapper column">
+                    <div class="voucher-container">
+                        ${qrColumn}
+                        <div class="column-2" ${column2Style}>
+                            <div class="dtls">
+                                <div class="voucher-title"><span class="vendo-name">\${REPLACE_VENDO_NAME}</span></div>
+                                <hr />
+                                <div class="dtl-col1">
+                                    <div class="dtl-row">Code:</div>
+                                    <div class="dtl-row">Amount:</div>
+                                    <div class="dtl-row">Duration:</div>
+                                    <div class="dtl-row">Login to:</div>
+                                </div>
+                                <div class="dtl-col2">
+                                    <div class="dtl-row"><span class="voucher-code voucher-dtl">\${REPLACE_VOUCHER_CODE}</span></div>
+                                    <div class="dtl-row"><span class="voucher-amt voucher-dtl">\${REPLACE_AMOUNT} </span></div>
+                                    <div class="dtl-row"><span class="voucher-duration voucher-dtl">\${REPLACE_DURATION}</span></div>
+                                    <div class="dtl-row"><span class="voucher-ip-address voucher-dtl">\${REPLACE_IP_ADDRESS}</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        // Unified rendering function for both Local and JSON sources
+        function renderVouchers(vouchers) {
+            const listContainer = document.getElementById("voucherList");
+            if (vouchers.length === 0) {
+                listContainer.innerHTML = "";
+                listContainer.classList.add("hide");
+                return;
+            }
+
+            let html = "";
+            const template = getVoucherTemplate(appSettings.qrEnabled);
+
+            vouchers.forEach(v => {
+                let row = template;
+                row = row.replace(/\${REPLACE_VOUCHER_CODE}/g, v.code);
+                row = row.replace(/\${REPLACE_AMOUNT}/g, v.amount);
+                row = row.replace(/\${REPLACE_DURATION}/g, v.duration);
+                row = row.replace(/\${REPLACE_IP_ADDRESS}/g, appSettings.ip);
+                row = row.replace(/\${REPLACE_VENDO_NAME}/g, v.vendor);
+
+                if (appSettings.qrEnabled) {
+                    const loginUrl = `http://${appSettings.ip}/login?username=${v.code}`;
+                    row = row.replace(/\${REPLACE_QR_CODE}/g, `https://api.qrserver.com/v1/create-qr-code/?size=75x75&data=${encodeURIComponent(loginUrl)}`);
+                }
+                html += row;
+            });
+
+            listContainer.innerHTML = html;
+            listContainer.classList.remove("hide");
+        }
+
+        // Load From LocalStorage
+        function loadLocalData() {
+            const data = localStorage.getItem("voucherData");
+            if (!data) return;
+
+            const vouchers = [];
+            const localData = data.split("~");
+            
+            localData.forEach(group => {
+                if (!group) return;
+                const [vendor, amount, durationSec, codesStr] = group.split("|");
+                const codes = codesStr ? codesStr.split("#") : [];
+
+                codes.forEach(code => {
+                    vouchers.push({
+                        code: code,
+                        amount: parseFloat(amount).toFixed(2),
+                        duration: durationData[amount] || secondsToDhms(durationSec),
+                        vendor: vendor
+                    });
+                });
+            });
+            renderVouchers(vouchers);
+        }
+
+        // Load From JSON
+        document.getElementById('loadJsonBtn').addEventListener('click', () => {
+            const jsonText = document.getElementById('jsonInput').value.trim();
+            if (!jsonText) return alert('Please paste JSON first.');
+
+            let jsonData;
+            try {
+                jsonData = JSON.parse(jsonText);
+            } catch(e) {
+                return alert('Invalid JSON format!');
+            }
+
+            const vendorName = document.getElementById('vendoName').value.trim() || "Vendo Name";
+            const vouchers = [];
+
+            for (const [amount, codes] of Object.entries(jsonData)) {
+                codes.forEach(code => {
+                    vouchers.push({
+                        code: code,
+                        amount: parseFloat(amount).toFixed(2),
+                        duration: durationData[amount] || "", 
+                        vendor: vendorName
+                    });
+                });
+            }
+            renderVouchers(vouchers);
+        });
+
+        // Mode Switcher (Local vs JSON)
+        document.querySelectorAll('input[name="sourceMode"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                const isJson = radio.value === 'json';
+                document.getElementById('jsonInput').style.display = isJson ? 'block' : 'none';
+                document.getElementById('loadJsonBtn').style.display = isJson ? 'inline-block' : 'none';
+                document.getElementById('vendoName').style.display = isJson ? 'inline-block' : 'none';
+                document.getElementById('vendoLabel').style.display = isJson ? 'inline-block' : 'none';
+                
+                if (!isJson) loadLocalData(); // Re-render local data if switched back
+            });
+        });
+
+        // Settings Modal Functions
+        function openSettingsModal() {
+            document.getElementById("tagColorInput").value = appSettings.tagColor;
+            document.getElementById("showQRInput").checked = appSettings.qrEnabled;
+            
+            const savedFontSize = localStorage.getItem('voucherTitleFontSize') || "2rem";
+            document.getElementById("fontSizeSlider").value = parseFloat(savedFontSize);
+            document.getElementById("fontSizeValue").innerText = savedFontSize;
+
+            document.getElementById("settingsModal").style.display = "block";
+        }
+
+        function saveSettings() {
+            appSettings.tagColor = document.getElementById("tagColorInput").value;
+            appSettings.qrEnabled = document.getElementById("showQRInput").checked;
+            const fontSize = document.getElementById("fontSizeSlider").value + "rem";
+
+            localStorage.setItem("voucherSettings", JSON.stringify(appSettings));
+            localStorage.setItem("voucherTitleFontSize", fontSize);
+
+            window.location.reload();
+        }
+
+        function closeSettingsModal() {
+            document.getElementById("settingsModal").style.display = "none";
+        }
+
+        document.getElementById("fontSizeSlider").addEventListener("input", function () {
+            const fontSize = this.value + "rem";
+            document.getElementById("fontSizeValue").innerText = fontSize;
+            document.body.style.setProperty('--voucher-title-font-size', fontSize);
+        });
+
+        // Utilities
+        function secondsToDhms(seconds) {
+            seconds = Number(seconds);
+            if (seconds === 0) return "0 Mins";
+            var d = Math.floor(seconds / (3600 * 24));
+            var h = Math.floor(seconds % (3600 * 24) / 3600);
+            var m = Math.floor(seconds % 3600 / 60);
+
+            var dDisplay = d > 0 ? d + (d == 1 ? " Day " : " Days ") : "";
+            var hDisplay = h > 0 ? h + (h == 1 ? " Hour " : " Hours ") : "";
+            var mDisplay = m > 0 ? m + (m == 1 ? " Min " : " Mins ") : "";
+            return (dDisplay + hDisplay + mDisplay).trim();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Print Vouchers</title>
+    <style>
+        @media print {
+            @page {
+                size: 279.4mm 215.9mm !important;
+                margin: 20mm !important;
+            }
+            .button-group, #settingsModal, #importModal {
+                display: none !important;
+            }
+            .pagebreak {
+                clear: both;
+                page-break-after: right;
+            }
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 5pt;
+            margin: 0;
+            background: #f7f9fa;
+        }
+
+        .parent-div {
+            display: flex;
+            flex-flow: row wrap;
+            justify-content: space-around;
+            padding: 0;
+        }
+
+        .voucher-template {
+            width: calc((215.9mm - 25.4mm) / 3);
+            height: max-content;
+            border: 2px dotted #485460;
+            border-radius: 10px;
+            margin: 5px 0 0 5px;
+            padding: 5px 0 10px 5px;
+            float: left;
+            background: #fff;
+        }
+
+        .vendo-name {
+            color: var(--tag-color, #ff7f50);
+        }
+
+        .voucher-container {
+            padding: 2px 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .voucher-title {
+            display: block;
+            text-align: center;
+            font-weight: bold;
+            font-size: var(--voucher-title-font-size, 2rem);
+        }
+
+        .column-1 { float: left; width: 45%; }
+        .column-2 { float: right; width: 55%; }
+
+        hr { border: 2px solid #485460; }
+
+        .qr-wrapper { margin-top: 7px; text-align: center; }
+        .qr-scan { text-transform: uppercase; font-size: 8px; display: block; }
+        .qr-img { display: inline; margin: 0 auto; max-width: 75px; }
+
+        .voucher-code { text-transform: uppercase; font-weight: bold; }
+        
+        .dtl-col1 { font-size: 13px; float: left; width: 50%; }
+        .dtl-col2 { font-size: 13px; float: right; width: 50%; }
+        .dtl-row { padding: 2px; }
+
+        .row:after { content: ""; display: table; clear: both; }
+
+        .hide { display: none; }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 1rem 0;
+            background: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            font-family: inherit;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
+        .btn-print { background-color: #38a169; color: white; }
+        .btn-edit { background-color: #3182ce; color: white; }
+        .btn-clear { background-color: #e53e3e; color: white; }
+        .btn-load { background-color: #805ad5; color: white; }
+        .btn-import { background-color: #d69e2e; color: white; }
+        
+        select.archive-select {
+            padding: 0.45rem 0.8rem;
+            border-radius: 6px;
+            border: 1px solid #cbd5e0;
+            font-weight: 600;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-card {
+            background: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 480px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .dropzone {
+            border: 2px dashed #a0aec0;
+            border-radius: 8px;
+            padding: 30px 20px;
+            margin: 15px 0;
+            cursor: pointer;
+            background: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        .dropzone.dragover {
+            border-color: #3182ce;
+            background: #ebf8ff;
+        }
+
+        .dropzone * {
+            pointer-events: none;
+        }
+
+        .dropzone p {
+            margin: 0;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .dropzone span {
+            font-size: 0.8rem;
+            color: #718096;
+            display: block;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="button-group">
+        <label>
+            <input type="radio" name="sourceMode" value="local" checked> Current Batch
+        </label>
+        <label>
+            <input type="radio" name="sourceMode" value="archive"> Print Archives (/voucherprint)
+        </label>
+
+        <select id="archiveSelect" class="archive-select" style="display:none;">
+            <option value="">-- Select Saved Archive --</option>
+        </select>
+        <button id="loadArchiveBtn" class="btn btn-load" style="display:none;" onclick="loadSelectedArchive()">Load File</button>
+
+        <button id="importBtn" class="btn btn-import" onclick="openImportModal()">Import JSON</button>
+        <button id="printBtn" class="btn btn-print" onclick="executePrint()">Print</button>
+        <button id="editBtn" class="btn btn-edit" onclick="openSettingsModal()">Edit Style</button>
+        <button id="clearBtn" class="btn btn-clear" onclick="window.location.href='./'">Return to Generator</button>
+    </div>
+
+    <div id="voucherList" class="parent-div hide"></div>
+
+    <div id="importModal" class="modal-overlay">
+        <div class="modal-card">
+            <h3 style="margin-top:0;">Import Vouchers from JSON</h3>
+            <p style="font-size:0.85rem; color:#666;">Choose a local .json file or drag & drop it anywhere.</p>
+            
+            <div id="dropZone" class="dropzone" onclick="document.getElementById('fileInput').click()">
+                <p>Drag and drop your JSON file here</p>
+                <span>or click to browse files</span>
+            </div>
+            <input type="file" id="fileInput" accept=".json" style="display:none;" onchange="handleFileSelect(event)" />
+
+            <div style="display:flex; justify-content:center; gap:10px; margin-top:15px;">
+                <button class="btn btn-clear" onclick="closeImportModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settingsModal" class="modal-overlay">
+        <div class="modal-card" style="text-align:left;">
+            <h3 style="margin-top:0;">Edit Voucher Settings</h3>
+            <label>Tag Color:</label><br>
+            <input type="color" id="tagColorInput" /><br><br>
+
+            <label><input type="checkbox" id="showQRInput" /> Show QR Code</label><br><br>
+
+            <label>Voucher Title Font Size:</label><br>
+            <input type="range" id="fontSizeSlider" min="1" max="4" step="0.1" value="2" />
+            <span id="fontSizeValue">2rem</span><br><br>
+
+            <div style="display:flex; gap:10px;">
+                <button class="btn btn-print" onclick="saveSettings()">Save</button>
+                <button class="btn btn-clear" onclick="closeSettingsModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Intercept drag/drop globally immediately upon script load
+        window.addEventListener('dragover', function(e) {
+            e.preventDefault();
+        }, false);
+
+        window.addEventListener('drop', function(e) {
+            e.preventDefault();
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                processFile(e.dataTransfer.files[0]);
+            }
+        }, false);
+
+        let durationData = {};
+        let appSettings = { ip: "10.0.0.1", qrEnabled: true, tagColor: "#ff7f50" };
+
+        window.onload = async function() {
+            try {
+                const savedSettings = JSON.parse(localStorage.getItem("voucherSettings")) || {};
+                appSettings = Object.assign({}, appSettings, savedSettings);
+            } catch(e) {}
+            
+            document.body.style.setProperty('--tag-color', appSettings.tagColor);
+            const savedFontSize = localStorage.getItem('voucherTitleFontSize');
+            if (savedFontSize) {
+                document.body.style.setProperty('--voucher-title-font-size', savedFontSize);
+            }
+
+            try {
+                const res = await fetch('duration.json');
+                if (res.ok) durationData = await res.json();
+            } catch (err) {}
+
+            loadLocalData();
+            fetchArchiveList();
+            setupModalDropZone();
+        };
+
+        function getVoucherTemplate(showQR) {
+            var qrColumn = showQR ? 
+                '<div class="column-1">' +
+                    '<div class="qr-wrapper">' +
+                        '<span class="qr-scan">SCAN QR IMAGE</span>' +
+                        '<img class="qr-img" alt="QR" loading="lazy" src="REPLACE_QR_CODE" />' +
+                    '</div>' +
+                '</div>' : '';
+
+            var column2Style = showQR ? '' : 'style="width:100%; display:flex; justify-content:center; align-items:center; flex-direction:column;"';
+
+            return '<div class="voucher-template">' +
+                '<div class="voucher-coupon voucher-wrapper column">' +
+                    '<div class="voucher-container">' +
+                        qrColumn +
+                        '<div class="column-2" ' + column2Style + '>' +
+                            '<div class="dtls">' +
+                                '<div class="voucher-title"><span class="vendo-name">REPLACE_VENDO_NAME</span></div>' +
+                                '<hr />' +
+                                '<div class="dtl-col1">' +
+                                    '<div class="dtl-row">Code:</div>' +
+                                    '<div class="dtl-row">Amount:</div>' +
+                                    '<div class="dtl-row">Duration:</div>' +
+                                    '<div class="dtl-row">Login to:</div>' +
+                                '</div>' +
+                                '<div class="dtl-col2">' +
+                                    '<div class="dtl-row"><span class="voucher-code voucher-dtl">REPLACE_VOUCHER_CODE</span></div>' +
+                                    '<div class="dtl-row"><span class="voucher-amt voucher-dtl">REPLACE_AMOUNT</span></div>' +
+                                    '<div class="dtl-row"><span class="voucher-duration voucher-dtl">REPLACE_DURATION</span></div>' +
+                                    '<div class="dtl-row"><span class="voucher-ip-address voucher-dtl">REPLACE_IP_ADDRESS</span></div>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>' +
+            '</div>';
+        }
+
+        function renderVouchers(vouchers) {
+            const listContainer = document.getElementById("voucherList");
+            if (!vouchers || vouchers.length === 0) {
+                listContainer.innerHTML = "";
+                listContainer.classList.add("hide");
+                return;
+            }
+
+            let html = "";
+            const template = getVoucherTemplate(appSettings.qrEnabled);
+
+            vouchers.forEach(v => {
+                let row = template;
+                row = row.replace(/REPLACE_VENDO_NAME/g, v.vendor || "JuanFi");
+                row = row.replace(/REPLACE_VOUCHER_CODE/g, v.code);
+                row = row.replace(/REPLACE_AMOUNT/g, v.amount);
+                row = row.replace(/REPLACE_DURATION/g, v.duration || "Unlimited");
+                row = row.replace(/REPLACE_IP_ADDRESS/g, appSettings.ip || "10.0.0.1");
+
+                if (appSettings.qrEnabled) {
+                    const loginUrl = "http://" + appSettings.ip + "/login?username=" + encodeURIComponent(v.code);
+                    row = row.replace(/REPLACE_QR_CODE/g, "https://api.qrserver.com/v1/create-qr-code/?size=75x75&data=" + encodeURIComponent(loginUrl));
+                }
+                html += row;
+            });
+
+            listContainer.innerHTML = html;
+            listContainer.classList.remove("hide");
+        }
+
+        function loadLocalData() {
+            const data = localStorage.getItem("voucherData");
+            if (!data) return;
+
+            const vouchers = [];
+            const localData = data.split("~");
+            
+            localData.forEach(group => {
+                if (!group) return;
+                const parts = group.split("|");
+                if (parts.length >= 4) {
+                    const vendor = parts[0];
+                    const amount = parts[1];
+                    const durationSec = parts[2];
+                    const codes = parts[3] ? parts[3].split("#") : [];
+
+                    codes.forEach(code => {
+                        vouchers.push({
+                            code: code,
+                            amount: parseFloat(amount).toFixed(2),
+                            duration: durationData[amount] || secondsToDhms(durationSec),
+                            vendor: vendor
+                        });
+                    });
+                }
+            });
+            renderVouchers(vouchers);
+        }
+
+        function parseAndRenderJson(jsonData) {
+            const vouchers = [];
+
+            // Case A: Structured Archive format with metadata
+            if (jsonData && jsonData.codes && Array.isArray(jsonData.codes)) {
+                const vendo = jsonData.vendo || "JuanFi";
+                const amount = parseFloat(jsonData.amount || "0").toFixed(2);
+                const duration = jsonData.duration || durationData[jsonData.amount] || "";
+
+                jsonData.codes.forEach(code => {
+                    vouchers.push({
+                        code: String(code),
+                        amount: amount,
+                        duration: duration,
+                        vendor: vendo
+                    });
+                });
+            }
+            // Case B: Simple flat list of codes
+            else if (Array.isArray(jsonData)) {
+                jsonData.forEach(item => {
+                    const code = typeof item === 'object' ? (item.username || item.code || '') : String(item);
+                    if (code) {
+                        vouchers.push({
+                            code: code,
+                            amount: "0.00",
+                            duration: "",
+                            vendor: "JuanFi"
+                        });
+                    }
+                });
+            }
+            // Case C: Legacy tier map format {"5": ["code1", "code2"]}
+            else if (typeof jsonData === 'object' && jsonData !== null) {
+                for (const [amount, codes] of Object.entries(jsonData)) {
+                    if (Array.isArray(codes)) {
+                        codes.forEach(code => {
+                            vouchers.push({
+                                code: String(code),
+                                amount: parseFloat(amount).toFixed(2),
+                                duration: durationData[amount] || "",
+                                vendor: "JuanFi"
+                            });
+                        });
+                    }
+                }
+            }
+
+            if (vouchers.length === 0) {
+                alert("No voucher codes found in this JSON file.");
+                return;
+            }
+            renderVouchers(vouchers);
+        }
+
+        function openImportModal() {
+            document.getElementById("importModal").style.display = "flex";
+        }
+
+        function closeImportModal() {
+            document.getElementById("importModal").style.display = "none";
+            document.getElementById("fileInput").value = "";
+        }
+
+        function setupModalDropZone() {
+            const dropZone = document.getElementById("dropZone");
+            if (!dropZone) return;
+
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.add('dragover');
+            }, false);
+
+            dropZone.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.remove('dragover');
+            }, false);
+
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.remove('dragover');
+                const dt = e.dataTransfer;
+                if (dt && dt.files && dt.files.length > 0) {
+                    processFile(dt.files[0]);
+                }
+            }, false);
+        }
+
+        function handleFileSelect(event) {
+            const files = event.target.files;
+            if (files && files.length > 0) {
+                processFile(files[0]);
+            }
+        }
+
+        function processFile(file) {
+            if (!file.name.toLowerCase().endsWith('.json')) {
+                alert('Please select a valid .json file.');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    parseAndRenderJson(parsed);
+                    closeImportModal();
+                } catch(err) {
+                    alert('Invalid JSON structure: ' + err.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function fetchArchiveList() {
+            fetch('manage_vouchers.php?action=list_print_batches')
+                .then(r => r.json())
+                .then(data => {
+                    if (data.status === 'success' && data.files) {
+                        const select = document.getElementById('archiveSelect');
+                        select.innerHTML = '<option value="">-- Select Saved Archive --</option>';
+                        data.files.forEach(f => {
+                            const opt = document.createElement('option');
+                            opt.value = f;
+                            opt.textContent = f;
+                            select.appendChild(opt);
+                        });
+                    }
+                })
+                .catch(() => {});
+        }
+
+        function loadSelectedArchive() {
+            const file = document.getElementById('archiveSelect').value;
+            if (!file) return alert('Please choose an archive file.');
+
+            fetch('manage_vouchers.php?action=get_print_batch&file=' + encodeURIComponent(file))
+                .then(r => r.json())
+                .then(jsonData => {
+                    parseAndRenderJson(jsonData);
+                })
+                .catch(err => alert("Error loading archive: " + err));
+        }
+
+        async function executePrint() {
+            // Find all voucher codes from rendered cards
+            const codeEls = document.querySelectorAll('.voucher-code, .voucher-dtl.voucher-code');
+            const codes = Array.from(codeEls).map(el => el.textContent.trim()).filter(Boolean);
+
+            if (codes.length > 0) {
+                try {
+                    const response = await fetch('manage_vouchers.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'purge_printed', codes: codes })
+                    });
+                    const resData = await response.json();
+                    console.log('Purged vouchers result:', resData);
+                } catch (e) {
+                    console.error('Failed to purge printed codes:', e);
+                }
+            }
+            window.print();
+        }
+
+        document.querySelectorAll('input[name="sourceMode"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                const isArchive = radio.value === 'archive';
+                document.getElementById('archiveSelect').style.display = isArchive ? 'inline-block' : 'none';
+                document.getElementById('loadArchiveBtn').style.display = isArchive ? 'inline-block' : 'none';
+                
+                if (!isArchive) {
+                    loadLocalData();
+                }
+            });
+        });
+
+        function openSettingsModal() {
+            document.getElementById("tagColorInput").value = appSettings.tagColor;
+            document.getElementById("showQRInput").checked = appSettings.qrEnabled;
+            const savedFontSize = localStorage.getItem('voucherTitleFontSize') || "2rem";
+            document.getElementById("fontSizeSlider").value = parseFloat(savedFontSize);
+            document.getElementById("fontSizeValue").innerText = savedFontSize;
+            document.getElementById("settingsModal").style.display = "flex";
+        }
+
+        function saveSettings() {
+            appSettings.tagColor = document.getElementById("tagColorInput").value;
+            appSettings.qrEnabled = document.getElementById("showQRInput").checked;
+            const fontSize = document.getElementById("fontSizeSlider").value + "rem";
+            localStorage.setItem("voucherSettings", JSON.stringify(appSettings));
+            localStorage.setItem("voucherTitleFontSize", fontSize);
+            window.location.reload();
+        }
+
+        function closeSettingsModal() {
+            document.getElementById("settingsModal").style.display = "none";
+        }
+
+        document.getElementById("fontSizeSlider").addEventListener("input", function () {
+            const fontSize = this.value + "rem";
+            document.getElementById("fontSizeValue").innerText = fontSize;
+            document.body.style.setProperty('--voucher-title-font-size', fontSize);
+        });
+
+        function secondsToDhms(seconds) {
+            seconds = Number(seconds);
+            if (seconds === 0) return "0 Mins";
+            var d = Math.floor(seconds / (3600 * 24));
+            var h = Math.floor(seconds % (3600 * 24) / 3600);
+            var m = Math.floor(seconds % 3600 / 60);
+
+            var dDisplay = d > 0 ? d + (d == 1 ? " Day " : " Days ") : "";
+            var hDisplay = h > 0 ? h + (h == 1 ? " Hour " : " Hours ") : "";
+            var mDisplay = m > 0 ? m + (m == 1 ? " Min " : " Mins ") : "";
+            return (dDisplay + hDisplay + mDisplay).trim();
+        }
+    </script>
+</body>
+</html>
