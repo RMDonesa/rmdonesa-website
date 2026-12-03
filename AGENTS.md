@@ -8,6 +8,8 @@
 - `html/` — web root of rmdonesa.com (`index.php`, `llms.txt`, `sitemap.xml`, `robots.txt`).
   - `RMP/` — hotspot/voucher tools and MikroTik scripts; `RMP/lazy/` captive-portal templates.
   - `redtop/` — voucher generator + viewer. `api/` — router/device panel endpoints.
+    - Login: server session via `lib/voucher_auth.php` (`viewer/auth.php`, `redtop/auth-gate.js`); every redtop PHP calls `voucher_require_login()` except `manage_vouchers.php?action=consume` (used by the Redtop MikroTik).
+    - Data: `generator/{Vouchers,RefundVouchers}.json` + `voucherprint/` (gitignored, NAS only); `viewer/*.json` are symlinks to them (not in git: recreate if rebuilding). Served only via `viewer/vouchers.php`; nginx blocks the raw files.
   - `3d-printing/`, `automation/`, `dns/`, `kurifot/` — portfolio pages.
 - `movies/` — web root of movies.rmdonesa.com (static player, no PHP; old login files are in the legacy folder).
 - Legacy files removed 2026-12-03 are parked on the NAS in `appdata/rmdonesa_web_legacy/` (not served).

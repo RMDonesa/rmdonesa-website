@@ -36,6 +36,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $input['action'] ?? $action;
 }
 
+// Everything except 'consume' needs the voucher login. 'consume' is called by the
+// Redtop MikroTik router (no cookie) and only removes a code the caller already knows.
+if ($action !== 'consume') {
+    require_once __DIR__ . '/../../../lib/voucher_auth.php';
+    voucher_require_login();
+}
+
 // 1. GENERATE / ADD VOUCHERS
 if ($action === 'generate') {
     $type = ($input['type'] ?? 'regular') === 'refund' ? 'refund' : 'regular';
