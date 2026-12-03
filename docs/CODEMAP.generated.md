@@ -85,14 +85,15 @@ Feature-level map: `docs/CODEMAP.md`.
 | `lib/voucher_auth.php` | 77 |  |
 | `movies/OthersMain.html` | 25 | RM Anime Stream |
 | `movies/anime.html` | 67 | RM Anime Stream |
-| `movies/index.html` | 129 | RM Movies |
+| `movies/index.html` | 126 | RM Movies |
 | `movies/main.html` | 414 | RM TV |
 | `movies/series.js` | 1 |  |
 | `movies/movie/css/style.css` | 324 |  |
 | `movies/movie/js/app.js` | 997 |  |
-| `movies/movie/js/app_updated5.js` | 69 |  |
+| `movies/movie/js/app_updated5.js` | 68 |  |
 | `movies/movie/js/tmdb-config.example.js` | 3 |  |
 | `movies/movie/js/tmdb-config.js` | 2 |  |
+| `movies/movie/js/tmdb-guard.js` | 74 |  |
 | `movies/movie/js/2026/app_updated5.js` | 1257 |  |
 | `movies/player/index.html` | 124 | Playing Media - RM Movies |
 
@@ -383,7 +384,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## movies/anime.html (67 lines)
 
 
-## movies/index.html (129 lines)
+## movies/index.html (126 lines)
 
 **Landmark comments**
 
@@ -578,13 +579,23 @@ Feature-level map: `docs/CODEMAP.md`.
 - 993 `eraseCookie()`
 
 
-## movies/movie/js/app_updated5.js (69 lines)
+## movies/movie/js/app_updated5.js (68 lines)
 
 
 ## movies/movie/js/tmdb-config.example.js (3 lines)
 
 
 ## movies/movie/js/tmdb-config.js (2 lines)
+
+
+## movies/movie/js/tmdb-guard.js (74 lines)
+
+**Functions**
+
+- 11 `showError()`
+- 29 `onReady()`
+- 33 `fail()`
+- 56 `load()`
 
 
 ## movies/movie/js/2026/app_updated5.js (1257 lines)

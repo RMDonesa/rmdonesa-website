@@ -26,7 +26,7 @@ Read this first in every session, instead of scanning the code. For exact lines,
 | RM Remote panel (router and devices) ⚠ | `html/api/panel.php` | `panel.php` (actions), `polling/` | inline | `api/router_data.json`, `api/devices.json` |
 | Tuya device control | `html/api/index.html` | — | inline | — |
 | VPN and MikroTik helpers | `html/RMP/generator.html` (WireGuard), `ovpn_form.html`, `submit.php` | `submit.php` | inline | — |
-| Movies site | `movies/index.html`, `movies/main.html`, `movies/player/` | none | `movies/movie/js/app.js`, `movie/css/style.css` | `movies/movie/js/tmdb-config.js` (gitignored, holds the TMDB key) |
+| Movies site | `movies/index.html`, `movies/main.html`, `movies/player/` | none | `movies/movie/js/tmdb-guard.js` (loads token, then app; error banner), `movies/movie/js/app_updated5.js` (live app; `app.js` is unused), `movie/css/style.css` | `movies/movie/js/tmdb-config.js` (gitignored, holds the TMDB key) |
 
 Test pages in `html/RMP/` (`test*.html`, `voucher.html`) are utilities, not features.
 
