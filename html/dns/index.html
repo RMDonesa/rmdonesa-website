@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network & DNS Cache Reset | RM Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    pre::-webkit-scrollbar {
+      height: 6px;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background-color: #374151;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-200 font-sans min-h-screen p-4 sm:p-8 flex flex-col justify-between">
+
+  <div class="max-w-3xl mx-auto w-full space-y-6">
+
+    <!-- Header Section -->
+    <div class="text-center space-y-2 border-b border-gray-800 pb-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-400 text-xs font-mono font-bold tracking-wide mb-1">
+        <span>🌐</span> RM DIAGNOSTICS
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">DNS & Connection Cache Reset</h1>
+      <p class="text-xs sm:text-sm text-gray-400 max-w-lg mx-auto">
+        Clear stale ISP sinkhole entries, reset socket memory pools, and restore access to blocked services.
+      </p>
+    </div>
+
+    <!-- Client Diagnostics Badge Grid -->
+    <div class="grid grid-cols-2 gap-3 sm:gap-4">
+      <div class="bg-gray-900/80 p-4 rounded-xl border border-gray-800 flex items-center gap-3.5 shadow-sm">
+        <span class="text-3xl" id="client-os-icon">💻</span>
+        <div>
+          <span class="text-[10px] text-gray-500 uppercase font-bold tracking-widest block">Your System</span>
+          <span id="client-os-text" class="text-sm font-mono font-bold text-teal-300">Detecting...</span>
+        </div>
+      </div>
+      <div class="bg-gray-900/80 p-4 rounded-xl border border-gray-800 flex items-center gap-3.5 shadow-sm">
+        <span class="text-3xl" id="client-browser-icon">🌐</span>
+        <div>
+          <span class="text-[10px] text-gray-500 uppercase font-bold tracking-widest block">Active Browser</span>
+          <span id="client-browser-text" class="text-sm font-mono font-bold text-teal-300">Detecting...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Reachability Probe -->
+    <div class="bg-gray-900/80 p-5 rounded-2xl border border-gray-800 shadow-inner space-y-3">
+      <div class="flex justify-between items-center">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Connection Reachability</span>
+        <button onclick="runDnsProbes()" class="text-xs bg-teal-600 hover:bg-teal-500 text-white font-bold px-3 py-1.5 rounded-lg transition-all active:scale-95 flex items-center gap-1">
+          <span>🔄</span> Re-test
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div class="bg-gray-950 p-3 rounded-xl border border-gray-800/80 flex items-center justify-between">
+          <div>
+            <span class="text-xs text-white font-bold block">Discord</span>
+            <span id="probe-discord-rtt" class="text-[11px] font-mono text-gray-400">Testing...</span>
+          </div>
+          <div id="probe-discord-led" class="w-3 h-3 rounded-full bg-gray-700"></div>
+        </div>
+        <div class="bg-gray-950 p-3 rounded-xl border border-gray-800/80 flex items-center justify-between">
+          <div>
+            <span class="text-xs text-white font-bold block">Cloudflare (1.1.1.1)</span>
+            <span id="probe-cf-rtt" class="text-[11px] font-mono text-gray-400">Testing...</span>
+          </div>
+          <div id="probe-cf-led" class="w-3 h-3 rounded-full bg-gray-700"></div>
+        </div>
+        <div class="bg-gray-950 p-3 rounded-xl border border-gray-800/80 flex items-center justify-between">
+          <div>
+            <span class="text-xs text-white font-bold block">Google (8.8.8.8)</span>
+            <span id="probe-google-rtt" class="text-[11px] font-mono text-gray-400">Testing...</span>
+          </div>
+          <div id="probe-google-led" class="w-3 h-3 rounded-full bg-gray-700"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 1: Terminal Flush Command Box -->
+    <div class="bg-gray-900/80 p-5 sm:p-6 rounded-2xl border border-teal-500/30 shadow-xl space-y-4">
+      <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+        <div>
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <span class="bg-teal-500/20 text-teal-400 w-5 h-5 rounded-full flex items-center justify-center text-xs font-mono font-bold">1</span>
+            Flush System DNS Resolver
+          </h2>
+          <p class="text-xs text-gray-400 mt-0.5">Run this command to clear poisoned/sinkholed records held by your operating system.</p>
+        </div>
+        <button onclick="copyDnsCmd()" id="btn-copy-dns" class="bg-teal-600 hover:bg-teal-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs tracking-wider transition-all active:scale-95 shadow-md flex items-center justify-center gap-1.5 shrink-0">
+          <span>📋</span> Copy Command
+        </button>
+      </div>
+
+      <!-- Instruction List -->
+      <ol id="os-steps-list" class="list-decimal list-inside text-xs text-gray-300 space-y-1.5 bg-gray-950/70 p-3.5 rounded-xl border border-gray-800/80 leading-relaxed"></ol>
+
+      <!-- Terminal Command Display -->
+      <div class="relative">
+        <pre id="os-flush-command" class="bg-gray-950 text-teal-300 font-mono text-xs p-4 rounded-xl border border-gray-800 overflow-x-auto select-all whitespace-pre-wrap leading-relaxed">Loading command...</pre>
+      </div>
+      <div id="copy-toast" class="hidden text-green-400 font-bold text-xs text-center animate-pulse">
+        ✅ Command copied to clipboard!
+      </div>
+    </div>
+
+    <!-- Step 2: Browser Memory / Socket Pool Flush -->
+    <div id="browser-flush-section" class="bg-gray-900/80 p-5 sm:p-6 rounded-2xl border border-gray-800 space-y-3">
+      <h2 class="text-base font-bold text-white flex items-center gap-2">
+        <span class="bg-amber-500/20 text-amber-400 w-5 h-5 rounded-full flex items-center justify-center text-xs font-mono font-bold">2</span>
+        Reset Browser Socket Pools
+      </h2>
+      <p id="browser-instructions-text" class="text-xs text-gray-300 leading-relaxed"></p>
+
+      <div id="browser-url-box" class="hidden flex items-center gap-2 bg-gray-950 p-3 rounded-xl border border-gray-800">
+        <code id="browser-internal-url" class="font-mono text-teal-300 text-xs flex-1 select-all break-all"></code>
+        <button onclick="copyBrowserUrl()" class="bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs px-3 py-1.5 rounded-lg border border-gray-700 transition-all shrink-0">
+          Copy URL
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="mt-8 text-center text-xs text-gray-600 font-mono">
+    rmdonesa.com • Network Utilities
+  </div>
+
+  <script>
+    let activeInternalUrl = "";
+
+    function initDnsReset() {
+      const ua = navigator.userAgent;
+      let os = "Desktop";
+      let osIcon = "💻";
+      let browser = "Unknown";
+      let browserIcon = "🌐";
+      let cmd = "";
+      let steps = [];
+      let browserNote = "";
+      activeInternalUrl = "";
+
+      const isMac = /Macintosh|Mac OS X/i.test(ua);
+      const isWin = /Windows/i.test(ua);
+      const isLinux = /Linux/i.test(ua) && !/Android/i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+      const isEdge = /Edg\//i.test(ua);
+      const isChrome = /Chrome\//i.test(ua) && !isEdge;
+      const isFirefox = /Firefox\//i.test(ua);
+      const isSafari = /Safari\//i.test(ua) && !isChrome && !isEdge;
+
+      // Platform Detection & OS Scripts
+      if (isMac) {
+        os = "macOS";
+        osIcon = "🍎";
+        steps = [
+          "Press <kbd class='bg-gray-800 px-1.5 py-0.5 rounded text-gray-200 border border-gray-700 font-mono'>Cmd + Space</kbd>, type <strong>Terminal</strong>, and press <strong>Enter</strong>.",
+          "Click the <strong>Copy Command</strong> button above.",
+          "Paste it into the Terminal (<kbd class='bg-gray-800 px-1.5 py-0.5 rounded text-gray-200 border border-gray-700 font-mono'>Cmd + V</kbd>), press <strong>Enter</strong>, and enter your Mac password if prompted."
+        ];
+        if (isEdge) {
+          cmd = 'sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder; killall "Microsoft Edge" 2>/dev/null; sleep 1; open -a "Microsoft Edge"';
+        } else if (isChrome) {
+          cmd = 'sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder; killall "Google Chrome" 2>/dev/null; sleep 1; open -a "Google Chrome"';
+        } else {
+          cmd = "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder";
+        }
+      } else if (isWin) {
+        os = "Windows";
+        osIcon = "🪟";
+        steps = [
+          "Press <kbd class='bg-gray-800 px-1.5 py-0.5 rounded text-gray-200 border border-gray-700 font-mono'>Win + R</kbd>, type <strong>cmd</strong>, and press <kbd class='bg-gray-800 px-1.5 py-0.5 rounded text-gray-200 border border-gray-700 font-mono'>Ctrl + Shift + Enter</kbd> (Run as Admin).",
+          "Click the <strong>Copy Command</strong> button above.",
+          "Right-click inside the Command Prompt to paste, then press <strong>Enter</strong>."
+        ];
+        if (isEdge) {
+          cmd = 'ipconfig /flushdns && taskkill /F /IM msedge.exe /T 2>nul & timeout /t 1 /nobreak >nul & start msedge';
+        } else if (isChrome) {
+          cmd = 'ipconfig /flushdns && taskkill /F /IM chrome.exe /T 2>nul & timeout /t 1 /nobreak >nul & start chrome';
+        } else {
+          cmd = "ipconfig /flushdns";
+        }
+      } else if (isLinux) {
+        os = "Linux";
+        osIcon = "🐧";
+        steps = [
+          "Open your Terminal (<kbd class='bg-gray-800 px-1.5 py-0.5 rounded text-gray-200 border border-gray-700 font-mono'>Ctrl + Alt + T</kbd>).",
+          "Copy and paste the command below, then press <strong>Enter</strong>."
+        ];
+        cmd = "sudo resolvectl flush-caches || sudo systemd-resolve --flush-caches";
+      } else if (isAndroid || isIOS) {
+        os = isAndroid ? "Android" : "iOS";
+        osIcon = "📱";
+        steps = [
+          "Swipe down your notifications / Control Center.",
+          "Toggle <strong>Airplane Mode ON</strong> for 5 seconds, then turn it <strong>OFF</strong>.",
+          "Force-quit your browser and Discord app from the app switcher, then relaunch."
+        ];
+        cmd = "# Mobile devices do not support terminal scripts directly.\n# Toggling Airplane Mode forces a fresh DHCP lease and resets DNS tables.";
+      }
+
+      // Browser Detection & In-Memory Instructions
+      if (isEdge) {
+        browser = "Microsoft Edge";
+        browserIcon = "🌊";
+        activeInternalUrl = "edge://net-internals/#sockets";
+        browserNote = "Edge keeps active socket pools and DNS caches in memory even after an OS flush. Open the URL below in a new tab, then click <strong>'Flush socket pools'</strong> and <strong>'Clear host cache'</strong>.";
+      } else if (isChrome) {
+        browser = "Google Chrome";
+        browserIcon = "🟡";
+        activeInternalUrl = "chrome://net-internals/#sockets";
+        browserNote = "Chrome maintains independent socket pools and DNS caches in memory. Open the URL below in a new tab, then click <strong>'Flush socket pools'</strong> and <strong>'Clear host cache'</strong>.";
+      } else if (isFirefox) {
+        browser = "Mozilla Firefox";
+        browserIcon = "🦊";
+        browserNote = "Firefox manages an independent internal cache that automatically expires every 60 seconds. A full browser restart (Quit and reopen) clears it immediately.";
+      } else if (isSafari) {
+        browser = "Apple Safari";
+        browserIcon = "🧭";
+        browserNote = "Safari passes all lookups directly to macOS's native system resolver (<code class='font-mono text-teal-400'>mDNSResponder</code>). Running the command in Step 1 clears Safari automatically.";
+      }
+
+      // Render to DOM
+      document.getElementById('client-os-icon').innerText = osIcon;
+      document.getElementById('client-os-text').innerText = os;
+      document.getElementById('client-browser-icon').innerText = browserIcon;
+      document.getElementById('client-browser-text').innerText = browser;
+      document.getElementById('os-flush-command').innerText = cmd;
+
+      const stepsList = document.getElementById('os-steps-list');
+      stepsList.innerHTML = steps.map(s => `<li>${s}</li>`).join('');
+
+      const browserNoteEl = document.getElementById('browser-instructions-text');
+      const browserUrlBox = document.getElementById('browser-url-box');
+      const browserInternalUrlEl = document.getElementById('browser-internal-url');
+
+      browserNoteEl.innerHTML = browserNote;
+      if (activeInternalUrl) {
+        browserUrlBox.classList.remove('hidden');
+        browserInternalUrlEl.innerText = activeInternalUrl;
+      } else {
+        browserUrlBox.classList.add('hidden');
+      }
+
+      runDnsProbes();
+    }
+
+    function copyDnsCmd() {
+      const text = document.getElementById('os-flush-command').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('copy-toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2500);
+      });
+    }
+
+    function copyBrowserUrl() {
+      if (!activeInternalUrl) return;
+      navigator.clipboard.writeText(activeInternalUrl).then(() => {
+        alert("Copied " + activeInternalUrl + " to clipboard. Paste it into your address bar!");
+      });
+    }
+
+    function testProbeTarget(url, ledId, rttId) {
+      const led = document.getElementById(ledId);
+      const rtt = document.getElementById(rttId);
+      rtt.innerText = "Probing...";
+      led.className = "w-3 h-3 rounded-full bg-yellow-500 animate-ping";
+
+      const start = performance.now();
+      fetch(url, { mode: 'no-cors', cache: 'no-store' })
+        .then(() => {
+          const elapsed = Math.round(performance.now() - start);
+          rtt.innerText = `${elapsed} ms (OK)`;
+          led.className = "w-3 h-3 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]";
+        })
+        .catch(() => {
+          rtt.innerText = "Sinkholed / Blocked";
+          led.className = "w-3 h-3 rounded-full bg-red-600 animate-pulse";
+        });
+    }
+
+    function runDnsProbes() {
+      testProbeTarget('https://discord.com/favicon.ico?' + Date.now(), 'probe-discord-led', 'probe-discord-rtt');
+      testProbeTarget('https://1.1.1.1/cdn-cgi/trace?' + Date.now(), 'probe-cf-led', 'probe-cf-rtt');
+      testProbeTarget('https://www.google.com/favicon.ico?' + Date.now(), 'probe-google-led', 'probe-google-rtt');
+    }
+
+    document.addEventListener("DOMContentLoaded", initDnsReset);
+  </script>
+</body>
+</html>

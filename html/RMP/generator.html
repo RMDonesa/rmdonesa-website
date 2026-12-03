@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WireGuard Configuration Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            font-size: 14px;
+            color: #555;
+            display: block;
+            margin-bottom: 6px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .download-button {
+            background-color: #008CBA;
+        }
+        .download-button:hover {
+            background-color: #007B9E;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>WireGuard Server Configuration Generator</h1>
+        <form id="wgForm">
+            <label for="privateKey">Server Private Key (Auto-Generated)</label>
+            <input type="text" id="privateKey" name="privateKey" readonly>
+
+            <label for="address">Server IP Address</label>
+            <input type="text" id="address" name="address" value="192.168.23.0/24" required>
+
+            <label for="peerPublicKey">Peer Public Key</label>
+            <input type="text" id="peerPublicKey" name="peerPublicKey" required>
+
+            <label for="peerEndpoint">Peer Endpoint Address</label>
+            <input type="text" id="peerEndpoint" name="peerEndpoint" placeholder="e.g., 209.46.127.119" required>
+
+            <label for="peerPort">Peer Endpoint Port</label>
+            <input type="number" id="peerPort" name="peerPort" placeholder="e.g., 51842" required>
+
+            <label for="allowedAddress">Peer Allowed Address</label>
+            <input type="text" id="allowedAddress" name="allowedAddress" value="192.168.23.0/24" required>
+
+            <label for="keepAlive">Persistent Keepalive</label>
+            <input type="number" id="keepAlive" name="keepAlive" value="21" required>
+
+            <label for="presharedKey">Preshared Key (Auto-Generated)</label>
+            <input type="text" id="presharedKey" name="presharedKey" readonly>
+
+            <button type="button" onclick="generateConfig()">Generate WireGuard Config</button>
+        </form>
+
+        <h2>Generated Server Configuration</h2>
+        <textarea id="generatedConfig" rows="10" readonly></textarea>
+
+        <h2>Client Configuration</h2>
+        <textarea id="clientConfig" rows="10" readonly></textarea>
+
+        <button class="download-button" id="downloadBtn" style="display:none" onclick="downloadConfig()">Download Client Config</button>
+    </div>
+
+    <script>
+        // Function to generate a random private key (simulated for this example)
+        function generateRandomKey() {
+            return Array.from(crypto.getRandomValues(new Uint8Array(32)))
+                .map(byte => byte.toString(16).padStart(2, '0'))
+                .join('');
+        }
+
+        function generateConfig() {
+            // Get all form field values
+            const privateKey = document.getElementById('privateKey').value || generateRandomKey();
+            const address = document.getElementById('address').value || "192.168.23.0/24";  // Default if empty
+            const peerPublicKey = document.getElementById('peerPublicKey').value.trim();
+            const peerEndpoint = document.getElementById('peerEndpoint').value.trim();
+            const peerPort = document.getElementById('peerPort').value.trim();
+            const allowedAddress = document.getElementById('allowedAddress').value || "192.168.23.0/24"; // Default if empty
+            const keepAlive = document.getElementById('keepAlive').value.trim() || 21; // Default if empty
+            const presharedKey = document.getElementById('presharedKey').value || generateRandomKey();  // Auto-generate if empty
+
+            // Validation for empty required fields
+            if (!peerPublicKey || !peerEndpoint || !peerPort) {
+                alert("Please fill in all required fields (Peer Public Key, Peer Endpoint, Peer Port).");
+                return; // Stop execution if validation fails
+            }
+
+            // Set the generated private key and preshared key to the fields
+            document.getElementById('privateKey').value = privateKey;
+            document.getElementById('presharedKey').value = presharedKey;
+
+            // Generate the server and client configuration text
+            const serverConfig = `
+/interface wireguard add name=wireguard1 mtu=1420 listen-port=13231 private-key="${privateKey}"
+/ip address add address=${address} interface=wireguard1
+/interface wireguard peers add interface=wireguard1 public-key="${peerPublicKey}" allowed-address=${allowedAddress} endpoint-address=${peerEndpoint} endpoint-port=${peerPort} persistent-keepalive=${keepAlive} preshared-key="${presharedKey}"
+            `.trim();
+
+            const clientConfig = `
+[Interface]
+PrivateKey = ${privateKey}
+Address = ${address}
+
+/[Peer]
+PublicKey = ${peerPublicKey}
+Endpoint = ${peerEndpoint}:${peerPort}
+AllowedIPs = ${allowedAddress}
+PersistentKeepalive = ${keepAlive}
+PresharedKey = ${presharedKey}
+            `.trim();
+
+            // Display the generated configuration in textareas
+            document.getElementById('generatedConfig').value = serverConfig;
+            document.getElementById('clientConfig').value = clientConfig;
+
+            // Show the download button for the client configuration
+            document.getElementById('downloadBtn').style.display = 'inline';
+        }
+
+        function downloadConfig() {
+            const clientConfig = document.getElementById('clientConfig').value;
+
+            // Create a Blob from the client configuration text
+            const blob = new Blob([clientConfig], { type: 'text/plain' });
+
+            // Create an anchor element and set up the download link
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'wireguard-client.conf';  // Name of the downloaded file
+
+            // Trigger the download
+            link.click();
+        }
+
+        // Auto-generate keys when the page loads
+        window.onload = function() {
+            document.getElementById('privateKey').value = generateRandomKey();
+            document.getElementById('presharedKey').value = generateRandomKey();
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+const rndInt=Math.floor(5*Math.random()+1),rndInt2=Math.floor(10*Math.random()+1),rndInt3=Math.floor(50*Math.random()+1),modalDiv=document.body,SearchList=document.getElementById("movies-search"),OnCinemas=document.getElementById("movies-cinemas"),TrendingNow=document.getElementById("movies-trending"),SimilarSuggestion=document.getElementById("movies-suggest"),Recommedation=document.getElementById("movies-recommend"),TopRatedMovie=document.getElementById("movies-toprated"),PopularMovie=document.getElementById("movies-popular"),MyMovieList=document.getElementById("movies-list"),SeriesListDiv=document.getElementById("series-picks"),BEARER_TOKEN="Bearer "+window.TMDB_TOKEN,API_BASE="https://api.themoviedb.org/3";let OnMyList=!1;function clearCache(){"caches"in window&&caches.keys().then(e=>e.forEach(e=>caches.delete(e))),localStorage&&localStorage.clear(),sessionStorage&&(sessionStorage.clear(),sessionStorage.setItem("cacheCleared","true")),"indexedDB"in window&&indexedDB.databases().then(e=>e.forEach(e=>indexedDB.deleteDatabase(e.name))),document.cookie.split(";").forEach(e=>document.cookie=`${e.split("=")[0]}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`),location.reload()}async function fetchTMDB(e){try{let t=await fetch(`https://api.themoviedb.org/3${e}`,{method:"GET",headers:{accept:"application/json",Authorization:"Bearer "+window.TMDB_TOKEN}});return await t.json()}catch(i){return console.error("API Fetch Error:",i),{results:[]}}}async function fetchAllData(){fetchTMDB(`/movie/now_playing?language=en-US&page=${rndInt}`).then(e=>e.results?.forEach(e=>createCard(e,OnCinemas,"movie"))),fetchTMDB("/trending/movie/week?language=en-US&region=ph").then(e=>e.results?.forEach(e=>createCard(e,TrendingNow,"movie"))),fetchTMDB(`/movie/top_rated?language=en-US&page=${rndInt}&region=ph`).then(e=>e.results?.forEach(e=>createCard(e,TopRatedMovie,"movie")));let e=getStorageValue("movie_id");e&&(document.getElementById("last_title").innerText=getStorageValue("movie_title")||"Selected"),fetchTVShows("popular",20)}async function fetchTVShows(e,t){let i=[],a=1;for(;i.length<t&&a<=5;){let l=await fetchTMDB(`/tv/${e}?language=en-US&page=${a}`);if(!l.results||0===l.results.length)break;i=i.concat(l.results),a++}i.slice(0,t).forEach(async e=>{let t=await fetchTMDB(`/tv/${e.id}/images?include_image_language=en&language=en`);t.posters?.length>0&&(e.poster_path=t.posters[0].file_path),createCard(e,SeriesListDiv,"tv")})}async function GetSearch(){let e=document.getElementById("search").value.trim();if(!e){SearchList.innerHTML="<p>Please enter a search term.</p>";return}SearchList.style.display="block",document.getElementsByClassName("title")[0].style.display="block",SearchList.innerHTML="";let t=await fetchTMDB(`/search/multi?query=${e}&include_adult=false&language=en-US&page=1`);t.results?.length>0?t.results.forEach(e=>{("movie"===e.media_type||"tv"===e.media_type)&&createCard(e,SearchList,e.media_type)}):SearchList.innerHTML="<p>No results found.</p>"}function createCard(e,t,i){let a="movie"===i?e.title:e.name,l="movie"===i?e.release_date:e.first_air_date,o=e.vote_average?parseInt(e.vote_average):0,s=e.poster_path?`http://image.tmdb.org/t/p/w500/${e.poster_path}`:"default-poster-image.jpg",n=document.createElement("div");n.className="movie-wrap",n.innerHTML=`
+        <div class="movie-vote">
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" fill="currentColor" class="bi bi-star" viewBox="0 0 16 16"><path d="M2.866 14.85c-.078.444.36.791.746.593l4.39-2.256 4.389 2.256c.386.198.824-.149.746-.592l-.83-4.73 3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696L8.465.792a.513.513 0 0 0-.927 0L5.354 5.12l-4.898.696c-.441.062-.612.636-.283.95l3.523 3.356-.83 4.73zm4.905-2.767-3.686 1.894.694-3.957a.56.56 0 0 0-.163-.505L1.71 6.745l4.052-.576a.53.53 0 0 0 .393-.288L8 2.223l1.847 3.658a.53.53 0 0 0 .393.288l4.052.575-2.906 2.77a.56.56 0 0 0-.163.506l.694 3.957-3.686-1.894a.5.5 0 0 0-.461 0z"/></svg>
+            <span>&nbsp;${o}/10</span>
+        </div>
+        <img src="${s}" title="${a}" class="movie-cover" onerror="this.onerror=null; this.src='https://placehold.co/500x750/1a1a1a/666666?text=No+Poster';">
+    `,n.addEventListener("click",()=>{OnMyList=!1,"movie"===i?buildMovieModal(a,e.id,e.backdrop_path||e.poster_path,e.overview,l):buildTVModal(a,e.id,e.backdrop_path||e.poster_path,e.overview,l)}),t.appendChild(n)}async function buildMovieModal(e,t,i,a,l){setStorageValue("movie_id",t),setStorageValue("movie_title",e);let o=l?l.split("-")[0]:"N/A",s=i?`http://image.tmdb.org/t/p/original/${i}`:"",n=`${e}#${t}#${i}#${a}#${l}`,r=document.createElement("div");r.className="custom-modal-overlay",r.innerHTML=`
+        <div class="custom-modal-box">
+            <div class="custom-modal-bg" style="background-image: url('${s}');"></div>
+            <div class="custom-modal-gradient"></div>
+
+            <div class="custom-modal-player" id="player-container">
+                <div style="color:#aaa; text-align:center; padding-top:40%;">Loading Trailer...</div>
+            </div>
+
+            <div class="custom-modal-info">
+                <h2>${e}</h2>
+                <h3>${o}</h3>
+                <p>${a||"No description available."}</p>
+                
+                <div class="custom-modal-actions">
+                    <button id="play-btn" class="btn-watch">▶ Watch Now</button>
+                    <button id="add-list" class="btn-sec" style="display: ${OnMyList?"none":"block"}">➕ Add to list</button>
+                    <button id="remove-list" class="btn-sec" style="display: ${OnMyList?"block":"none"}">➖ Remove list</button>
+                    <button id="close-btn" class="btn-close">✖ Close</button>
+                </div>
+            </div>
+        </div>
+    `,modalDiv.appendChild(r);let d=await fetchTMDB(`/movie/${t}/videos?language=en-US`),c=d.results?.find(e=>e.name.includes("Trailer")),m=document.getElementById("player-container");c?m.innerHTML=`<iframe id="trailer" src="https://www.youtube.com/embed/${c.key}?autoplay=1&mute=1&enablejsapi=1&origin=${window.location.origin}" class="w-full h-full absolute inset-0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`:m.innerHTML='<div style="color:#777; text-align:center; padding-top:40%;">No trailer available</div>',document.getElementById("close-btn").onclick=()=>{r.remove()},document.getElementById("play-btn").onclick=()=>{window.location.href=`player/?code=${t}`},document.getElementById("add-list").onclick=()=>{lsadd("my_storage",n),r.remove()},document.getElementById("remove-list").onclick=()=>{confirm("Are you sure?")&&(lsdel("my_storage",n),r.remove())}}async function buildTVModal(e,t,i,a,l){setStorageValue("movie_id",t),setStorageValue("movie_title",e);let o=l?l.split("-")[0]:"N/A",s=i?`http://image.tmdb.org/t/p/original/${i}`:"",n=`${e}#${t}#${i}#${a}#${l}`,r=await fetchTMDB(`/tv/${t}?language=en-US`),d=r.seasons||[],c=document.createElement("div");c.className="custom-modal-overlay",c.innerHTML=`
+        <div class="custom-modal-box">
+            <div class="custom-modal-bg" style="background-image: url('${s}');"></div>
+            <div class="custom-modal-gradient"></div>
+
+            <div class="custom-modal-player" id="player-container">
+                <iframe id="tv-player" src="https://vsembed.ru/embed/tv?tmdb=${t}&season=1&episode=1&ds_lang=en" frameborder="0" allowfullscreen></iframe>
+            </div>
+
+            <div class="custom-modal-info">
+                <h2>${e}</h2>
+                <h3>${o} <span id="now-playing-text" style="color:#fff; font-weight:normal; font-size:14px; margin-left:10px;">▶ S1:E1</span></h3>
+                <p id="tv-overview" style="display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; cursor:pointer;" onclick="this.style.webkitLineClamp='unset'">${a||""}</p>
+                
+                <div style="flex:1;">
+                    <div id="season-div" class="tv-seasons"></div>
+                    <div id="episode-div" class="tv-episodes"></div>
+                </div>
+
+                <div class="custom-modal-actions">
+                    <button id="add-list" class="btn-sec" style="display: ${OnMyList?"none":"block"}">➕ Add to list</button>
+                    <button id="remove-list" class="btn-sec" style="display: ${OnMyList?"block":"none"}">➖ Remove list</button>
+                    <button id="close-btn" class="btn-close">✖ Close</button>
+                </div>
+            </div>
+        </div>
+    `,modalDiv.appendChild(c);let m=document.getElementById("season-div"),p=document.getElementById("episode-div"),u=document.getElementById("tv-player"),g=document.getElementById("tv-overview"),v=document.getElementById("now-playing-text");d.forEach(e=>{if(0===e.season_number)return;let i=document.createElement("button");i.className="tv-btn",i.innerText=e.name,i.onclick=()=>{g.innerHTML=e.overview||a,p.innerHTML="",Array.from(m.children).forEach(e=>e.classList.remove("active")),i.classList.add("active");for(let l=1;l<=e.episode_count;l++){let o=document.createElement("button");o.className="tv-btn",o.innerText="Ep "+l,o.onclick=()=>{v.innerText=`▶ S${e.season_number}:E${l}`,u.src=`https://vsembed.ru/embed/tv?tmdb=${t}&season=${e.season_number}&episode=${l}&ds_lang=en`,Array.from(p.children).forEach(e=>e.classList.remove("active")),o.classList.add("active"),u.requestFullscreen?u.requestFullscreen():u.webkitRequestFullscreen&&u.webkitRequestFullscreen()},p.appendChild(o)}},m.appendChild(i)}),m.firstChild&&m.firstChild.click(),document.getElementById("close-btn").onclick=()=>{c.remove()},document.getElementById("add-list").onclick=()=>{lsadd("my_storage",n),c.remove()},document.getElementById("remove-list").onclick=()=>{confirm("Are you sure?")&&(lsdel("my_storage",n),c.remove())}}function refreshMyList(){MyMovieList.innerHTML="",process("my_storage")}function process(e){let t=getStorageValue(e);if(t){document.getElementById("movies-list").style.display="flex",document.getElementsByClassName("title")[1].style.display="block";let i=JSON.parse(t);i.forEach(e=>{let t=e.split("#");createMyListCard(t[0],t[1],t[2],t[3],t[4])})}else document.getElementById("movies-list").style.display="none",document.getElementsByClassName("title")[1].style.display="none"}function createMyListCard(e,t,i,a,l){let o=document.createElement("div");o.className="movie-wrap",o.innerHTML=`<img src="http://image.tmdb.org/t/p/w500/${i}" title="${e}" class="movie-cover">`,o.addEventListener("click",()=>{OnMyList=!0,buildMovieModal(e,t,i,a,l)}),MyMovieList.appendChild(o)}function lsadd(e,t){let i=JSON.parse(getStorageValue(e))||[];i.includes(t)?alert("It's already added!"):(i.length>=30&&i.shift(),i.push(t),setStorageValue(e,JSON.stringify(i)),refreshMyList())}function lsdel(e,t){let i=JSON.parse(getStorageValue(e))||[],a=i.indexOf(t);-1!==a&&(i.splice(a,1),setStorageValue(e,JSON.stringify(i)),refreshMyList())}function setStorageValue(e,t){localStorage?localStorage.setItem(e,t):setCookie(e,t,364)}function getStorageValue(e){return localStorage?localStorage.getItem(e):getCookie(e)}function setCookie(e,t,i){let a="";if(i){let l=new Date;l.setTime(l.getTime()+864e5*i),a="; expires="+l.toUTCString()}document.cookie=e+"="+(t||"")+a+"; path=/"}function getCookie(e){let t=e+"=",i=document.cookie.split(";");for(let a=0;a<i.length;a++){let l=i[a];for(;" "==l.charAt(0);)l=l.substring(1,l.length);if(0==l.indexOf(t))return l.substring(t.length,l.length)}return null}window.onload=()=>{SearchList.style.display="none",document.getElementsByClassName("title")[0].style.display="none";let e=document.getElementsByClassName("container")[0],t=document.createElement("div");t.id="header",t.style="display: block; visibility: visible",t.innerHTML=`
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box;">
+            <div style="display: flex; justify-content: center; width: 100%; max-width: 400px; margin-bottom: 10px;">
+                <button onclick="window.location.href = 'anime.html' + window.location.search;" style="flex: 1; margin-right: 5px; padding: 10px; background-color: #d3d3d3; color: #333; border: none; border-radius: 5px; cursor: pointer;">Anime</button>
+                <button onclick="window.location.href = 'main' + window.location.search;" style="flex: 1; padding: 10px; background-color: #d3d3d3; color: #333; border: none; border-radius: 5px; cursor: pointer;">TV</button>
+            </div>
+            <div id="searchDiv" style="display: flex; justify-content: center; width: 100%; max-width: 400px;">
+                <input id="search" type="text" placeholder="Search title or keyword" style="padding: 8px 5px; background-color: #333; color: #fff; border: 1px solid #444; border-radius: 10px; width: 100%; font-size: 16px;">
+            </div>
+            <div style="display: flex; justify-content: center; width: 100%; max-width: 400px; margin-top: 5px;">
+                <button type="button" onclick="GetSearch();" style="background-color: #607d8b; border: none; padding: 8px 12px; color: #fff; border-radius: 5px; cursor: pointer; width: 100px; margin-right: 5px;">Search</button>
+                <button id="clearListBtn" onclick="clearCache()" style="background-color: #f75f5e; border: none; padding: 8px 12px; color: #fff; border-radius: 5px; cursor: pointer; width: 100px;">Clear</button>
+            </div>
+        </div>
+    `,e.prepend(t);let i=document.getElementById("search");i.addEventListener("keypress",e=>{"Enter"===e.key&&GetSearch()}),i.addEventListener("keydown",e=>{"Escape"===e.key&&(i.value="")}),fetchAllData(),process("my_storage")};

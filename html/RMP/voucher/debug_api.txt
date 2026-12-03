@@ -1,0 +1,27 @@
+{"cmd":"\/log\/info\/message\/this","args":[]}
+{"cmd":"\/log\/info\/message\/\"pangit emong\"","args":[]}
+{"cmd":"\/log\/warning\/message\/\"this is a warning\"","args":[]}
+{"cmd":"\/system\/identity\/print","args":[]}
+{"cmd":"\/log\/info\/message\/pangit","args":[]}
+{"cmd":"\/log\/info\/message\/pangit","args":[]}
+{"cmd":"\/log\/info\/message\/\"pangit emong\"","args":[]}
+{"cmd":"\/system\/identity\/print","args":[]}
+{"cmd":"\/log\/info\/message\/\"pangit emong\"","args":[]}
+{"cmd":"\/system\/identity\/print","args":[]}
+{"cmd":"\/log\/warning\/message\/\"this is a warning\"","args":[]}
+{"cmd":"\/log\/info\/message\/pangit","args":[]}
+{"cmd":"\/log\/info\/message\/pangit","args":[]}
+{"cmd":"\/system\/identity\/print","args":[]}
+{"cmd":"\/system\/resource\/print","args":[]}
+{"cmd":"\/system\/resource\/print","args":[]}
+{"cmd":"\/help","args":[]}
+RAW: /system/identity/print
+RAW: /system/resource/print
+RAW: /ip/address/print
+/system/identity/print
+/log info message=pangit
+/ip/address/print
+/log info message=pangit
+/log info message=pangit
+SENDING: ["\/log","info","message=pangit"]
+SENDING: ["\/log","info","message=pangit"]

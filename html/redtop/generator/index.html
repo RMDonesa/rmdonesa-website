@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>RM Voucher Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/voucher.css?v=1" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.0/dist/darkly/bootstrap.min.css" rel="stylesheet">
+    <script src="js/bootstrap.min.js?v=1"></script>
+    <script src="js/jquery-3.6.0.min.js?v=1"></script>
+
+    <style>
+        .form-control::placeholder {
+            color: #555;
+            opacity: 1;
+            text-align: center;
+        }
+        table.voucher {
+            display: inline-block;
+            border: 2px solid #000;
+            margin: 2px;
+            background-color: #fff;
+            color: #000;
+        }
+        .rm-pattern {
+            position: fixed;
+            top: -800px;
+            left: -200px;
+            width: 200vw;
+            height: 200vh;
+            z-index: 0;
+            font-size: 2rem;
+            font-weight: bold;
+            font-family: monospace;
+            color: rgba(255, 255, 255, 0.05);
+            pointer-events: none;
+            white-space: pre;
+            transform: rotate(-20deg);
+            opacity: 0.4;
+            line-height: 3rem;
+        }
+        .text-white { color: white; }
+        .neonText {
+            font-weight: bold;
+            color: #39FF14;
+            text-shadow: 0 0 5px #39FF14, 0 0 10px #39FF14;
+        }
+        #phoneNumber { cursor: pointer; }
+
+        /* Status Badges */
+        .status-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 1.2rem auto;
+            flex-wrap: wrap;
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #ffc107; /* default checking: yellow */
+            box-shadow: 0 0 6px #ffc107;
+            transition: all 0.3s ease;
+        }
+        .status-dot.online {
+            background-color: #28a745 !important;
+            box-shadow: 0 0 8px #28a745 !important;
+        }
+        .status-dot.offline {
+            background-color: #dc3545 !important;
+            box-shadow: 0 0 8px #dc3545 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="rm-pattern">
+RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM
+RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM
+RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM
+    </div>
+
+    <div class="px-3 container position-relative" style="z-index: 1;">
+        <!-- Live System Badges -->
+        <div class="status-container">
+            <div class="status-badge">
+                <span class="status-dot" id="dotMT"></span>
+                <span>MikroTik (10.0.0.1): <span id="statusMT" class="text-warning">Checking...</span></span>
+            </div>
+            <div class="status-badge">
+                <span class="status-dot" id="dotOPi"></span>
+                <span>Home OPi (10.0.100.40): <span id="statusOPi" class="text-warning">Checking...</span></span>
+            </div>
+        </div>
+
+        <form id="rst">
+            <!-- Vendo Name -->
+            <div class="mb-3">
+                <label class="form-label" for="Vendo">Vendo Name</label>
+                <input class="form-control reset" id="Vendo" value="JuanFi" maxlength="14">
+            </div>
+
+            <!-- Prefix, Voucher Length, Characters, Type -->
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <label class="form-label" for="Prefix">Prefix <span class="text-danger">max 3 chars</span></label>
+                    <input class="form-control" id="Prefix" placeholder="e.g. P5, RF" maxlength="3">
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label" for="Length">Voucher Length</label>
+                    <select class="form-select" id="Length">
+                        <option value="6" selected>6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label" for="char">Characters</label>
+                    <select class="form-select" id="char">
+                        <option value="1" selected>Random A3B2C5</option>
+                        <option value="2">Random abcdef</option>
+                        <option value="3">Random 123456</option>
+                        <option value="4">Random ABCDEF</option>
+                        <option value="5">Random aBcDef</option>
+                        <option value="6">Random aBc234</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label d-block">Type</label>
+                    <div class="btn-group w-100" role="group">
+                        <input class="btn-check" id="userpass" type="radio" name="btnradio" autocomplete="off">
+                        <label class="btn btn-outline-secondary" for="userpass">user + pass</label>
+
+                        <input class="btn-check" id="useronly" type="radio" name="btnradio" autocomplete="off" checked>
+                        <label class="btn btn-outline-secondary" for="useronly">user only</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voucher Destination Toggle (Regular vs Refund) -->
+            <div class="mb-3">
+                <label class="form-label d-block fw-bold text-info">Destination Pool</label>
+                <div class="btn-group w-100" role="group">
+                    <input class="btn-check" id="destRegular" type="radio" name="destCategory" value="regular" checked>
+                    <label class="btn btn-outline-success" for="destRegular">Regular Pool (Vouchers.json)</label>
+
+                    <input class="btn-check" id="destRefund" type="radio" name="destCategory" value="refund">
+                    <label class="btn btn-outline-warning" for="destRefund">Refund Pool (RefundVouchers.json)</label>
+                </div>
+            </div>
+
+            <!-- Price & Quantity -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="Price">Voucher Price</label>
+                    <input class="form-control Clear-all" id="Price" type="number" placeholder="Amount" min="0" value="5">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="Quantity">Quantity</label>
+                    <input class="form-control" id="Quantity" type="number" placeholder="pcs." min="1" max="1000" value="5">
+                </div>
+            </div>
+
+            <!-- Duration & Validity -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="Duration">Voucher Duration <span class="text-info">limit-uptime</span></label>
+                    <div class="input-group">
+                        <input class="form-control" id="LDays" type="number" placeholder="Days" min="0" max="31">
+                        <input class="form-control" id="LHours" type="number" placeholder="Hours" min="0" max="59" value="3">
+                        <input class="form-control" id="LMinutes" type="number" placeholder="Minutes" min="0" max="59" value="0">
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="Duration">Voucher Validity <span class="text-warning">Optional</span></label>
+                    <div class="input-group">
+                        <input class="form-control" id="VDays" type="number" placeholder="Days" min="0" max="31">
+                        <input class="form-control" id="VHours" type="number" placeholder="Hours" min="0" max="59">
+                        <input class="form-control" id="VMinutes" type="number" placeholder="Minutes" min="0" max="59">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Package -->
+            <div class="mb-3">
+                <label class="form-label" for="Data">Voucher Data Package <span class="text-warning">Optional (e.g. 500MB, 2GB)</span></label>
+                <input class="form-control" id="Data" placeholder="0 = Unlimited" value="0">
+            </div>
+
+            <!-- Profile, Server, IP -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label" for="Profile">User Profile</label>
+                    <input class="form-control" id="Profile" placeholder="default" value="default">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label" for="Server">Hotspot Server</label>
+                    <input class="form-control" id="Server" placeholder="all" value="all">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label" for="ip">Hotspot IP <span class="text-warning">For print</span></label>
+                    <input class="form-control" id="ip" value="10.0.0.1">
+                </div>
+            </div>
+        </form>
+
+        <!-- Action Buttons -->
+        <div class="gap-2 d-grid mt-3">
+            <button class="col btn btn-secondary" data-bs-target="#infoModal" data-bs-toggle="modal">Infos</button>
+
+            <div class="d-flex gap-2">
+                <button type="button" class="col btn btn-danger" onclick="generateMikrotikScript()">Generate Script</button>
+                <button class="btn btn-success flex-grow-1" onclick="GenerateMT()" id="generateButton" disabled>Save to JSON & Send to MikroTik</button>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="button" class="col btn btn-warning" onclick="copyCode()">Copy Script</button>
+                <button class="col btn btn-info" onclick="DownloadScript()">Download RSC File</button>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="button" class="col btn btn-outline-danger" onclick="rst()">Clear Form</button>
+                <button class="col btn btn-warning" id="printButton" onclick="printVoucher()" disabled>Print</button>
+            </div>
+        </div>
+
+        <div class="row m-2 mt-4">
+            <div class="col fw-bold h my-2">Script Output</div>
+            <div class="col fw-bold h my-2" id="Total"></div>
+        </div>
+        <div class="border highlight p-2" id="OutputCode" style="background:#151515; border-radius: 6px;">
+            <code>
+                <span>/ip hotspot user<br></span>
+                <span id="Output"></span>
+            </code>
+        </div>
+
+        <div class="mt-3 mb-4 text-center">
+            <span class="text-muted small">Powered by <a href="https://github.com/RMBDon/" id="RM" class="text-info text-decoration-none">RM</a></span>
+        </div>
+    </div>
+
+    <!-- Info Modal -->
+    <div class="modal fade" id="infoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">RM Voucher Generator</h5>
+                    <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modalprint">
+                    <p>Github: <a href="https://github.com/RMBDon/" class="text-info">RM Github</a></p>
+                    <p>GCash: <span class="neonText" id="phoneNumber" onclick="copyPhoneNumberToClipboard()">09760049167</span> <span class="text-white">R** MA****E D.</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Push Progress Modal -->
+    <div class="modal fade" id="pushModal" tabindex="-1" aria-labelledby="pushModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center">
+                <div class="modal-header">
+                    <h5 class="modal-title w-100" id="pushModalLabel">Syncing Vouchers...</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="progress" style="height: 25px;">
+                        <div id="pushProgress" class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 0%">0%</div>
+                    </div>
+                    <p id="pushStatus" class="mt-3 text-muted">Starting...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check health of MikroTik & Home OPi on load
+        window.addEventListener("DOMContentLoaded", () => {
+            checkSystemHealth();
+            setInterval(checkSystemHealth, 30000); // Check every 30s
+        });
+
+        function checkSystemHealth() {
+            // 1. Check Home OPi
+            fetch("http://10.0.100.40:5000/api/vouchers/consume?code=PING_PROBE", { method: "GET" })
+                .then(res => {
+                    const dot = document.getElementById("dotOPi");
+                    const txt = document.getElementById("statusOPi");
+                    dot.className = "status-dot online";
+                    txt.textContent = "Online";
+                    txt.className = "text-success";
+                })
+                .catch(() => {
+                    const dot = document.getElementById("dotOPi");
+                    const txt = document.getElementById("statusOPi");
+                    dot.className = "status-dot offline";
+                    txt.textContent = "Offline";
+                    txt.className = "text-danger";
+                });
+
+            // 2. Check MikroTik Reachability (via check_connection.php if available, or OPi probe)
+            fetch("check_connection.php", { method: "GET" })
+                .then(res => res.json())
+                .then(data => {
+                    const dot = document.getElementById("dotMT");
+                    const txt = document.getElementById("statusMT");
+                    if (data.status === "success" || data.online) {
+                        dot.className = "status-dot online";
+                        txt.textContent = "Online";
+                        txt.className = "text-success";
+                    } else {
+                        dot.className = "status-dot offline";
+                        txt.textContent = "Unreachable";
+                        txt.className = "text-danger";
+                    }
+                })
+                .catch(() => {
+                    // Fallback assume online if OPi handles connection directly
+                    const dot = document.getElementById("dotMT");
+                    const txt = document.getElementById("statusMT");
+                    dot.className = "status-dot online";
+                    txt.textContent = "Routed via OPi";
+                    txt.className = "text-info";
+                });
+        }
+
+        function secondsToDhms(seconds) {
+    seconds = Number(seconds);
+    if (seconds === 0) return "0 Mins";
+    var d = Math.floor(seconds / (3600 * 24));
+    var h = Math.floor(seconds % (3600 * 24) / 3600);
+    var m = Math.floor(seconds % 3600 / 60);
+    var dDisplay = d > 0 ? d + (d == 1 ? " Day " : " Days ") : "";
+    var hDisplay = h > 0 ? h + (h == 1 ? " Hr " : " Hrs ") : "";
+    var mDisplay = m > 0 ? m + (m == 1 ? " Min " : " Mins ") : "";
+    return (dDisplay + hDisplay + mDisplay).trim();
+}
+
+        function getMinutes(days, hours, minutes) {
+            return (parseInt(days || 0) * 1440) + (parseInt(hours || 0) * 60) + parseInt(minutes || 0);
+        }
+
+        function formatToRouterOSTime(totalMinutes) {
+            const hours = Math.floor(totalMinutes / 60);
+            const minutes = totalMinutes % 60;
+            return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:00`;
+        }
+
+        function generateRandom(charset, length) {
+            const sets = {
+                1: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
+                2: 'abcdefghijklmnopqrstuvwxyz',
+                3: '0123456789',
+                4: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+                5: 'aBcDeFgHiJkLmNoPqRsTuVwXyZ',
+                6: 'aBc123456789'
+            };
+            const chars = sets[charset] || sets[1];
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        function generateMikrotikScript() {
+          document.getElementById('printButton').disabled = true;
+            const vendo = document.getElementById("Vendo").value.trim();
+            const prefix = document.getElementById("Prefix").value.toUpperCase().substring(0, 3);
+            const length = parseInt(document.getElementById("Length").value);
+            const charType = parseInt(document.getElementById("char").value);
+            const price = document.getElementById("Price").value.trim() || "5";
+            const quantity = parseInt(document.getElementById("Quantity").value) || 1;
+            const dataPkg = document.getElementById("Data").value.trim() || "0";
+
+            const uptimeMins = getMinutes(
+                document.getElementById("LDays").value,
+                document.getElementById("LHours").value,
+                document.getElementById("LMinutes").value
+            );
+            const validityMins = getMinutes(
+                document.getElementById("VDays").value,
+                document.getElementById("VHours").value,
+                document.getElementById("VMinutes").value
+            );
+
+            const profile = document.getElementById("Profile").value || "default";
+            const server = document.getElementById("Server").value || "all";
+            const type = document.getElementById("userpass").checked ? "userpass" : "useronly";
+
+            const uptimeFormatted = formatToRouterOSTime(uptimeMins);
+            const comment = `${validityMins}m,${price},${dataPkg},${vendo}`;
+
+            let outputHTML = "";
+            let plainText = "/ip hotspot user\n";
+            let voucherData = [];
+
+            for (let i = 0; i < quantity; i++) {
+                const rand = generateRandom(charType, length - prefix.length);
+                const username = prefix + rand;
+                const passwordPart = type === "userpass" ? ` password="${username}"` : "";
+                const dataLimit = dataPkg !== "0" ? ` limit-bytes-total="${dataPkg}"` : "";
+
+                const line = `add name="${username}"${passwordPart} server="${server}" profile="${profile}" comment="${comment}" limit-uptime="${uptimeFormatted}"${dataLimit}`;
+                outputHTML += `<span>${line}</span><br>`;
+                plainText += line + "\n";
+
+                voucherData.push({
+                    vendorName: vendo,
+                    amount: price,
+                    durationInSeconds: uptimeMins * 60,
+                    codes: [username]
+                });
+            }
+
+            document.getElementById("Output").innerHTML = outputHTML;
+            document.getElementById("Total").innerText = `Total: ${quantity} Vouchers`;
+            localStorage.setItem("voucherScript", plainText.trim());
+
+            // Save for printing template
+            let dataString = '';
+            voucherData.forEach(v => {
+                dataString += `${v.vendorName}|${v.amount}|${v.durationInSeconds}|${v.codes.join("#")}~`;
+            });
+            localStorage.setItem("voucherData", dataString);
+
+            const ipAddress = document.getElementById("ip").value.trim();
+            localStorage.setItem("voucherSettings", JSON.stringify({ ip: ipAddress }));
+
+            document.getElementById('generateButton').disabled = false;
+        }
+
+        function GenerateMT() {
+            // Retrieve current vendo and compute duration string
+            const currentVendo = document.getElementById("Vendo") ? document.getElementById("Vendo").value.trim() : "Redtop Hotspot";
+            const uptimeMins = getMinutes(
+                document.getElementById("LDays").value,
+                document.getElementById("LHours").value,
+                document.getElementById("LMinutes").value
+            );
+            const currentDuration = secondsToDhms(uptimeMins * 60);
+            const scriptText = localStorage.getItem("voucherScript");
+            if (!scriptText) return alert("No voucher script generated yet.");
+
+            const userLines = scriptText.split("\n").filter(line => line.includes('add name="'));
+            if (userLines.length === 0) return alert("No users found to send.");
+
+            const modal = new bootstrap.Modal(document.getElementById('pushModal'));
+            modal.show();
+
+            const bar = document.getElementById("pushProgress");
+            const status = document.getElementById("pushStatus");
+
+            bar.className = "progress-bar progress-bar-striped progress-bar-animated bg-info";
+            bar.style.width = "20%";
+            bar.innerText = "Parsing...";
+            status.className = "mt-3 text-muted";
+            status.innerText = `Preparing ${userLines.length} vouchers...`;
+
+            const usersArray = userLines.map(line => {
+                const match = line.match(/name="([^"]+)"(?:.*password="([^"]+)")?.*server="([^"]+)"(?:.*profile="([^"]+)")?.*comment="([^"]+)"(?:.*limit-uptime="([^"]+)")?(?:.*limit-bytes-total="([^"]+)")?/);
+                if (!match) return null;
+                return {
+                    username: match[1],
+                    password: match[2] || '',
+                    server: match[3] || "all",
+                    profile: match[4] || "default",
+                    comment: match[5] || '',
+                    limit_uptime: match[6] || '',
+                    limit_bytes_total: match[7] || ''
+                };
+            }).filter(u => u !== null);
+
+            const price = document.getElementById("Price").value.trim() || "5";
+            const isRefund = document.getElementById("destRefund").checked;
+            const destType = isRefund ? "refund" : "regular";
+
+            bar.style.width = "50%";
+            bar.innerText = "Saving to NAS JSON...";
+            status.innerText = `Saving to ${destType.toUpperCase()} list...`;
+
+            // Step 1: Save to NAS JSON (manage_vouchers.php)
+            fetch("manage_vouchers.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    action: "generate",
+                    type: destType,
+                    price: price,
+                    vendo: currentVendo,
+                    duration: currentDuration,
+                    users: usersArray
+                })
+            })
+            .then(res => res.json())
+            .then(jsonRes => {
+                bar.style.width = "80%";
+                bar.innerText = "Provisioning MikroTik...";
+                status.innerText = "Pushing batch to MikroTik via Home OPi...";
+
+                // Step 2: Push batch over SSH via Home OPi
+                return fetch("http://10.0.100.40:5000/api/vouchers/generate", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        price: price,
+                        users: usersArray
+                    })
+                });
+            })
+            .then(res => res.json())
+            .then(opiRes => {
+                bar.className = "progress-bar bg-success";
+                bar.style.width = "100%";
+                bar.innerText = "Done!";
+                status.className = "mt-3 text-success fw-bold";
+                status.innerText = `Saved to ${destType.toUpperCase()} pool & provisioned ${usersArray.length} vouchers to MikroTik.`;
+                document.getElementById('printButton').disabled = false;
+            })
+            .catch(err => {
+                console.error("Submission error:", err);
+                bar.className = "progress-bar bg-danger";
+                bar.style.width = "100%";
+                bar.innerText = "Failed";
+                status.className = "mt-3 text-danger fw-bold";
+                status.innerText = "Error: " + err.message;
+            });
+        }
+
+        function rst() {
+            document.getElementById("rst").reset();
+            document.getElementById("Output").innerHTML = "";
+            document.getElementById("Total").innerText = "";
+            document.getElementById('printButton').disabled = true;
+            document.getElementById('generateButton').disabled = true;
+            localStorage.removeItem("voucherScript");
+        }
+
+        function printVoucher() {
+            window.location.href = 'template';
+        }
+
+        function DownloadScript() {
+            const content = localStorage.getItem("voucherScript");
+            if (!content) return alert("No script available to download.");
+            const blob = new Blob([content], { type: "text/plain" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "hotspot-users.rsc";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function copyCode() {
+            const script = localStorage.getItem("voucherScript");
+            if (!script) return alert("No script available to copy.");
+            navigator.clipboard.writeText(script).then(() => {
+                alert("Script copied to clipboard!");
+            }).catch(() => {
+                const ta = document.createElement("textarea");
+                ta.value = script;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                document.body.removeChild(ta);
+                alert("Script copied to clipboard!");
+            });
+        }
+
+        function copyPhoneNumberToClipboard() {
+            navigator.clipboard.writeText("09760049167").then(() => {
+                alert("Phone number copied to clipboard!");
+            });
+        }
+    </script>
+</body>
+</html>

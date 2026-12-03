@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playing Media - RM Movies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            overflow: hidden;
+        }
+        /* Top Navigation Header Lane */
+        .player-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 4%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+            z-index: 100;
+            display: flex;
+            gap: 15px;
+            transition: opacity 0.3s ease;
+        }
+        /* Fade nav out when mouse/remote isn't moving to maximize screen space */
+        body.user-idle .player-nav {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .btn-nav {
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .btn-nav:hover {
+            background-color: #e50914; /* Netflix Red on hover/focus */
+            border-color: #e50914;
+            transform: scale(1.05);
+        }
+        /* Television Stream View Frame */
+        .video-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background: #000;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="player-nav" id="nav-bar">
+        <button class="btn-nav" onclick="goBack()">← Resume / Back</button>
+        <button class="btn-nav" onclick="closePlayer()">Close Player ×</button>
+    </div>
+
+    <div class="video-container">
+        <iframe id="main-player" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+    </div>
+
+    <script>
+        // 1. Parse URL Parameter safely (e.g., player.html?code=xxxxx)
+        const urlParams = new URLSearchParams(window.location.search);
+        const streamCode = urlParams.get('code');
+        const playerFrame = document.getElementById('main-player');
+
+        if (streamCode) {
+            // Re-route the code parameter directly into your video endpoint url layout
+            // Replace with your actual streaming mirror endpoint domain structure if different
+            playerFrame.src = "https://vidsrc.me/embed/movie?tmdb=" + streamCode; 
+        } else {
+            alert('No video playback reference code detected.');
+            window.location.href = 'index.html';
+        }
+
+        // 2. Navigation Actions
+        function goBack() {
+            window.history.back(); // Safely pulls TV history stack to go back without loss
+        }
+
+        function closePlayer() {
+            window.location.href = 'index.html'; // Fallback root bounce check
+        }
+
+        // 3. Smart TV Interface: Hide header buttons after 3 seconds of inactivity
+        let idleTimer;
+        function resetIdleTimer() {
+            document.body.classList.remove('user-idle');
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(() => {
+                document.body.classList.add('user-idle');
+            }, 3000); 
+        }
+        window.addEventListener('mousemove', resetIdleTimer);
+        window.addEventListener('keydown', resetIdleTimer);
+        window.addEventListener('touchstart', resetIdleTimer);
+        resetIdleTimer();
+    </script>
+
+</body>
+</html>

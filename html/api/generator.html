@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID Code Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        input, button { padding: 10px; margin: 10px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h2>ID Code Generator</h2>
+    <input type="text" id="idInput" placeholder="Enter 15-digit ID" maxlength="15">
+    <button onclick="generateCode()">Generate Code</button>
+    <h3>Generated Code:</h3>
+    <p id="output"></p>
+
+    <script>
+        const positionMappings = {
+            0: {'1': 'z', '3': 'd'}, 1: {'2': 'Q', '5': 'b'}, 2: {'3': 'e', '4': 's'},
+            3: {'4': 'R', '3': '/'}, 4: {'5': 'U', '8': '9'}, 5: {'6': 'B', '6': 'L'},
+            6: {'7': '}', '0': '"'}, 7: {'8': 'V', '8': 'Z'}, 8: {'9': '4', '1': '9'},
+            9: {'0': 'M', '9': 'X'}, 10: {'1': 'U', '9': 'C'}, 11: {'2': 'S', '8': 'W'}
+        };
+
+        const lastThreeLookup = {
+            "345": "MUS", "975": "0xY", "875": "soR",
+            "978": "XCW", "224": "xSf", "825": "TX8"
+        };
+
+        function generateCode() {
+            let id = document.getElementById("idInput").value;
+            let generatedCode = "";
+
+            if (id.length !== 15 || isNaN(id)) {
+                document.getElementById("output").innerText = "Please enter a valid 15-digit numeric ID.";
+                return;
+            }
+
+            for (let i = 0; i < id.length - 3; i++) {
+                let digit = id[i];
+                if (positionMappings[i] && positionMappings[i][digit]) {
+                    generatedCode += positionMappings[i][digit];
+                } else {
+                    generatedCode += "?";
+                }
+            }
+            
+            let lastThreeDigits = id.slice(-3);
+            generatedCode += lastThreeLookup[lastThreeDigits] || "???";
+
+            document.getElementById("output").innerText = generatedCode;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+:root {
+     --NeonBlue: rgba(50, 180, 250, 1);
+     --NeonBlueMed: rgba(50, 180, 250, 0.9);
+     --NeonBlueLight: rgba(50, 180, 250, 0.8);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: all 0.3s;
+  font-family: 'Roboto', sans-serif;
+}
+body {
+  background-color: #222;
+}
+#header {
+  background-color: #111;
+  width: 100%;
+  padding: 20px;
+  color: #ccc;
+  text-indent: 10px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+.container {
+  background-color: #343434;
+}
+.title {
+  color: #f1f1f1;
+  margin-top: 20px;
+  background-color: #111;
+  text-indent: 10px;
+  padding: 15px;
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+  text-align: center;
+  box-shadow: 0 0 0.2rem var(--NeonBlue), 0 0 0.6rem var(--NeonBlueMed), 0 0 1rem var(--NeonBlueLight);
+}
+.season-btn,
+.episode-btn {
+  padding: 8px;
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  margin-right: 5px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+img {
+  border-radius: 6px;
+  box-shadow: 1px 4px 8px rgba(0, 0, 0, 0.5);
+}
+.movie-backdrop {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(2) brightness(80%) contrast(110%);
+  z-index: -1;
+  filter: blur(3px);
+  opacity:0%;
+}
+.movie-details {
+  object-fit: contain;
+  color: #fff;
+  font-size: small;
+}
+.movie-btn-group {
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+  margin-bottom: 10px;
+  border-radius: 6px;
+  height: auto;
+}
+#footer {
+  margin-top: 20px;
+  width: 100%;
+  padding: 10px;
+  color: #fff;
+  background-color: #464646;
+  text-align: center;
+  margin: 0 auto;
+  font-size: 0.8rem;
+}
+#footer h3 {
+  margin-bottom: 10px;
+}
+#links {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 5px;
+}
+#links a {
+  text-decoration: none;
+  color: #fff;
+  text-transform: uppercase;
+  font-size: smaller;
+}
+#searchDiv input,
+#searchDiv button {
+  padding: 3px;
+}
+#searchDiv input {
+  border-radius: 50px;
+  background: 0;
+  border: 2px solid #7b797a;
+  color: #fff;
+  text-indent: 4px;
+}
+#searchDiv button {
+  display: flex;
+  border-radius: 50%;
+  padding: 8px;
+  border: 0;
+  outline: 0;
+  background-color: #7b797a;
+  cursor: pointer;
+  transition: 0.3s;
+}
+#searchDiv button:hover {
+  background-color: #939393;
+}
+* {
+  scrollbar-width: auto;
+  scrollbar-color: #f5f5f5 #757575;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: #757575;
+  border-radius: 10px;
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.6) inset;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #4f4f4f;
+  border-radius: 10px;
+}
+#floating-button {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  background-color: #333;
+  color: #fff;
+  padding: 10px;
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+  width: 100vw;
+  text-align: center;
+  z-index: 1;
+}
+#floating-button a {
+  text-decoration: none;
+}
+#floating-button button {
+  font-size: 1rem;
+  padding: 15px 30px;
+  border: none;
+  background-color: #ff6347;
+  color: #fff;
+  cursor: pointer;
+}
+#snowCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.2;
+}
+
+/* ========================================================
+   CAROUSEL CONTAINER & SLIGHT GLIDE ENGINE
+   ======================================================== */
+#movies-cinemas,
+#movies-trending,
+#movies-suggest,
+#movies-recommend,
+#movies-latest,
+#movies-toprated,
+#TopRatedKoreanMovies,
+#TopRatedKoreanTV,
+#movies-popular,
+#movies-list,
+#movies-search,
+#series-picks {
+  position: relative;
+  overflow-x: hidden; /* Clips native scrollbars */
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding: 20px 10px;
+  background: rgba(0, 0, 0, 0.2);
+  width: 100%;
+  display: flex;
+  gap: 12px;
+}
+
+.movie-wrap {
+  display: inline-flex;
+  flex: 0 0 150px; /* Forces exact poster widths */
+  width: 150px;
+  height: 230px;
+  cursor: pointer;
+  position: relative;
+  
+  /* Triggers the passive linear auto-scrolling */
+  animation: glideTrack 45s linear infinite alternate;
+}
+
+/* Pauses layout shifts on hover and scales the poster */
+.movie-wrap:hover {
+  animation-play-state: paused;
+  transform: scale(1.06);
+  z-index: 50;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes glideTrack {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-150%);
+  }
+}
+
+.movie-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 2 / 3;
+  background-color: #1a1a1a;
+  display: block;
+}
+
+.movie-vote {
+  display: flex;
+  align-items: center;
+  color: #f2f2f2;
+  font-size: 11px;
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  background-color: rgba(34, 34, 34, 0.95);
+  padding: 3px 8px;
+  border-top-right-radius: 6px;
+  border-bottom-left-radius: 6px;
+  z-index: 15;
+}
+
+/* =========================================
+   CINEMATIC MODAL STYLES 
+   ========================================= */
+.custom-modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 9999; padding: 20px; box-sizing: border-box;
+}
+
+.custom-modal-box {
+  position: relative; width: 100%; max-width: 1100px; max-height: 90vh;
+  background: #111; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.9);
+  border: 1px solid #333; display: flex; flex-direction: row;
+}
+
+.custom-modal-bg {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background-size: cover; background-position: top center; opacity: 0.35;
+  pointer-events: none;
+}
+
+.custom-modal-gradient {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to right, rgba(17,17,17,1) 0%, rgba(17,17,17,0.8) 50%, rgba(17,17,17,0.2) 100%);
+  pointer-events: none;
+}
+
+.custom-modal-player {
+  position: relative; z-index: 10; flex: 1 1 65%; background: #000; min-height: 400px;
+}
+.custom-modal-player iframe {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+}
+
+.custom-modal-info {
+  position: relative; z-index: 10; flex: 1 1 35%; padding: 30px;
+  display: flex; flex-direction: column; color: #fff; 
+  max-height: 90vh; overflow-y: auto;
+}
+
+.custom-modal-info h2 { margin: 0 0 5px 0; font-size: 32px; font-weight: bold; line-height: 1.1; }
+.custom-modal-info h3 { margin: 0 0 15px 0; color: #14b8a6; font-size: 18px; font-weight: bold; }
+.custom-modal-info p { font-size: 14px; line-height: 1.6; color: #ddd; margin-bottom: 20px; }
+
+.custom-modal-actions { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+.custom-modal-actions button {
+  width: 100%; padding: 16px; font-size: 16px; font-weight: bold; 
+  border: none; border-radius: 8px; cursor: pointer; transition: 0.2s;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.btn-watch { background: #e50914; color: #fff; }
+.btn-watch:hover { background: #f40612; transform: scale(0.98); }
+.btn-sec { background: rgba(255,255,255,0.15); color: #fff; backdrop-filter: blur(5px); }
+.btn-sec:hover { background: rgba(255,255,255,0.25); }
+.btn-close { background: transparent; color: #aaa; border: 1px solid #555 !important; }
+.btn-close:hover { background: #333; color: #fff; }
+
+.tv-seasons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+.tv-episodes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+.tv-btn { padding: 10px; background: #333; color: #fff; border: 1px solid #555; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: bold;}
+.tv-btn:hover { background: #555; }
+.tv-btn.active { background: #14b8a6; border-color: #14b8a6; }
+
+@media (max-width: 800px) {
+  .custom-modal-box { flex-direction: column; overflow-y: auto; }
+  .custom-modal-gradient { background: linear-gradient(to top, rgba(17,17,17,1) 0%, rgba(17,17,17,0.9) 60%, rgba(17,17,17,0.2) 100%); }
+  .custom-modal-player { min-height: 250px; flex: none; }
+}
