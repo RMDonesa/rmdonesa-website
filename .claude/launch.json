@@ -1,6 +1,29 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "site-static", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8791", "-d", "html"], "port": 8791 }
+    {
+      "name": "site-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8791",
+        "-d",
+        "html"
+      ],
+      "port": 8791
+    },
+    {
+      "name": "movies-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8792",
+        "-d",
+        "movies"
+      ],
+      "port": 8792
+    }
   ]
 }
