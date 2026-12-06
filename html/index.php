@@ -10,6 +10,7 @@ $year = date("Y");
   <meta name="description" content="Systems, MikroTik network, IoT and solar automation plus RM 3D printing and rapid prototyping by Rey Maurice Donesa in General Santos City, Philippines.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#090d16">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="canonical" href="https://rmdonesa.com/">
 
   <!-- OpenGraph / Social Preview -->
