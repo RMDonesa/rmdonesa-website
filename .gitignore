@@ -43,3 +43,4 @@ backup/
 backup-*/
 # captive-portal config with Telegram bot token (see config2.example.js)
 html/RMP/lazy/config2.js
+.playwright-cli/
