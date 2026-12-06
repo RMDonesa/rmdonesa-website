@@ -60,3 +60,31 @@
   font-size: 0.86rem; color: var(--text-muted); border-left: 2px solid var(--border-accent);
   padding: 0.2rem 0 0.2rem 0.85rem; margin: 0.85rem 0 0.25rem; font-style: italic;
 }
+
+/* Interactive 3D 5U rack stage (desktop lazy-loaded over static fallback photo) */
+.rack-photo { position: relative; }
+.rack-photo.is-3d > img { opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+.rack-3d-canvas {
+  position: absolute; inset: 0 0 46px 0; cursor: grab; touch-action: none;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.09), transparent 68%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    #070c15;
+}
+.rack-3d-canvas:active { cursor: grabbing; }
+.rack-3d-canvas canvas { display: block; width: 100%; height: 100%; }
+.rack-3d-hud {
+  position: absolute; inset: auto 0 0 0; height: 46px;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  padding: 0 0.65rem; background: rgba(9, 13, 22, 0.94); border-top: 1px solid var(--border-color);
+}
+.rack-3d-tag {
+  font-family: var(--mono-font); font-size: 0.72rem; color: var(--text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rack-3d-btns { display: flex; gap: 0.4rem; flex: none; }
+.rack-3d-btns .viz-btn { min-height: 30px; padding: 0.32rem 0.6rem; font-size: 0.72rem; }
+.rack-3d-btns .viz-btn[aria-pressed="true"] {
+  border-color: var(--accent); color: var(--accent); background: var(--accent-glow);
+}
