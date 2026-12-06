@@ -59,13 +59,13 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/assets/portfolio/motion.css` | 162 |  |
 | `html/assets/portfolio/motion.js` | 113 |  |
 | `html/assets/portfolio/rack-3d-internals.js` | 172 |  |
-| `html/assets/portfolio/rack-3d-parts.js` | 292 |  |
-| `html/assets/portfolio/rack-3d.js` | 380 |  |
+| `html/assets/portfolio/rack-3d-parts.js` | 316 |  |
+| `html/assets/portfolio/rack-3d.js` | 372 |  |
 | `html/assets/portfolio/rack-viewer.js` | 236 |  |
 | `html/assets/portfolio/studio.css` | 230 |  |
-| `html/automation/index.html` | 879 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
+| `html/automation/index.html` | 926 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
 | `html/automation/viz.css` | 91 |  |
-| `html/automation/walkthrough.css` | 168 |  |
+| `html/automation/walkthrough.css` | 199 |  |
 | `html/automation/js/dc-ups.js` | 118 |  |
 | `html/automation/js/failover-sim.js` | 144 |  |
 | `html/automation/js/hero-map.js` | 38 |  |
@@ -293,7 +293,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/api/index.html (111 lines)
 
 
-## html/automation/index.html (879 lines)
+## html/automation/index.html (926 lines)
 
 **Landmark comments**
 
@@ -310,10 +310,10 @@ Feature-level map: `docs/CODEMAP.md`.
 - 592 <!-- Demonstration 4 -->
 - 643 <!-- Turnkey Hardware Section -->
 - 650 <!-- Interactive 3D Room-to-Phone Walkthrough (desktop) + Static Story Fall -->
-- 762 <!-- How a job usually goes -->
-- 788 <!-- Grounding FAQ -->
-- 821 <!-- Contact Callout -->
-- 822 <!-- Local Service Coverage & 3D Additive Workshop -->
+- 809 <!-- How a job usually goes -->
+- 835 <!-- Grounding FAQ -->
+- 868 <!-- Contact Callout -->
+- 869 <!-- Local Service Coverage & 3D Additive Workshop -->
 
 
 ## html/dns/index.html (300 lines)
@@ -464,18 +464,18 @@ Feature-level map: `docs/CODEMAP.md`.
 - 164 `pulseLeds()`
 
 
-## html/assets/portfolio/rack-3d-parts.js (292 lines)
+## html/assets/portfolio/rack-3d-parts.js (316 lines)
 
 **Functions**
 
 - 14 `rand()`
 
 
-## html/assets/portfolio/rack-3d.js (380 lines)
+## html/assets/portfolio/rack-3d.js (372 lines)
 
 **Functions**
 
-- 365 `setExplode()`
+- 357 `setExplode()`
 
 
 ## html/assets/portfolio/rack-viewer.js (236 lines)
