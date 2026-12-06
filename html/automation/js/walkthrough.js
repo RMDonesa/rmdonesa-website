@@ -19,12 +19,12 @@
     {
       at: 0.06,
       title: '01 · Step Inside the Utility Room',
-      body: 'Every site build starts with one clean room footprint — no loose modems or dangling power bricks.',
+      body: 'Every site build starts with one clean room footprint. No loose modems or dangling power bricks.',
     },
     {
       at: 0.44,
       title: '02 · Wall-Bolted 5U Rack & Internal Modules',
-      body: 'Bolted straight to the corner wall — explodes open to reveal the MikroTik hEX, Orange Pi Zero 3, 4-ch optocoupled relays, managed switch, and 12V PSU inside.',
+      body: 'Bolted straight to the corner wall. It opens up to reveal the MikroTik hEX, Orange Pi Zero 3, 4-ch optocoupled relays, managed switch, and 12V PSU inside.',
     },
     {
       at: 0.72,

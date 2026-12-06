@@ -77,7 +77,7 @@ $year = date("Y");
       {
         "@type": ["LocalBusiness", "ProfessionalService"],
         "@id": "https://rmdonesa.com/#studio",
-        "name": "RM Digital GSC — Rey Maurice Donesa",
+        "name": "RM Digital GSC by Rey Maurice Donesa",
         "url": "https://rmdonesa.com/",
         "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg",
         "email": "rmdonesa@gmail.com",
@@ -260,7 +260,7 @@ $year = date("Y");
         <div>
           <h1>Network, IoT &amp; Solar Automation. Custom 3D Printing in General Santos City.</h1>
           <p class="hero-lead">
-            Built and bench-tested on live hardware by <strong>Rey Maurice Donesa</strong> — MikroTik networks, zero-drop failover, solar monitoring, and functional PETG/CoreXY 3D prints for boarding houses, cafes, solar setups, and homes across GenSan.
+            Built and bench-tested on live hardware by <strong>Rey</strong>. I set up MikroTik networks, zero-drop failover and solar monitoring, and I print tough PETG parts on a CoreXY printer for boarding houses, cafes, solar setups and homes around GenSan.
           </p>
           <div class="cta-row">
             <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-primary" target="_blank" rel="noopener">
@@ -295,7 +295,7 @@ $year = date("Y");
       <div class="wrap">
         <div class="section-head">
           <h2>Two Workshops, One Engineering Bench</h2>
-          <p>Choose the service you need. Both run on the same General Santos workshop — hardware automation paired with in-house CAD and PETG enclosure fabrication.</p>
+          <p>Choose the service you need. Both come out of the same workshop in General Santos, so the automation hardware and the 3D-printed PETG enclosures are designed together.</p>
         </div>
 
         <div class="studio-grid">
@@ -335,7 +335,7 @@ $year = date("Y");
               </div>
               <span class="studio-route">/3d-printing/</span>
             </div>
-            <h3>RM 3D — Printing &amp; Rapid Prototyping</h3>
+            <h3>RM 3D: Printing &amp; Rapid Prototyping</h3>
             <p>Functional PETG electronics enclosures, custom replacement brackets, multi-color paddle or bag tags, and short-run batches printed on enclosed CoreXY machines.</p>
             <ul class="studio-list">
               <li>
@@ -365,7 +365,7 @@ $year = date("Y");
         <div class="contact-panel">
           <div class="contact-copy">
             <h2>Ready for a Quote or Site Look in GenSan?</h2>
-            <p>Send a photo of your rack or broken part, your router setup, or an STL link. Quote-only — fast reply on Messenger or email.</p>
+            <p>Send a photo of your rack or broken part, your router setup, or an STL link. Quotes are free, and I usually reply fast on Messenger or email.</p>
           </div>
           <div class="contact-actions">
             <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-primary" target="_blank" rel="noopener">
