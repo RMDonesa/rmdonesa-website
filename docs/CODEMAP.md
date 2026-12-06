@@ -15,7 +15,7 @@ Read this first in every session, instead of scanning the code. For exact lines,
 | Feature | Page / entry | Backend | Frontend | Data |
 | --- | --- | --- | --- | --- |
 | Personal hub (home) | `html/index.php` | same file | `studio.css`, inline | `assets/portfolio/rack-5u.jpg` |
-| 3D printing portfolio (RM 3D) | `html/3d-printing/index.html` | none (static) | `studio.css`, `js/print-hero.js`, `js/materials.js`, `js/settings-explainer.js`, `viz.css`, shared `motion.*` | `videos.json`; media in `3d-printing/timelapse`, `gallery` (NAS only) |
+| 3D printing portfolio (RM 3D) | `html/3d-printing/index.html` | `gallery.php` (lists `gallery/` images as JSON, newest first; fallback `gallery/manifest.json`) | `studio.css`, `js/print-hero.js`, `js/materials.js`, `js/settings-explainer.js`, `viz.css`, shared `motion.*` | `videos.json`; media in `3d-printing/timelapse`, `gallery` (NAS only) |
 | Automation portfolio | `html/automation/index.html` | none (static) | `studio.css`, `js/hero-map.js`, `js/failover-sim.js`, `js/thermal.js`, `js/dc-ups.js`, `js/siren.js`, `js/walkthrough*.js`, `walkthrough.css`, `rack-viewer.js` (`rack-3d*.js`, `js/three/three.module.min.js`), `viz.css` | `assets/portfolio/rack-5u.jpg` |
 | DNS cache reset tool | `html/dns/index.html` | none | inline | — |
 | Redtop vouchers: generator ⚠ | `html/redtop/generator/index.html`, `template.html` (print) | `manage_vouchers.php` (actions; `consume` is used by the Redtop MikroTik and needs no login) | `generator/js/generate.js`, `redtop/auth-gate.js` | `generator/Vouchers.json`, `RefundVouchers.json`, `voucherprint/` |
