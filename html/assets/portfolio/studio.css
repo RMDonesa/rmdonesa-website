@@ -112,6 +112,13 @@ article[id] { scroll-margin-top: 5.25rem; }
 
 .hero { margin-bottom: 3.75rem; }
 .hero-p { font-size: 1.05rem; color: var(--text-muted); max-width: 60ch; margin-bottom: 1.75rem; }
+.trust-strip {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem;
+  margin-top: 1.4rem; padding-top: 1.15rem; border-top: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted);
+}
+.trust-strip span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.trust-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex: none; }
 
 /* Buttons */
 .cta-group, .cta-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
