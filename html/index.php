@@ -8,9 +8,13 @@ $year = date("Y");
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rey Maurice Donesa | Automation &amp; 3D Printing GenSan</title>
   <meta name="description" content="Systems, MikroTik network, IoT and solar automation plus RM 3D printing and rapid prototyping by Rey Maurice Donesa in General Santos City, Philippines.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#090d16">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary">
   <link rel="canonical" href="https://rmdonesa.com/">
 
   <!-- OpenGraph / Social Preview -->
@@ -18,8 +22,18 @@ $year = date("Y");
   <meta property="og:url" content="https://rmdonesa.com/">
   <meta property="og:title" content="Rey Maurice Donesa | Automation &amp; 3D Printing in General Santos City">
   <meta property="og:description" content="MikroTik network engineering, offline-first IoT and solar automation, plus custom PETG and multi-color CoreXY 3D printing in GenSan.">
-  <meta property="og:image" content="https://rmdonesa.com/assets/portfolio/rack-5u.jpg">
+  <meta property="og:site_name" content="Rey Maurice Donesa">
+  <meta property="og:locale" content="en_PH">
+  <meta property="og:image" content="https://rmdonesa.com/assets/og/home.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rey Maurice Donesa studio card: automation and custom 3D printing in General Santos City">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rey Maurice Donesa | Automation &amp; 3D Printing in General Santos City">
+  <meta name="twitter:description" content="MikroTik network engineering, offline-first IoT and solar automation, plus custom PETG and multi-color CoreXY 3D printing in GenSan.">
+  <meta name="twitter:image" content="https://rmdonesa.com/assets/og/home.jpg">
+  <meta name="twitter:image:alt" content="Rey Maurice Donesa studio card: automation and custom 3D printing in General Santos City">
 
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
