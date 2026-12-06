@@ -58,17 +58,23 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/api/wifi_codes.php` | 111 | RM Wifi Codes |
 | `html/assets/portfolio/motion.css` | 162 |  |
 | `html/assets/portfolio/motion.js` | 113 |  |
-| `html/assets/portfolio/rack-3d-parts.js` | 292 |  |
-| `html/assets/portfolio/rack-3d.js` | 374 |  |
+| `html/assets/portfolio/rack-3d-internals.js` | 172 |  |
+| `html/assets/portfolio/rack-3d-parts.js` | 316 |  |
+| `html/assets/portfolio/rack-3d.js` | 372 |  |
 | `html/assets/portfolio/rack-viewer.js` | 236 |  |
 | `html/assets/portfolio/studio.css` | 230 |  |
-| `html/automation/index.html` | 821 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
+| `html/automation/index.html` | 926 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
 | `html/automation/viz.css` | 91 |  |
+| `html/automation/walkthrough.css` | 199 |  |
 | `html/automation/js/dc-ups.js` | 118 |  |
 | `html/automation/js/failover-sim.js` | 144 |  |
 | `html/automation/js/hero-map.js` | 38 |  |
 | `html/automation/js/siren.js` | 51 |  |
 | `html/automation/js/thermal.js` | 133 |  |
+| `html/automation/js/walkthrough-dash.js` | 207 |  |
+| `html/automation/js/walkthrough-rack.js` | 49 |  |
+| `html/automation/js/walkthrough-room.js` | 153 |  |
+| `html/automation/js/walkthrough.js` | 250 |  |
 | `html/dns/index.html` | 300 | Network & DNS Cache Reset | RM Portal |
 | `html/redtop/auth-gate.js` | 49 |  |
 | `html/redtop/generator/index.html` | 599 | RM Voucher Generator |
@@ -287,26 +293,27 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/api/index.html (111 lines)
 
 
-## html/automation/index.html (821 lines)
+## html/automation/index.html (926 lines)
 
 **Landmark comments**
 
 - 18 <!-- OpenGraph / Social Meta -->
 - 26 <!-- JSON-LD Entity Graph for AI & Search Indexers -->
 - 144 <!-- JSON-LD FAQ Schema for Rich Snippets & AI Retrieval Grounding -->
-- 319 <!-- Hero Block -->
-- 347 <!-- Core Competencies -->
-- 373 <!-- Tailored IoT Applications (Scope Demonstrations) -->
-- 414 <!-- Proven Builds with Measured Metrics -->
-- 421 <!-- Demonstration 1 -->
-- 481 <!-- Demonstration 2 -->
-- 532 <!-- Demonstration 3 -->
-- 589 <!-- Demonstration 4 -->
-- 640 <!-- Turnkey Hardware Section -->
-- 704 <!-- How a job usually goes -->
-- 730 <!-- Grounding FAQ -->
-- 763 <!-- Contact Callout -->
-- 764 <!-- Local Service Coverage & 3D Additive Workshop -->
+- 322 <!-- Hero Block -->
+- 350 <!-- Core Competencies -->
+- 376 <!-- Tailored IoT Applications (Scope Demonstrations) -->
+- 417 <!-- Proven Builds with Measured Metrics -->
+- 424 <!-- Demonstration 1 -->
+- 484 <!-- Demonstration 2 -->
+- 535 <!-- Demonstration 3 -->
+- 592 <!-- Demonstration 4 -->
+- 643 <!-- Turnkey Hardware Section -->
+- 650 <!-- Interactive 3D Room-to-Phone Walkthrough (desktop) + Static Story Fall -->
+- 809 <!-- How a job usually goes -->
+- 835 <!-- Grounding FAQ -->
+- 868 <!-- Contact Callout -->
+- 869 <!-- Local Service Coverage & 3D Additive Workshop -->
 
 
 ## html/dns/index.html (300 lines)
@@ -449,18 +456,26 @@ Feature-level map: `docs/CODEMAP.md`.
 - 109 `init()`
 
 
-## html/assets/portfolio/rack-3d-parts.js (292 lines)
+## html/assets/portfolio/rack-3d-internals.js (172 lines)
+
+**Functions**
+
+- 156 `setRelayState()`
+- 164 `pulseLeds()`
+
+
+## html/assets/portfolio/rack-3d-parts.js (316 lines)
 
 **Functions**
 
 - 14 `rand()`
 
 
-## html/assets/portfolio/rack-3d.js (374 lines)
+## html/assets/portfolio/rack-3d.js (372 lines)
 
 **Functions**
 
-- 365 `setExplode()`
+- 357 `setExplode()`
 
 
 ## html/assets/portfolio/rack-viewer.js (236 lines)
@@ -523,6 +538,41 @@ Feature-level map: `docs/CODEMAP.md`.
 - 41 `bands()`
 - 52 `hline()`
 - 93 `render()`
+
+
+## html/automation/js/walkthrough-dash.js (207 lines)
+
+**Functions**
+
+- 33 `notifyRelay()`
+- 39 `renderSolar()`
+- 67 `renderNetwork()`
+- 92 `renderRelays()`
+- 111 `renderDcUps()`
+- 135 `render()`
+
+
+## html/automation/js/walkthrough-rack.js (49 lines)
+
+
+## html/automation/js/walkthrough-room.js (153 lines)
+
+**Functions**
+
+- 146 `setDoorOpen()`
+
+
+## html/automation/js/walkthrough.js (250 lines)
+
+**Functions**
+
+- 47 `mountWalkthrough()`
+- 128 `resize()`
+- 139 `readScrollProgress()`
+- 147 `updateUi()`
+- 164 `applyScene()`
+- 199 `tick()`
+- 208 `start()`
 
 
 ## html/redtop/auth-gate.js (49 lines)

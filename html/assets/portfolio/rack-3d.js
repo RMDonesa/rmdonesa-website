@@ -4,10 +4,11 @@
 import {
   createRackMaterials,
   createRJ45Socket,
+  createRJ45Plug,
   createSpiralFanGrille,
   createCarryHandle,
-  createBarrelPlug,
 } from './rack-3d-parts.js';
+import { createRackInternals } from './rack-3d-internals.js';
 
 export function createFiveURackModel(THREE) {
   const mats = createRackMaterials(THREE);
@@ -72,17 +73,12 @@ export function createFiveURackModel(THREE) {
   browMesh.rotation.x = -Math.atan2(BROW_Z, BROW_H);
   chassis.add(browMesh);
 
-  // Bottom floor, rear ventilated plate (inferred), and dark inner rack cavity
+  // Bottom floor and rear ventilated plate (hollow cavity holds internal modules)
   const floor = new THREE.Mesh(new THREE.BoxGeometry(W, 0.1, D), mats.petgBlack);
   floor.position.set(0, -H / 2 + 0.05, 0);
   const rear = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.09), mats.petgBlack);
   rear.position.set(0, 0, -D / 2 + 0.045);
-  const innerCore = new THREE.Mesh(
-    new THREE.BoxGeometry(W - wallT * 2.1, H - 0.24, D - 0.26),
-    mats.portVoid
-  );
-  innerCore.position.set(0, -0.06, -0.04);
-  chassis.add(floor, rear, innerCore);
+  chassis.add(floor, rear);
 
   // Rear ventilation slats + IEC/DC rear panel detail (clean inferred back face)
   for (let i = 0; i < 6; i++) {
@@ -95,7 +91,7 @@ export function createFiveURackModel(THREE) {
   // 2. Macro: White Top Cooling Deck + Spiral Fan Grille + Twin Carry Handles
   const topDeck = new THREE.Group();
   topDeck.name = 'top-cooling-deck';
-  topDeck.userData = { label: 'Top Exhaust Fan Deck & Carry Handles', explodeDir: new THREE.Vector3(0, 0.55, 0) };
+  topDeck.userData = { label: 'Top Exhaust Fan Deck & Carry Handles', explodeDir: new THREE.Vector3(0, 0.85, -0.1) };
 
   const topPlate = new THREE.Mesh(
     new THREE.BoxGeometry(W - 0.34, 0.055, D - BROW_Z - 0.14),
@@ -171,7 +167,7 @@ export function createFiveURackModel(THREE) {
   // 4. Macro: Upper Modular 2.5U Blade Bay (6 vertical blades + white dual-RJ45 bay)
   const upperBay = new THREE.Group();
   upperBay.name = 'upper-modular-bay';
-  upperBay.userData = { label: 'Modular Orange Pi / RJ45 / DC Faceplates', explodeDir: new THREE.Vector3(0, 0.18, 0.72) };
+  upperBay.userData = { label: 'Modular Orange Pi / RJ45 / DC Faceplates', explodeDir: new THREE.Vector3(0, 0.42, 1.12) };
 
   const bladeW = 0.295;
   const bladeH = 0.74;
@@ -252,7 +248,7 @@ export function createFiveURackModel(THREE) {
   // 5. Macro: Lower 2.5U Switch & Slotted Cable Bar Bay
   const lowerBay = new THREE.Group();
   lowerBay.name = 'lower-switch-bay';
-  lowerBay.userData = { label: 'Managed Gigabit Switch & Cable Bar', explodeDir: new THREE.Vector3(0, -0.15, 0.65) };
+  lowerBay.userData = { label: 'Managed Gigabit Switch & Cable Bar', explodeDir: new THREE.Vector3(0, -0.35, 1.05) };
 
   const lowerPlate = new THREE.Mesh(new THREE.BoxGeometry(W - 0.56, 0.72, 0.05), mats.petgPlate);
   lowerPlate.position.set(0, -0.5, FRONT_Z);
@@ -274,10 +270,10 @@ export function createFiveURackModel(THREE) {
     swPort.position.set(px, -0.52, FRONT_Z + 0.02);
     lowerBay.add(swPort);
 
-    if (p === 0 || p === 2 || p === 5) {
+    if (p >= 1 && p <= 7) {
       const led = new THREE.Mesh(
         new THREE.BoxGeometry(0.024, 0.016, 0.015),
-        p === 0 ? mats.ledGreen : mats.ledCyan
+        p === 1 ? mats.ledCyan : mats.ledGreen
       );
       led.position.set(px - 0.035, -0.45, FRONT_Z + 0.035);
       lowerBay.add(led);
@@ -316,50 +312,46 @@ export function createFiveURackModel(THREE) {
   }
   root.add(terminalStrip);
 
-  // 7. Macro: Three Curved DC Barrel Power Pigtails
+  // 7. Macro: Neat Arched RJ45 Slim Patch Jumpers (Keystones & Orange Pi -> 8-Port Switch)
   const cables = new THREE.Group();
-  cables.name = 'dc-power-cables';
-  cables.userData = { label: 'DC Power Pigtails & Barrel Plugs', explodeDir: new THREE.Vector3(0, -0.2, 1.1) };
+  cables.name = 'rj45-patch-jumpers';
+  cables.userData = { label: 'Slim RJ45 Patch Jumpers (Keystones → Switch)', explodeDir: new THREE.Vector3(0, -0.05, 1.32) };
 
-  // Cable A: Left black pigtail looping from Blade 1 down into the left terminal block
-  const curveA = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-0.82, 0.09, FRONT_Z - 0.02),
-    new THREE.Vector3(-0.72, -0.18, FRONT_Z + 0.28),
-    new THREE.Vector3(-0.52, -0.66, FRONT_Z + 0.36),
-    new THREE.Vector3(-0.56, -0.92, FRONT_Z + 0.18),
-  ]);
-  cables.add(new THREE.Mesh(new THREE.TubeGeometry(curveA, 24, 0.024, 8, false), mats.pvcBlack));
-
-  // Cable B: Center heavy black cable hanging clear in front of the terminal block
-  const curveB = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-0.19, 0.12, FRONT_Z - 0.02),
-    new THREE.Vector3(-0.02, -0.1, FRONT_Z + 0.34),
-    new THREE.Vector3(0.14, -0.44, FRONT_Z + 0.45),
-    new THREE.Vector3(0.19, -0.68, FRONT_Z + 0.43),
-  ]);
-  cables.add(new THREE.Mesh(new THREE.TubeGeometry(curveB, 22, 0.029, 8, false), mats.pvcBlack));
-  const plugB = createBarrelPlug(THREE, mats, 1.0);
-  plugB.position.set(0.19, -0.8, FRONT_Z + 0.43);
-  cables.add(plugB);
-
-  // Cable C: Right red/black twin-lead pigtail with smaller DC barrel plug
-  const ptsC = [
-    new THREE.Vector3(0.46, -0.44, FRONT_Z - 0.02),
-    new THREE.Vector3(0.51, -0.6, FRONT_Z + 0.18),
-    new THREE.Vector3(0.52, -0.8, FRONT_Z + 0.2),
+  const patchRuns = [
+    // [startX, startY, endX, endY, archZ, mat]
+    [-0.505, 0.42, -0.615, -0.52, 0.28, mats.patchCyan], // Orange Pi ETH -> Switch P1
+    [0.125, 0.45, -0.450, -0.52, 0.34, mats.pvcRed],     // Keystone 4A -> Switch P2
+    [0.125, 0.28, -0.285, -0.52, 0.32, mats.pvcRed],     // Keystone 4B -> Switch P3
+    [0.125, 0.11, -0.120, -0.52, 0.29, mats.pvcRed],     // Keystone 4C -> Switch P4
+    [0.440, 0.28, 0.045, -0.52, 0.31, mats.pvcRed],      // Keystone 5B -> Switch P5
+    [0.440, 0.11, 0.210, -0.52, 0.28, mats.pvcRed],      // Keystone 5C -> Switch P6
+    [0.700, 0.44, 0.375, -0.52, 0.35, mats.pvcRed],      // Dual-RJ45 L -> Switch P7
   ];
-  const curveCRed = new THREE.CatmullRomCurve3(ptsC.map((p) => new THREE.Vector3(p.x - 0.011, p.y, p.z)));
-  const curveCBlk = new THREE.CatmullRomCurve3(ptsC.map((p) => new THREE.Vector3(p.x + 0.011, p.y, p.z)));
-  cables.add(
-    new THREE.Mesh(new THREE.TubeGeometry(curveCRed, 16, 0.013, 6, false), mats.pvcRed),
-    new THREE.Mesh(new THREE.TubeGeometry(curveCBlk, 16, 0.013, 6, false), mats.pvcBlack)
-  );
-  const plugC = createBarrelPlug(THREE, mats, 0.72);
-  plugC.position.set(0.52, -0.9, FRONT_Z + 0.2);
-  cables.add(plugC);
+
+  patchRuns.forEach(([sx, sy, ex, ey, archZ, cableMat]) => {
+    const plugTop = createRJ45Plug(THREE, mats, cableMat);
+    plugTop.position.set(sx, sy, FRONT_Z + 0.02);
+    const plugBot = createRJ45Plug(THREE, mats, cableMat);
+    plugBot.position.set(ex, ey, FRONT_Z + 0.02);
+    cables.add(plugTop, plugBot);
+
+    const midX = (sx + ex) * 0.5;
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(sx, sy, FRONT_Z + 0.15),
+      new THREE.Vector3(sx + (ex - sx) * 0.25, sy - 0.16, FRONT_Z + archZ),
+      new THREE.Vector3(midX, (sy + ey) * 0.5, FRONT_Z + archZ + 0.04),
+      new THREE.Vector3(ex - (ex - sx) * 0.2, ey + 0.14, FRONT_Z + archZ - 0.02),
+      new THREE.Vector3(ex, ey, FRONT_Z + 0.15),
+    ]);
+    cables.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 22, 0.017, 7, false), cableMat));
+  });
   root.add(cables);
 
-  const parts = [chassis, topDeck, rails, upperBay, lowerBay, terminalStrip, cables];
+  // 8. Macro: Internal Electronics Modules (MikroTik, Orange Pi, Relays, Switch, PSU & Buck)
+  const internals = createRackInternals(THREE, mats);
+  root.add(internals.group);
+
+  const parts = [chassis, topDeck, rails, upperBay, lowerBay, terminalStrip, cables, internals.group];
   parts.forEach((p) => { p.userData.basePos = p.position.clone(); });
 
   function setExplode(t) {
@@ -369,5 +361,11 @@ export function createFiveURackModel(THREE) {
     });
   }
 
-  return { group: root, parts, setExplode };
+  return {
+    group: root,
+    parts,
+    setExplode,
+    setRelayState: internals.setRelayState,
+    pulseLeds: internals.pulseLeds,
+  };
 }
