@@ -81,6 +81,7 @@
       }
     ],
     "sameAs": [
+      "https://www.facebook.com/RMDigitalGSC/",
       "https://github.com/RMDonesa",
       "https://www.reddit.com/user/R_M_Don"
     ],
@@ -140,7 +141,7 @@
         "name": "How can we work together?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Email me at rmdonesa@gmail.com with what you have in place and what you want to achieve. You can also browse my code on GitHub (github.com/RMDonesa)."
+          "text": "Message me on Facebook Messenger (RM Digital GSC) or email rmdonesa@gmail.com with what you have in place and what you want to achieve. You can also browse my code on GitHub (github.com/RMDonesa)."
         }
       }
     ]
@@ -245,20 +246,23 @@
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.5rem;
+      min-height: 44px;
       padding: 0.65rem 1.25rem;
       border-radius: 6px;
       font-weight: 600;
       font-size: 0.92rem;
       text-decoration: none;
-      transition: all 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
 
-    .btn-primary { background-color: var(--accent); color: #000; }
-    .btn-primary:hover { background-color: #7dd3fc; transform: translateY(-1px); }
+    .btn svg { width: 17px; height: 17px; flex: none; }
 
-    .btn-whatsapp { background-color: #22c55e; color: #000; }
-    .btn-whatsapp:hover { background-color: #4ade80; transform: translateY(-1px); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .btn-primary { background-color: var(--accent); color: #04101d; }
+    .btn-primary:hover { background-color: #7dd3fc; transform: translateY(-1px); }
 
     .btn-outline {
       border: 1px solid var(--border-accent);
@@ -266,6 +270,13 @@
       background: var(--card-bg);
     }
     .btn-outline:hover { border-color: var(--accent); color: #fff; }
+
+    .quote-hint {
+      margin-top: 1rem;
+      font-family: var(--mono-font);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
 
     section { margin-bottom: 4.5rem; }
 
@@ -637,11 +648,12 @@
       From custom web panels with 1-click MikroTik script triggers and offline-first smart devices, to live CCTV camera controls and automated disaster recovery backups—I design modular, dependable systems that eliminate daily operational friction. Based in General Santos City, serving clients across the Philippines and worldwide.
     </p>
     <div class="cta-group">
-      <a href="mailto:rmdonesa@gmail.com" class="btn btn-primary">
-        Email Me
+      <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.38 2.88.38 5.52 0 10-4.14 10-9.26S17.52 2 12 2zm1.04 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg>
+        Message on Messenger
       </a>
-      <a href="https://github.com/RMDonesa" class="btn btn-outline" target="_blank" rel="noopener">
-        GitHub
+      <a href="mailto:rmdonesa@gmail.com" class="btn btn-outline">
+        Email Me
       </a>
       <a href="#systems" class="btn btn-outline">
         See the builds ↓
@@ -1011,7 +1023,7 @@
 
     <div class="faq-block reveal">
       <div class="faq-q">How can we work together?</div>
-      <div class="faq-a">Email me at <a href="mailto:rmdonesa@gmail.com" style="color:var(--accent);">rmdonesa@gmail.com</a> with what you have in place and what you want to achieve. You can also browse my code on <a href="https://github.com/RMDonesa" target="_blank" rel="noopener" style="color:var(--accent);">GitHub</a>.</div>
+      <div class="faq-a">Message me on <a href="https://www.facebook.com/messages/t/1223528970839245" target="_blank" rel="noopener" style="color:var(--accent);">Facebook Messenger</a> (<a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener" style="color:var(--accent);">RM Digital GSC</a>) or email <a href="mailto:rmdonesa@gmail.com" style="color:var(--accent);">rmdonesa@gmail.com</a> with what you have in place and what you want to achieve. You can also browse my code on <a href="https://github.com/RMDonesa" target="_blank" rel="noopener" style="color:var(--accent);">GitHub</a>.</div>
     </div>
   </section>
 
@@ -1042,13 +1054,18 @@
     <h2>Let's Talk About Your Project</h2>
     <p>Based in General Santos City, Philippines. Available for regional site deployments and global remote contracts. Tell me what you have in place and what you want to achieve.</p>
     <div class="contact-links">
-      <a href="mailto:rmdonesa@gmail.com" class="btn btn-primary">
+      <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.38 2.88.38 5.52 0 10-4.14 10-9.26S17.52 2 12 2zm1.04 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg>
+        Message on Messenger
+      </a>
+      <a href="mailto:rmdonesa@gmail.com" class="btn btn-outline">
         rmdonesa@gmail.com
       </a>
-      <a href="https://github.com/RMDonesa" class="btn btn-outline" target="_blank" rel="noopener">
-        GitHub
+      <a href="https://www.facebook.com/RMDigitalGSC/" class="btn btn-outline" target="_blank" rel="noopener">
+        RM Digital GSC (Facebook)
       </a>
     </div>
+    <p class="quote-hint">Quote-only · Send a photo of your rack or setup, router model, and what keeps breaking.</p>
   </section>
 
   <footer>
@@ -1057,6 +1074,7 @@
       <a href="/">Home</a> • 
       <a href="/automation/">Automation Portfolio</a> • 
       <a href="/3d-printing/">3D Printing Workshop</a> • 
+      <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">Facebook</a> • 
       <a href="/llms.txt">llms.txt</a> • 
       <a href="https://github.com/RMDonesa" target="_blank" rel="noopener">GitHub</a> • 
       <a href="https://www.reddit.com/user/R_M_Don" target="_blank" rel="noopener">Reddit</a>

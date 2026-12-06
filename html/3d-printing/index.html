@@ -36,6 +36,10 @@
     },
     "url": "https://rmdonesa.com/3d-printing/",
     "email": "rmdonesa@gmail.com",
+    "sameAs": [
+      "https://www.facebook.com/RMDigitalGSC/",
+      "https://github.com/RMDonesa"
+    ],
     "priceRange": "₱₱",
     "image": "https://rmdonesa.com/static/icon-192.png",
     "description": "On-demand additive manufacturing, rapid prototyping, and batch 3D printing in General Santos City. Engineering-grade PETG, multi-color prints, industrial enclosures, replacement parts, and custom nameplates with local pickup and courier delivery.",
@@ -290,21 +294,24 @@
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.5rem;
+      min-height: 44px;
       padding: 0.65rem 1.25rem;
       border-radius: 6px;
       font-weight: 600;
       font-size: 0.92rem;
       text-decoration: none;
-      transition: all 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
       cursor: pointer;
     }
 
-    .btn-primary { background-color: var(--accent); color: #000; }
-    .btn-primary:hover { background-color: #7dd3fc; transform: translateY(-1px); }
+    .btn svg { width: 17px; height: 17px; flex: none; }
 
-    .btn-whatsapp { background-color: #22c55e; color: #000; }
-    .btn-whatsapp:hover { background-color: #4ade80; transform: translateY(-1px); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .btn-primary { background-color: var(--accent); color: #04101d; }
+    .btn-primary:hover { background-color: #7dd3fc; transform: translateY(-1px); }
 
     .btn-outline {
       border: 1px solid var(--border-accent);
@@ -312,6 +319,13 @@
       background: var(--card-bg);
     }
     .btn-outline:hover { border-color: var(--accent); color: #fff; }
+
+    .quote-hint {
+      margin-top: 1rem;
+      font-family: var(--mono-font);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
 
     section { margin-bottom: 4.5rem; }
 
@@ -887,14 +901,15 @@
       Need functional mechanical parts, custom electronics enclosures, multi-color tags, or batch token runs? We run enclosed multi-color CoreXY FDM machines right here in General Santos City. Send an STL, STEP file, or design link for instant slicing and same-day turnaround scheduling.
     </p>
     <div class="cta-group">
-      <a href="mailto:rmdonesa@gmail.com?subject=3D%20Printing%20Quote%20Request%20-%20GenSan" class="btn btn-primary">
-        Request Slicing Quote
+      <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.38 2.88.38 5.52 0 10-4.14 10-9.26S17.52 2 12 2zm1.04 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg>
+        Message on Messenger for a Quote
       </a>
       <a href="mailto:rmdonesa@gmail.com?subject=3D%20Printing%20Quote%20Request%20-%20GenSan" class="btn btn-outline">
         Email File (.STL / .STEP)
       </a>
-      <a href="https://github.com/RMDonesa" class="btn btn-outline" target="_blank" rel="noopener">
-        GitHub
+      <a href="https://www.facebook.com/RMDigitalGSC/" class="btn btn-outline" target="_blank" rel="noopener">
+        RM Digital GSC
       </a>
     </div>
     </div>
@@ -1177,16 +1192,18 @@
     <h2>Get a Quick Slicing &amp; Printing Quote</h2>
     <p>Send your STL/STEP file, photo of the broken part, or design link. We'll slice it, calculate grams and print time, and provide an instant estimate with pickup details.</p>
     <div class="contact-links">
-      <a href="mailto:rmdonesa@gmail.com?subject=3D%20Printing%20File%20Quote%20-%20GenSan" class="btn btn-primary">
-        Direct Email Quote
+      <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.38 2.88.38 5.52 0 10-4.14 10-9.26S17.52 2 12 2zm1.04 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg>
+        Message on Messenger
       </a>
       <a href="mailto:rmdonesa@gmail.com?subject=3D%20Printing%20File%20Quote%20-%20GenSan" class="btn btn-outline">
-        rmdonesa@gmail.com
+        Email rmdonesa@gmail.com
       </a>
-      <a href="https://github.com/RMDonesa" class="btn btn-outline" target="_blank" rel="noopener">
-        GitHub
+      <a href="https://www.facebook.com/RMDigitalGSC/" class="btn btn-outline" target="_blank" rel="noopener">
+        RM Digital GSC (Facebook)
       </a>
     </div>
+    <p class="quote-hint">Quote-only, no minimum order · Send your .STL/.STEP file, MakerWorld link, or a photo next to a ruler.</p>
   </section>
 
   <footer>
@@ -1194,6 +1211,8 @@
     <p style="margin-top: 0.6rem;">
       <a href="/">Home</a> • 
       <a href="/automation/">Network &amp; IoT Automation</a> • 
+      <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">Facebook</a> • 
+      <a href="https://www.facebook.com/messages/t/1223528970839245" target="_blank" rel="noopener">Messenger</a> • 
       <a href="/llms.txt">llms.txt</a> • 
       <a href="https://github.com/RMDonesa" target="_blank" rel="noopener">GitHub</a>
     </p>
