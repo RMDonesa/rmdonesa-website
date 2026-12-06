@@ -732,27 +732,28 @@
     return `RM 3D workshop print — ${clean}`;
   }
 
-  // 1. Fetch images from gallery/ (honest empty state when unavailable)
+  // 1. List images in gallery/: gallery.php scans the folder (newest first),
+  //    gallery/manifest.json is the fallback. Honest empty state when both fail.
+  const isImageName = n => typeof n === 'string' && /\.(jpe?g|png|webp|avif|gif)$/i.test(n);
+
+  async function fetchImageList(url, pick) {
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) return [];
+      const list = pick(await res.json());
+      return Array.isArray(list) ? list.filter(isImageName) : [];
+    } catch {
+      return [];
+    }
+  }
+
   async function loadImages() {
     const galleryGrid = document.getElementById('gallery-grid');
     const galleryStatus = document.getElementById('gallery-status');
-    let imageFiles = [];
 
-    try {
-      const res = await fetch(galleryPath, { cache: 'no-cache' });
-      if (res.ok) {
-        const text = await res.text();
-        const doc = new DOMParser().parseFromString(text, 'text/html');
-        imageFiles = Array.from(doc.querySelectorAll('a'))
-          .map(a => decodeURIComponent(a.getAttribute('href') || ''))
-          .map(h => h.replace(/^.*[\\/]/, ''))
-          .filter(n => /\.(jpe?g|png|webp|avif|gif)$/i.test(n));
-      }
-    } catch {}
-
-    // Fallback filenames when autoindex is disabled on the live server
+    let imageFiles = await fetchImageList('gallery.php', data => data && data.images);
     if (imageFiles.length === 0) {
-      imageFiles = ['Image.png', 'Image (1).png', 'Image (2).png'];
+      imageFiles = await fetchImageList(galleryPath + 'manifest.json', data => data);
     }
 
     const uniqueImages = [...new Set(imageFiles)];
@@ -769,6 +770,11 @@
       } else if (settledCount >= total) {
         galleryStatus.innerHTML = `Workshop print photos load on the live GenSan gallery — <a href="${messengerUrl}" target="_blank" rel="noopener">message RM 3D on Messenger</a> to see recent samples in PETG, PLA, or TPU.`;
       }
+    }
+
+    if (total === 0) {
+      updateGalleryStatus();
+      return;
     }
 
     uniqueImages.forEach((file, idx) => {
