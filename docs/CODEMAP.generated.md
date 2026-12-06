@@ -9,8 +9,8 @@ Feature-level map: `docs/CODEMAP.md`.
 | File | Lines | Page title |
 | --- | --- | --- |
 | `index.html` | 35 | Welcome to our server |
-| `html/index.php` | 202 | Rey Maurice Donesa | Personal Hub |
-| `html/3d-printing/index.html` | 1365 | 3D Printing &amp; Prototyping GenSan | RM 3D |
+| `html/index.php` | 384 | Rey Maurice Donesa | Automation &amp; 3D Printing GenSan |
+| `html/3d-printing/index.html` | 885 | 3D Printing &amp; Prototyping GenSan | RM 3D |
 | `html/3d-printing/viz.css` | 61 |  |
 | `html/3d-printing/js/materials.js` | 93 |  |
 | `html/3d-printing/js/print-hero.js` | 83 |  |
@@ -58,8 +58,12 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/api/wifi_codes.php` | 111 | RM Wifi Codes |
 | `html/assets/portfolio/motion.css` | 162 |  |
 | `html/assets/portfolio/motion.js` | 113 |  |
-| `html/automation/index.html` | 1068 | Systems, Network &amp; IoT Automation | General Santos City  |
-| `html/automation/viz.css` | 63 |  |
+| `html/assets/portfolio/rack-3d-parts.js` | 292 |  |
+| `html/assets/portfolio/rack-3d.js` | 374 |  |
+| `html/assets/portfolio/rack-viewer.js` | 236 |  |
+| `html/assets/portfolio/studio.css` | 230 |  |
+| `html/automation/index.html` | 821 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
+| `html/automation/viz.css` | 91 |  |
 | `html/automation/js/dc-ups.js` | 118 |  |
 | `html/automation/js/failover-sim.js` | 144 |  |
 | `html/automation/js/hero-map.js` | 38 |  |
@@ -96,14 +100,6 @@ Feature-level map: `docs/CODEMAP.md`.
 | `movies/movie/js/tmdb-guard.js` | 74 |  |
 | `movies/movie/js/2026/app_updated5.js` | 1257 |  |
 | `movies/player/index.html` | 124 | Playing Media - RM Movies |
-
-
-## html/index.php (202 lines)
-
-**Functions**
-
-- 148 `spawnSinglePeeker()`
-- 188 `peekingLoop()`
 
 
 ## html/api/panel.php (736 lines)
@@ -155,31 +151,32 @@ Feature-level map: `docs/CODEMAP.md`.
 - 61 `voucher_require_login()`
 
 
-## html/3d-printing/index.html (1365 lines)
+## html/3d-printing/index.html (885 lines)
 
 **Landmark comments**
 
-- 13 <!-- OpenGraph / Social Meta -->
-- 21 <!-- JSON-LD Entity Schema 1: LocalBusiness & ProfessionalService -->
-- 136 <!-- JSON-LD Entity Schema 2: FAQPage -->
-- 881 <!-- Hero Block -->
-- 904 <!-- Core Capabilities Section -->
-- 930 <!-- Materials & Finishing Section -->
-- 969 <!-- What moves the quote -->
-- 978 <!-- Hardware & Machines Section -->
-- 1021 <!-- Custom Applications Section -->
-- 1059 <!-- Clean Visual Prints Gallery Section -->
-- 1071 <!-- Print Timelapses Section (YouTube Powered) -->
-- 1083 <!-- From file to your hands -->
-- 1118 <!-- Local Logistics & Courier Fulfillment Section -->
-- 1142 <!-- FAQ Section -->
-- 1175 <!-- Contact Callout -->
-- 1203 <!-- Modal / Lightbox for Full-Scale Photos -->
+- 18 <!-- OpenGraph / Social Meta -->
+- 26 <!-- JSON-LD Entity Schema 1: LocalBusiness & ProfessionalService -->
+- 145 <!-- JSON-LD Entity Schema 2: FAQPage (synced 1:1 with visible FAQ section) -->
+- 317 <!-- Hero Block -->
+- 345 <!-- Core Capabilities Section -->
+- 371 <!-- Materials & Finishing Section -->
+- 410 <!-- What moves the quote -->
+- 419 <!-- Hardware & Machines Section -->
+- 462 <!-- Custom Applications Section -->
+- 500 <!-- Clean Visual Prints Gallery Section -->
+- 512 <!-- Print Timelapses Section (YouTube Powered) -->
+- 524 <!-- From file to your hands -->
+- 559 <!-- Local Logistics & Courier Fulfillment Section -->
+- 583 <!-- FAQ Section -->
+- 616 <!-- Contact Callout -->
+- 650 <!-- Modal / Lightbox for Full-Scale Photos -->
 
 **Modals**
 
-- 1204 modal `image-modal`
-- 1206 modal `modal-img`
+- 651 modal `image-modal`
+- 652 modal `modal-close-btn`
+- 653 modal `modal-img`
 
 
 ## html/RMP/gcash.html (180 lines)
@@ -290,26 +287,26 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/api/index.html (111 lines)
 
 
-## html/automation/index.html (1068 lines)
+## html/automation/index.html (821 lines)
 
 **Landmark comments**
 
-- 13 <!-- OpenGraph / Social Meta -->
-- 21 <!-- JSON-LD Entity Graph for AI & Search Indexers -->
-- 100 <!-- JSON-LD FAQ Schema for Rich Snippets & AI Retrieval Grounding -->
-- 631 <!-- Hero Block -->
-- 654 <!-- Core Competencies -->
-- 680 <!-- Tailored IoT Applications (Scope Demonstrations) -->
-- 721 <!-- Proven Builds with Measured Metrics -->
-- 728 <!-- Demonstration 1 -->
-- 781 <!-- Demonstration 2 -->
-- 825 <!-- Demonstration 3 -->
-- 875 <!-- Demonstration 4 -->
-- 919 <!-- Turnkey Hardware Section -->
-- 959 <!-- How a job usually goes -->
-- 985 <!-- Grounding FAQ -->
-- 1018 <!-- Contact Callout -->
-- 1019 <!-- Local Service Coverage & 3D Additive Workshop -->
+- 18 <!-- OpenGraph / Social Meta -->
+- 26 <!-- JSON-LD Entity Graph for AI & Search Indexers -->
+- 144 <!-- JSON-LD FAQ Schema for Rich Snippets & AI Retrieval Grounding -->
+- 319 <!-- Hero Block -->
+- 347 <!-- Core Competencies -->
+- 373 <!-- Tailored IoT Applications (Scope Demonstrations) -->
+- 414 <!-- Proven Builds with Measured Metrics -->
+- 421 <!-- Demonstration 1 -->
+- 481 <!-- Demonstration 2 -->
+- 532 <!-- Demonstration 3 -->
+- 589 <!-- Demonstration 4 -->
+- 640 <!-- Turnkey Hardware Section -->
+- 704 <!-- How a job usually goes -->
+- 730 <!-- Grounding FAQ -->
+- 763 <!-- Contact Callout -->
+- 764 <!-- Local Service Coverage & 3D Additive Workshop -->
 
 
 ## html/dns/index.html (300 lines)
@@ -450,6 +447,32 @@ Feature-level map: `docs/CODEMAP.md`.
 - 87 `setState()`
 - 92 `logger()`
 - 109 `init()`
+
+
+## html/assets/portfolio/rack-3d-parts.js (292 lines)
+
+**Functions**
+
+- 14 `rand()`
+
+
+## html/assets/portfolio/rack-3d.js (374 lines)
+
+**Functions**
+
+- 365 `setExplode()`
+
+
+## html/assets/portfolio/rack-viewer.js (236 lines)
+
+**Functions**
+
+- 18 `mountViewer()`
+- 95 `resize()`
+- 106 `updateCamera()`
+- 121 `pickPart()`
+- 177 `tick()`
+- 190 `start()`
 
 
 ## html/automation/js/dc-ups.js (118 lines)

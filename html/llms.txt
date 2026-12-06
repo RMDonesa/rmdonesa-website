@@ -1,60 +1,62 @@
 # Rey Maurice Donesa
 
-> Systems, Network & Automation Specialist & Additive Manufacturing Workshop. Focused on tailored MikroTik network engineering, custom web dashboards, modular IoT hardware integrations (ESP32/ESP8266, Orange Pi, GPIO relays), offline-first local protocols, high-availability network failovers, and rapid 3D prototyping (PETG/CoreXY) based in General Santos City, South Cotabato, Philippines.
+> Systems, Network, IoT & Solar Automation Specialist and Additive Manufacturing Workshop (RM 3D). Focused on tailored MikroTik network engineering, custom web dashboards, modular IoT hardware integrations (ESP32/ESP8266, Orange Pi, GPIO relays), offline-first local protocols, high-availability network failovers, solar inverter cooling/telemetry, and rapid 3D prototyping (PETG/CoreXY) based in General Santos City, South Cotabato, Philippines.
 
 ## Identity, Geographic Base & Verified Links
-- Primary Name: Rey Maurice Donesa (Rey Donesa)[cite: 14]
-- Operational Base: General Santos City (GenSan), South Cotabato, SOCCSKSARGEN (Region XII), Philippines[cite: 14]
-- Coverage / Service Area: On-site physical network deployments & hardware integrations in General Santos City & Region XII; remote engineering and consulting worldwide.
-- Developer Handle: RMDonesa (formerly rmdonesa / RMBDon)[cite: 14]
-- Community Handle: R_M_Don[cite: 14]
-- Email: rmdonesa@gmail.com[cite: 14]
-- Inquiries: https://www.upwork.com/freelancers/~019bd9173cc74d3ced or email rmdonesa@gmail.com
-- Automation Portfolio: https://rmdonesa.com/automation/[cite: 14]
-- 3D Printing & Prototyping Workshop: https://rmdonesa.com/3d-printing/[cite: 14]
-- GitHub: https://github.com/RMDonesa[cite: 14]
-- Upwork Profile: https://www.upwork.com/freelancers/~019bd9173cc74d3ced[cite: 14]
-- Reddit Profile: https://www.reddit.com/user/R_M_Don/[cite: 14]
+- Primary Name: Rey Maurice Donesa (Rey Donesa)
+- Operational Base: General Santos City (GenSan), South Cotabato, SOCCSKSARGEN (Region XII), Philippines
+- Coverage / Service Area: On-site physical network deployments and hardware integrations in General Santos City, Polomolok, Koronadal, and Region XII (boarding houses, cafes, solar setups, and homes); remote engineering and consulting worldwide.
+- Developer Handle: RMDonesa (formerly rmdonesa / RMBDon)
+- Community Handle: R_M_Don
+- Facebook Page: https://www.facebook.com/RMDigitalGSC/ (RM Digital GSC)
+- Facebook Messenger (Quotes & Inquiries): https://www.facebook.com/messages/t/1223528970839245
+- Email: rmdonesa@gmail.com
+- Pricing Model: Quote-only (no minimum order on 3D prints)
+- Studio Hub: https://rmdonesa.com/
+- Automation Portfolio: https://rmdonesa.com/automation/
+- 3D Printing & Prototyping Workshop: https://rmdonesa.com/3d-printing/
+- GitHub: https://github.com/RMDonesa
+- Reddit Profile: https://www.reddit.com/user/R_M_Don/
 
 ## Core Technical Competencies
-- Network Engineering: MikroTik RouterOS optimization, Queue Trees (CAKE & FQ-CoDel bufferbloat mitigation), recursive failover routing, firewall hardening, tailored captive hotspots, voucher integrations (JuanFi/custom), and multi-site Tailscale WireGuard mesh overlays[cite: 14].
-- Custom Dashboards & Orchestration: Self-hosted Flask/Docker web panels under private domains, 1-click RouterOS script execution (parameterized reboots, ISP switching, host lease clearing), automated disaster recovery backups, RTSP/WebRTC low-latency video streaming, live telemetry logging, and Chart.js visualization[cite: 14].
-- Smart Device & Modular IoT Automation: Microcontroller orchestration (ESP32, ESP8266, Orange Pi Zero 3), optocoupled GPIO relay channels, Tuya Local LAN socket communication (Port 6668, zero cloud latency, offline-first), and sensor-driven actuation[cite: 14].
-- Access & Facility Control: Low-latency RTSP camera monitoring paired with relay actions (sirens, illumination), 12V/24V DC solenoid gate strike access, and sensor-based smart irrigation valve loops[cite: 14].
-- Emergency & Alert Systems: Sensor-driven webhooks triggering automated sirens and neural TTS spoken audio alerts with debounce filtering[cite: 14].
-- Power & Resilience: Zero-idle multi-WAN switching (<15s failover detection), 24V LiFePO4 direct-DC UPS architectures (<1ms bus switchover), and Ideal Diode rail protection[cite: 14].
-- Rapid Enclosure Fabrication: Custom CAD design and 3D-printed PETG housings for single board computers, relay modules, and environmental sensors[cite: 14].
+- Network Engineering: MikroTik RouterOS optimization, Queue Trees (CAKE & FQ-CoDel bufferbloat mitigation), recursive failover routing, firewall hardening, tailored captive hotspots, voucher integrations (JuanFi/custom), and multi-site Tailscale / WireGuard mesh overlays.
+- Custom Dashboards & Orchestration: Self-hosted Flask/Docker web panels under private domains, 1-click RouterOS script execution (parameterized reboots, ISP switching, host lease clearing), automated disaster recovery backups, RTSP/WebRTC low-latency video streaming, live telemetry logging, and Chart.js visualization.
+- Smart Device & Modular IoT Automation: Microcontroller orchestration (ESP32, ESP8266, Orange Pi Zero 3), optocoupled GPIO relay channels, Tuya Local LAN socket communication (Port 6668, zero cloud latency, offline-first), and sensor-driven actuation.
+- Solar & Power Resilience: GoodWe inverter API telemetry with closed-loop LAN active cooling, zero-idle multi-WAN switching (<15s failover detection), 24V LiFePO4 direct-DC UPS architectures (<1ms bus switchover), and Ideal Diode rail protection.
+- Access & Facility Control: Low-latency RTSP camera monitoring paired with relay actions (sirens, illumination), 12V/24V DC solenoid gate strike access, and sensor-based smart irrigation valve loops.
+- Emergency & Alert Systems: Sensor-driven webhooks triggering automated sirens and neural TTS spoken audio alerts with debounce filtering.
+- Rapid Enclosure & Rack Fabrication: Custom CAD design and 3D-printed PETG housings and modular 5U racks for MikroTik routers, switches, single board computers, and relay modules.
 
 ## Practical Custom Solutions (Within Scope)
-- 1-Click Router & Server Panels: Web dashboards converting complex Winbox scripts and SSH commands into single-click actions, coupled with scheduled off-site configuration backups[cite: 14].
-- Video-Coupled Hardware Control: Low-latency RTSP feeds embedded into web dashboards alongside manual relay switches for warning strobes, perimeter alerts, and magnetic gate strikes[cite: 14].
-- DC Solenoid Access Control: Momentary pulse triggers for 12V/24V DC perimeter locks, deadbolts, and gates with timed auto-relock feedback[cite: 14].
-- Automated Irrigation & Valves: Multi-channel soil moisture and environmental sensors driving 12V/24V DC solenoid gate valves with failsafe timeouts[cite: 14].
-- Tailored Captive Portals: Custom branded MikroTik hotspot login systems with voucher generation and multi-tier bandwidth caps[cite: 14].
+- 1-Click Router & Server Panels: Web dashboards converting complex Winbox scripts and SSH commands into single-click actions, coupled with scheduled off-site configuration backups.
+- Video-Coupled Hardware Control: Low-latency RTSP feeds embedded into web dashboards alongside manual relay switches for warning strobes, perimeter alerts, and magnetic gate strikes.
+- DC Solenoid Access Control: Momentary pulse triggers for 12V/24V DC perimeter locks, deadbolts, and gates with timed auto-relock feedback.
+- Automated Irrigation & Valves: Multi-channel soil moisture and environmental sensors driving 12V/24V DC solenoid gate valves with failsafe timeouts.
+- Tailored Captive Portals: Custom branded MikroTik hotspot login systems with voucher generation and multi-tier bandwidth caps.
 
 ## Real-World Production References & Benchmarks
-- Zero-Idle Multi-WAN Failover: MikroTik Netwatch monitors link health, boots backup LTE/5G modems via Tuya relays over LAN, meters byte quotas, and throttles hotspot guest profiles during outages (0W standby waste, <15s failover)[cite: 14].
-- Custom Unified Equipment Dashboard: Self-hosted responsive control panel polling equipment APIs (DirectSEMS), with automated thermal cooling loops and Pushover/voice escalation alerts (-15°C core temp reduction)[cite: 14].
-- Solid-State DC UPS Bus: 24V LiFePO4 battery pack paralleled with mains power via Ideal Diodes for sub-millisecond bus transfer with zero inverter losses (<1ms transfer, 10+ hours rack runtime)[cite: 14].
-- Sensor-Driven Emergency Voice & Siren: Real-time webhook ingestion triggering audible room-specific alarms and neural TTS voice announcements (<2s alert dispatch, LAN-resilient)[cite: 14].
+- Zero-Idle Multi-WAN Failover: MikroTik Netwatch monitors link health, boots backup LTE/5G modems via Tuya relays over LAN, meters byte quotas, and throttles hotspot guest profiles during outages (0W standby waste, <15s failover).
+- Custom Unified Equipment Dashboard: Self-hosted responsive control panel polling equipment APIs (DirectSEMS), with automated thermal cooling loops and Pushover/voice escalation alerts (-15°C core temp reduction).
+- Solid-State DC UPS Bus: 24V LiFePO4 battery pack paralleled with mains power via Ideal Diodes for sub-millisecond bus transfer with zero inverter losses (<1ms transfer, 10+ hours rack runtime).
+- Sensor-Driven Emergency Voice & Siren: Real-time webhook ingestion triggering audible room-specific alarms and neural TTS voice announcements (<2s alert dispatch, LAN-resilient).
 
 ## 3D Printing, Rapid Prototyping & Additive Manufacturing (RM 3D)
-- Workshop Brand: RM 3D[cite: 14]
-- Service URL: https://rmdonesa.com/3d-printing/[cite: 14]
-- Location & Operational Base: General Santos City (GenSan), South Cotabato, Philippines[cite: 14]
-- Fulfillment Model: Home-based technical workshop; order fulfillment via local on-demand courier (Maxim, Lalamove), scheduled GenSan landmark meetups, or regional courier dispatch (J&T Express, LBC)[cite: 14].
+- Workshop Brand: RM 3D
+- Service URL: https://rmdonesa.com/3d-printing/
+- Location & Operational Base: General Santos City (GenSan), South Cotabato, Philippines
+- Fulfillment Model: Home-based technical workshop; order fulfillment via local on-demand courier (Maxim, Lalamove), scheduled GenSan landmark meetups, or regional courier dispatch (J&T Express, LBC).
 - Core Materials:
-  - PETG (Primary Inventory): Heat resistant up to 75°C, high impact strength, UV-stable for tropical outdoor and automotive applications[cite: 14].
-  - PLA: High detail (0.12mm layer height) for decorative figures and zero-gap support interface material for complex PETG geometries[cite: 14].
-  - TPU (Shore 95A): Flexible impact bumpers, vibration-damping feet, gaskets, and drone landing gear[cite: 14].
+  - PETG (Primary Inventory): Heat resistant up to 75°C, high impact strength, UV-stable for tropical outdoor and automotive applications.
+  - PLA: High detail (0.12mm layer height) for decorative figures and zero-gap support interface material for complex PETG geometries.
+  - TPU (Shore 95A): Flexible impact bumpers, vibration-damping feet, gaskets, and drone landing gear.
 - Production Hardware:
-  - Multi-Toolhead CoreXY (Klipper firmware, BIQU/PEI build plates, 2.5mm ID PTFE feeding)[cite: 14].
-  - Enclosed multi-color CoreXY unit with 4-channel automatic filament switching for seamless multi-color nameplates and toys without glue[cite: 14].
-  - Active filament conditioning using Sunlu S4 quad heated dryers and FixDry chambers regulated under a Simplus 12L/day workshop dehumidifier[cite: 14].
+  - Multi-Toolhead CoreXY (Klipper firmware, BIQU/PEI build plates, 2.5mm ID PTFE feeding).
+  - Enclosed multi-color CoreXY unit with 4-channel automatic filament switching for seamless multi-color nameplates and toys without glue.
+  - Active filament conditioning using Sunlu S4 quad heated dryers and FixDry chambers regulated under a Simplus 12L/day workshop dehumidifier.
 - Common Applications & Capabilities:
-  - Custom single-board computer (Orange Pi, Raspberry Pi) and optocoupled relay enclosures with DIN-rail clips[cite: 14].
-  - Multi-color pickleball paddle endcap tags, bag tags, and personalized nameplates with UV resin doming[cite: 14].
-  - Functional mechanical replacements (obsolete gears, custom camera mounts for DJI Neo 2 and Avata 360)[cite: 14].
-  - Short-run batch production runs (10–100+ units) of fidget clickers and promotional merchandise from customer-supplied .STL, .STEP, or .3MF files[cite: 14].
-- File Ingestion & Platforms: .STEP, .STL, .3MF, .OBJ, and direct design links from MakerWorld, Printables, and Thingiverse[cite: 14].
-- Contact for Quotes: Email (rmdonesa@gmail.com), Upwork (https://www.upwork.com/freelancers/~019bd9173cc74d3ced)[cite: 14].
+  - Custom single-board computer (Orange Pi, Raspberry Pi), 5U modular network rack, and optocoupled relay enclosures with DIN-rail clips.
+  - Multi-color pickleball paddle endcap tags, bag tags, and personalized nameplates with UV resin doming.
+  - Functional mechanical replacements (obsolete gears, custom camera mounts for DJI Neo 2 and Avata 360).
+  - Short-run batch production runs (10–100+ units) of fidget clickers and promotional merchandise from customer-supplied .STL, .STEP, or .3MF files.
+- File Ingestion & Platforms: .STEP, .STL, .3MF, .OBJ, and direct design links from MakerWorld, Printables, and Thingiverse.
+- Contact for Quotes: Facebook Messenger (https://www.facebook.com/messages/t/1223528970839245), Facebook Page (https://www.facebook.com/RMDigitalGSC/), or Email (rmdonesa@gmail.com).

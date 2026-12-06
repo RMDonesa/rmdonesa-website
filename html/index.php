@@ -1,202 +1,383 @@
 <?php
-$peeking_memes = ['👀', '🫣', '🤨', '👁️👄👁️', '🐱', '🦖', '👺', '🤡'];
+$year = date("Y");
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rey Maurice Donesa | Personal Hub</title>
-    <meta name="description" content="Personal portal, systems engineering, and network automation portfolio of Rey Maurice Donesa.">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://rmdonesa.com/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rey Maurice Donesa | Automation &amp; 3D Printing GenSan</title>
+  <meta name="description" content="Systems, MikroTik network, IoT and solar automation plus RM 3D printing and rapid prototyping by Rey Maurice Donesa in General Santos City, Philippines.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#090d16">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://rmdonesa.com/">
 
-    <!-- JSON-LD Entity Graph for Root Domain Trust -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Rey Maurice Donesa",
-      "alternateName": ["RMDonesa", "R_M_Don"],
-      "url": "https://rmdonesa.com/",
-      "description": "Personal portal and systems automation portfolio of Rey Maurice Donesa."
+  <!-- OpenGraph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rmdonesa.com/">
+  <meta property="og:title" content="Rey Maurice Donesa | Automation &amp; 3D Printing in General Santos City">
+  <meta property="og:description" content="MikroTik network engineering, offline-first IoT and solar automation, plus custom PETG and multi-color CoreXY 3D printing in GenSan.">
+  <meta property="og:image" content="https://rmdonesa.com/assets/portfolio/rack-5u.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD Entity Graph -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://rmdonesa.com/#website",
+        "name": "Rey Maurice Donesa",
+        "alternateName": ["RMDonesa", "RM Digital GSC", "RM 3D"],
+        "url": "https://rmdonesa.com/",
+        "description": "Systems, network, IoT and solar automation studio and RM 3D printing workshop in General Santos City, Philippines."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://rmdonesa.com/#person",
+        "name": "Rey Maurice Donesa",
+        "givenName": "Rey",
+        "alternateName": ["RMDonesa", "R_M_Don"],
+        "url": "https://rmdonesa.com/",
+        "email": "rmdonesa@gmail.com",
+        "jobTitle": "Systems, Network & Automation Specialist",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "General Santos City",
+          "addressRegion": "South Cotabato",
+          "addressCountry": "PH"
+        },
+        "sameAs": [
+          "https://www.facebook.com/RMDigitalGSC/",
+          "https://github.com/RMDonesa",
+          "https://www.reddit.com/user/R_M_Don"
+        ]
+      },
+      {
+        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@id": "https://rmdonesa.com/#studio",
+        "name": "RM Digital GSC — Rey Maurice Donesa",
+        "url": "https://rmdonesa.com/",
+        "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg",
+        "email": "rmdonesa@gmail.com",
+        "founder": { "@id": "https://rmdonesa.com/#person" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "General Santos City",
+          "addressRegion": "South Cotabato",
+          "addressCountry": "PH"
+        },
+        "areaServed": [
+          { "@type": "AdministrativeArea", "name": "General Santos City" },
+          { "@type": "AdministrativeArea", "name": "Polomolok, South Cotabato" },
+          { "@type": "AdministrativeArea", "name": "Koronadal City, South Cotabato" },
+          { "@type": "AdministrativeArea", "name": "SOCCSKSARGEN (Region XII)" },
+          { "@type": "Country", "name": "Philippines" }
+        ],
+        "sameAs": [
+          "https://www.facebook.com/RMDigitalGSC/",
+          "https://github.com/RMDonesa"
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="assets/portfolio/studio.css">
+  <style>
+    /* Homepage-specific layout */
+    .hero {
+      padding: 4rem 0;
+      margin-bottom: 0;
+      border-bottom: 1px solid var(--border);
     }
-    </script>
 
-    <style>
-        body {
-            margin: 0;
-            overflow: hidden;
-            background: #000;
-            color: #fff;
-            font-family: 'Impact', 'Arial Black', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            user-select: none;
-            position: relative;
-        }
+    @media (min-width: 861px) {
+      .hero {
+        min-height: calc(100svh - 65px);
+        display: flex;
+        align-items: center;
+      }
+    }
 
-        /* Fullscreen background video container */
-        .video-bg-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 1;
-            overflow: hidden;
-            pointer-events: none;
-        }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
 
-        /* Scale and center to hide YouTube player borders */
-        .video-bg-container iframe {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 100vw;
-            height: 56.25vw; /* 16:9 ratio */
-            min-height: 100vh;
-            min-width: 177.77vh; /* 16:9 ratio */
-            transform: translate(-50%, -50%) scale(1.15);
-            border: none;
-            opacity: 0.75;
-        }
+    .hero h1 {
+      font-size: clamp(2.15rem, 4vw, 3.25rem);
+      line-height: 1.12;
+      margin-bottom: 1.35rem;
+    }
 
-        /* Dark overlay gradient for caption legibility */
-        .video-dark-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: radial-gradient(circle, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.85) 100%);
-            z-index: 2;
-            pointer-events: none;
-        }
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin-bottom: 2rem;
+    }
 
-        h1.center-text {
-            position: relative;
-            margin: 0;
-            font-size: 5vw;
-            font-weight: normal;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            z-index: 10;
-            text-shadow: 0px 5px 25px rgba(0, 0, 0, 0.95);
-            text-align: center;
-        }
+    .hero-lead strong { color: var(--text); font-weight: 600; }
+    .cta-row { margin-bottom: 2rem; }
 
-        .peeker {
-            position: absolute;
-            font-size: 8rem;
-            z-index: 20;
-            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.8));
-        }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.25rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
 
-        /* Subtle, crawler-friendly footer */
-        footer {
-            position: absolute;
-            bottom: 12px;
-            font-size: 0.75rem;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            color: #475569;
-            z-index: 15;
-            letter-spacing: 0.5px;
-            user-select: text;
-        }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
 
-        footer a {
-            color: #64748b;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
+    .hero-media {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      aspect-ratio: 4 / 4.8;
+    }
 
-        footer a:hover {
-            color: #94a3b8;
-            text-decoration: underline;
-        }
-    </style>
+    .hero-media img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center;
+      display: block; transition: transform 0.5s var(--ease-out);
+    }
+    .hero-media:hover img { transform: scale(1.025); }
+
+    .workshops { padding: 4.5rem 0; margin-bottom: 0; border-bottom: 1px solid var(--border); }
+    .studio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+
+    .studio-card {
+      display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 2rem;
+      transition: border-color 0.25s ease, transform 0.25s var(--ease-out), background-color 0.25s ease;
+    }
+    .studio-card:hover { border-color: var(--accent); background: var(--surface-elevated); transform: translateY(-2px); }
+
+    .studio-card-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+    .studio-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--accent-soft); border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent); display: grid; place-items: center; flex: none;
+    }
+    .studio-icon svg { width: 22px; height: 22px; }
+    .studio-route { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+
+    .studio-card h3 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.015em; color: #fff; margin-bottom: 0.7rem; }
+    .studio-card > p { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 1.4rem; }
+
+    .studio-list {
+      list-style: none; display: grid; gap: 0.55rem;
+      padding-top: 1.25rem; margin-bottom: 1.75rem;
+      border-top: 1px solid var(--border); font-size: 0.9rem; color: #cbd5e1;
+    }
+    .studio-list li { display: flex; align-items: flex-start; gap: 0.55rem; }
+    .studio-list svg { width: 16px; height: 16px; color: var(--accent); margin-top: 0.25rem; flex: none; }
+
+    .studio-go {
+      margin-top: auto; display: inline-flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: 0.88rem; font-weight: 600; color: var(--accent);
+    }
+    .studio-go svg { width: 16px; height: 16px; transition: transform 0.2s var(--ease-out); }
+    .studio-card:hover .studio-go svg { transform: translateX(4px); }
+
+    .contact-strip { padding: 4rem 0; margin-bottom: 0; }
+    .contact-panel {
+      background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 2.25rem; display: flex; align-items: center; justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap;
+    }
+    .contact-copy { max-width: 54ch; }
+    .contact-copy h2 { font-size: 1.55rem; font-weight: 700; color: #fff; margin-bottom: 0.45rem; }
+    .contact-copy p { color: var(--text-muted); font-size: 0.95rem; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    @media (max-width: 860px) {
+      .hero { padding: 2.5rem 0 3rem; }
+      .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-media { aspect-ratio: 4 / 3.4; }
+      .studio-grid { grid-template-columns: 1fr; }
+      .workshops { padding: 3rem 0; }
+      .contact-strip { padding: 2.75rem 0; }
+      .contact-panel { padding: 1.5rem; }
+    }
+    @media (max-width: 560px) {
+      .contact-actions .btn { width: 100%; }
+      .studio-card { padding: 1.45rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .studio-card:hover, .hero-media:hover img { transform: none; }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-    <!-- Background YouTube Video Loop -->
-    <div class="video-bg-container">
-        <iframe 
-            src="https://www.youtube.com/embed/nm49zzgw3UI?autoplay=1&mute=1&controls=0&loop=1&playlist=nm49zzgw3UI&showinfo=0&rel=0&iv_load_policy=3&disablekb=1&playsinline=1" 
-            allow="autoplay; encrypted-media" 
-            tabindex="-1">
-        </iframe>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="/" class="brand" translate="no">RM<span>.DONESA</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/automation/">Automation</a>
+        <a href="/3d-printing/">RM 3D</a>
+        <a href="https://www.facebook.com/RMDigitalGSC/" class="hide-xs" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.facebook.com/messages/t/1223528970839245" class="nav-cta" target="_blank" rel="noopener">Message</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- Darkening Tint -->
-    <div class="video-dark-overlay"></div>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Network, IoT &amp; Solar Automation. Custom 3D Printing in General Santos City.</h1>
+          <p class="hero-lead">
+            Built and bench-tested on live hardware by <strong>Rey Maurice Donesa</strong> — MikroTik networks, zero-drop failover, solar monitoring, and functional PETG/CoreXY 3D prints for boarding houses, cafes, solar setups, and homes across GenSan.
+          </p>
+          <div class="cta-row">
+            <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-primary" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.38 2.88.38 5.52 0 10-4.14 10-9.26S17.52 2 12 2zm1.04 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg>
+              Message on Messenger
+            </a>
+            <a href="mailto:rmdonesa@gmail.com" class="btn btn-outline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              rmdonesa@gmail.com
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span><i class="dot-live" aria-hidden="true"></i> General Santos City &amp; Region XII</span>
+            <span>On-site &amp; Remote</span>
+            <span>Quote-Only · No Minimum</span>
+          </div>
+        </div>
 
-    <h1 class="center-text">Are you lost?</h1>
+        <div class="hero-media">
+          <img
+            src="assets/portfolio/rack-5u.jpg"
+            width="786"
+            height="1000"
+            fetchpriority="high"
+            alt="Custom 3D-printed 5U modular network rack with matte black faceplates, top cooling fan grille, Ethernet and USB I/O slots, switch ports, and DC power distribution"
+          >
+        </div>
+      </div>
+    </section>
 
-        <footer>
-        <span>&copy; <?php echo date("Y"); ?> Rey Maurice Donesa</span> • 
-        <a href="/automation/">Network &amp; IoT Automation (GenSan)</a> • 
-        <a href="/3d-printing/">3D Printing Workshop</a>
-    </footer>
+    <section class="workshops" id="workshops">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Two Workshops, One Engineering Bench</h2>
+          <p>Choose the service you need. Both run on the same General Santos workshop — hardware automation paired with in-house CAD and PETG enclosure fabrication.</p>
+        </div>
 
-    <script>
-        const edges = ['bottom', 'top', 'left', 'right'];
-        const emojis = <?php echo json_encode($peeking_memes); ?>; 
+        <div class="studio-grid">
+          <a href="/automation/" class="studio-card">
+            <div class="studio-card-top">
+              <div class="studio-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="6" rx="1.5"/><rect x="2" y="15" width="20" height="6" rx="1.5"/><path d="M6 6h.01M6 18h.01M12 9v6"/></svg>
+              </div>
+              <span class="studio-route">/automation/</span>
+            </div>
+            <h3>Systems, Network, IoT &amp; Solar Automation</h3>
+            <p>MikroTik routers, multi-WAN failover, offline-first local controls, and solar inverter monitoring built for boarding houses, cafes, solar setups, and homes.</p>
+            <ul class="studio-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                MikroTik CAKE tuning, captive hotspots &amp; zero-idle failover
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Solar inverter active cooling, 24V LiFePO4 DC UPS &amp; LAN relays
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                4 live 24/7 production builds with interactive simulators
+              </li>
+            </ul>
+            <span class="studio-go">
+              Explore Automation Portfolio
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </a>
 
-        function spawnSinglePeeker() {
-            const el = document.createElement('div');
-            el.className = 'peeker';
-            el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-            document.body.appendChild(el);
+          <a href="/3d-printing/" class="studio-card">
+            <div class="studio-card-top">
+              <div class="studio-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="m3 7 9 5 9-5"/><path d="M12 22V12"/></svg>
+              </div>
+              <span class="studio-route">/3d-printing/</span>
+            </div>
+            <h3>RM 3D — Printing &amp; Rapid Prototyping</h3>
+            <p>Functional PETG electronics enclosures, custom replacement brackets, multi-color paddle or bag tags, and short-run batches printed on enclosed CoreXY machines.</p>
+            <ul class="studio-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Active-dried engineering PETG, crisp PLA &amp; flexible TPU
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Accepts .STEP, .STL, .3MF, MakerWorld links or part photos
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Maxim / Lalamove in GenSan, mall meetups &amp; J&amp;T nationwide
+              </li>
+            </ul>
+            <span class="studio-go">
+              Explore RM 3D Workshop
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-            const edge = edges[Math.floor(Math.random() * edges.length)];
-            
-            // 1. Initial hidden position
-            el.style.transition = 'none';
-            if (edge === 'bottom') {
-                el.style.bottom = '-200px'; el.style.left = Math.random() * 80 + 10 + '%';
-            } else if (edge === 'top') {
-                el.style.top = '-200px'; el.style.left = Math.random() * 80 + 10 + '%'; el.style.transform = 'rotate(180deg)';
-            } else if (edge === 'left') {
-                el.style.left = '-200px'; el.style.top = Math.random() * 80 + 10 + '%'; el.style.transform = 'rotate(90deg)';
-            } else if (edge === 'right') {
-                el.style.right = '-200px'; el.style.top = Math.random() * 80 + 10 + '%'; el.style.transform = 'rotate(-90deg)';
-            }
+    <section class="contact-strip">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <h2>Ready for a Quote or Site Look in GenSan?</h2>
+            <p>Send a photo of your rack or broken part, your router setup, or an STL link. Quote-only — fast reply on Messenger or email.</p>
+          </div>
+          <div class="contact-actions">
+            <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-primary" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.38 2.88.38 5.52 0 10-4.14 10-9.26S17.52 2 12 2zm1.04 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg>
+              Message on Messenger
+            </a>
+            <a href="https://www.facebook.com/RMDigitalGSC/" class="btn btn-outline" target="_blank" rel="noopener">
+              RM Digital GSC
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-            void el.offsetWidth;
-
-            // 2. Spring pop-in
-            el.style.transition = 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
-            if (edge === 'bottom') el.style.bottom = '-10px';
-            if (edge === 'top') el.style.top = '-10px';
-            if (edge === 'left') el.style.left = '-10px';
-            if (edge === 'right') el.style.right = '-10px';
-
-            // 3. Stare then pop-out
-            setTimeout(() => {
-                if (edge === 'bottom') el.style.bottom = '-200px';
-                if (edge === 'top') el.style.top = '-200px';
-                if (edge === 'left') el.style.left = '-200px';
-                if (edge === 'right') el.style.right = '-200px';
-                
-                setTimeout(() => { el.remove(); }, 500); 
-            }, Math.random() * 700 + 800); 
-        }
-
-        function peekingLoop() {
-            const howMany = Math.floor(Math.random() * 2) + 1;
-            
-            for (let i = 0; i < howMany; i++) {
-                setTimeout(spawnSinglePeeker, i * 500);
-            }
-
-            const nextWaveDelay = Math.random() * 1200 + 300;
-            setTimeout(peekingLoop, nextWaveDelay);
-        }
-
-        setTimeout(peekingLoop, 1000);
-    </script>
+  <footer>
+    <div class="wrap footer-inner">
+      <p>&copy; <?php echo $year; ?> Rey Maurice Donesa · General Santos City, Philippines. Self-hosted on local hardware.</p>
+      <div class="footer-links">
+        <a href="/automation/">Automation</a>
+        <a href="/3d-printing/">RM 3D</a>
+        <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://github.com/RMDonesa" target="_blank" rel="noopener">GitHub</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

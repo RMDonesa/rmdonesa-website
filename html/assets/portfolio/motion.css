@@ -117,7 +117,7 @@
   display: flex; flex-direction: column; justify-content: flex-end;
 }
 .evlog div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: logIn 0.25s ease; }
-.evlog .t { color: #475569; margin-right: 0.5rem; }
+.evlog .t { color: #94a3b8; margin-right: 0.5rem; }
 .evlog .ok { color: var(--ok); }
 .evlog .warn { color: var(--warn); }
 .evlog .fault { color: var(--fault); }
@@ -127,7 +127,7 @@
 /* SVG building blocks */
 .node rect, .node circle { fill: #0f172a; stroke: var(--wire); stroke-width: 1.2; transition: stroke 0.3s ease, fill 0.3s ease; }
 .node text, .svg-t { fill: #cbd5e1; font: 600 11px var(--mono-font); }
-.svg-sub { fill: #64748b; font: 10px var(--mono-font); }
+.svg-sub { fill: #94a3b8; font: 10px var(--mono-font); }
 .node.on rect, .node.on circle { stroke: var(--ok); }
 .node.warn rect, .node.warn circle { stroke: var(--warn); }
 .node.down rect, .node.down circle { stroke: var(--fault); }

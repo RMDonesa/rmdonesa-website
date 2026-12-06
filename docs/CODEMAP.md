@@ -5,8 +5,8 @@ Read this first in every session, instead of scanning the code. For exact lines,
 ## Where things live
 - `html/`: web root of rmdonesa.com (PHP-FPM through the `nginx` container on the NAS). `movies/`: web root of movies.rmdonesa.com (static, no PHP).
 - `lib/env.php` loads `.env` with `env('KEY')`. `lib/voucher_auth.php` handles the voucher login session (`voucher_require_login()`).
-- Shared portfolio animation: `html/assets/portfolio/motion.{css,js}`. Each portfolio page has its own `viz.css` and `js/`.
-- SEO: `html/sitemap.xml`, `html/robots.txt`, `html/llms.txt`, plus `<title>`/meta in each page.
+- Shared portfolio styles & assets: `html/assets/portfolio/studio.css`, `motion.{css,js}`, `rack-5u.jpg`, `rack-3d-parts.js`, `rack-3d.js`, `rack-viewer.js`. Local Three.js r160 lives at `html/automation/js/three/three.module.min.js`. Each portfolio page has its own `viz.css` and `js/`.
+- SEO & product context: `html/favicon.svg`, `html/sitemap.xml`, `html/robots.txt`, `html/llms.txt`, `PRODUCT.md`, `docs/3d-refs/5u-printed-rack.jpg`, plus `<title>`/meta/JSON-LD in each page.
 - Runtime data on the NAS only (gitignored, never read or overwrite): voucher JSON, `voucherprint/`, `html/api/router_data.json`, `html/api/devices.json`, logs, media.
 
 ## Feature map
@@ -14,9 +14,9 @@ Read this first in every session, instead of scanning the code. For exact lines,
 
 | Feature | Page / entry | Backend | Frontend | Data |
 | --- | --- | --- | --- | --- |
-| Personal hub (home) | `html/index.php` | same file | inline | — |
-| 3D printing portfolio (RM 3D) | `html/3d-printing/index.html` | none (static) | `js/print-hero.js`, `js/materials.js`, `js/settings-explainer.js`, `viz.css`, shared `motion.*` | media in `3d-printing/timelapse`, `gallery` (NAS only) |
-| Automation portfolio | `html/automation/index.html` | none (static) | `js/hero-map.js`, `js/failover-sim.js`, `js/thermal.js`, `js/dc-ups.js`, `js/siren.js`, `viz.css` | — |
+| Personal hub (home) | `html/index.php` | same file | `studio.css`, inline | `assets/portfolio/rack-5u.jpg` |
+| 3D printing portfolio (RM 3D) | `html/3d-printing/index.html` | none (static) | `studio.css`, `js/print-hero.js`, `js/materials.js`, `js/settings-explainer.js`, `viz.css`, shared `motion.*` | `videos.json`; media in `3d-printing/timelapse`, `gallery` (NAS only) |
+| Automation portfolio | `html/automation/index.html` | none (static) | `studio.css`, `js/hero-map.js`, `js/failover-sim.js`, `js/thermal.js`, `js/dc-ups.js`, `js/siren.js`, `rack-viewer.js` (`rack-3d*.js`, `js/three/three.module.min.js`), `viz.css` | `assets/portfolio/rack-5u.jpg` |
 | DNS cache reset tool | `html/dns/index.html` | none | inline | — |
 | Redtop vouchers: generator ⚠ | `html/redtop/generator/index.html`, `template.html` (print) | `manage_vouchers.php` (actions; `consume` is used by the Redtop MikroTik and needs no login) | `generator/js/generate.js`, `redtop/auth-gate.js` | `generator/Vouchers.json`, `RefundVouchers.json`, `voucherprint/` |
 | Redtop vouchers: viewer and audit | `html/redtop/viewer/selectvoucher.html`, `refundvoucher.html`, `audit.html` | `viewer/auth.php`, `viewer/vouchers.php`, `lib/voucher_auth.php` | inline | symlinks to the generator JSON |
