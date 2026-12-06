@@ -58,8 +58,9 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/api/wifi_codes.php` | 111 | RM Wifi Codes |
 | `html/assets/portfolio/motion.css` | 162 |  |
 | `html/assets/portfolio/motion.js` | 113 |  |
+| `html/assets/portfolio/rack-3d-internals.js` | 172 |  |
 | `html/assets/portfolio/rack-3d-parts.js` | 292 |  |
-| `html/assets/portfolio/rack-3d.js` | 374 |  |
+| `html/assets/portfolio/rack-3d.js` | 380 |  |
 | `html/assets/portfolio/rack-viewer.js` | 236 |  |
 | `html/assets/portfolio/studio.css` | 230 |  |
 | `html/automation/index.html` | 879 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
@@ -71,9 +72,9 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/automation/js/siren.js` | 51 |  |
 | `html/automation/js/thermal.js` | 133 |  |
 | `html/automation/js/walkthrough-dash.js` | 207 |  |
-| `html/automation/js/walkthrough-rack.js` | 207 |  |
+| `html/automation/js/walkthrough-rack.js` | 49 |  |
 | `html/automation/js/walkthrough-room.js` | 153 |  |
-| `html/automation/js/walkthrough.js` | 248 |  |
+| `html/automation/js/walkthrough.js` | 250 |  |
 | `html/dns/index.html` | 300 | Network & DNS Cache Reset | RM Portal |
 | `html/redtop/auth-gate.js` | 49 |  |
 | `html/redtop/generator/index.html` | 599 | RM Voucher Generator |
@@ -455,6 +456,14 @@ Feature-level map: `docs/CODEMAP.md`.
 - 109 `init()`
 
 
+## html/assets/portfolio/rack-3d-internals.js (172 lines)
+
+**Functions**
+
+- 156 `setRelayState()`
+- 164 `pulseLeds()`
+
+
 ## html/assets/portfolio/rack-3d-parts.js (292 lines)
 
 **Functions**
@@ -462,7 +471,7 @@ Feature-level map: `docs/CODEMAP.md`.
 - 14 `rand()`
 
 
-## html/assets/portfolio/rack-3d.js (374 lines)
+## html/assets/portfolio/rack-3d.js (380 lines)
 
 **Functions**
 
@@ -543,13 +552,7 @@ Feature-level map: `docs/CODEMAP.md`.
 - 135 `render()`
 
 
-## html/automation/js/walkthrough-rack.js (207 lines)
-
-**Functions**
-
-- 186 `setRackDoorOpen()`
-- 190 `setRelayState()`
-- 198 `pulseLeds()`
+## html/automation/js/walkthrough-rack.js (49 lines)
 
 
 ## html/automation/js/walkthrough-room.js (153 lines)
@@ -559,7 +562,7 @@ Feature-level map: `docs/CODEMAP.md`.
 - 146 `setDoorOpen()`
 
 
-## html/automation/js/walkthrough.js (248 lines)
+## html/automation/js/walkthrough.js (250 lines)
 
 **Functions**
 
@@ -568,8 +571,8 @@ Feature-level map: `docs/CODEMAP.md`.
 - 139 `readScrollProgress()`
 - 147 `updateUi()`
 - 164 `applyScene()`
-- 197 `tick()`
-- 206 `start()`
+- 199 `tick()`
+- 208 `start()`
 
 
 ## html/redtop/auth-gate.js (49 lines)

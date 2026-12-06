@@ -8,6 +8,7 @@ import {
   createCarryHandle,
   createBarrelPlug,
 } from './rack-3d-parts.js';
+import { createRackInternals } from './rack-3d-internals.js';
 
 export function createFiveURackModel(THREE) {
   const mats = createRackMaterials(THREE);
@@ -72,17 +73,12 @@ export function createFiveURackModel(THREE) {
   browMesh.rotation.x = -Math.atan2(BROW_Z, BROW_H);
   chassis.add(browMesh);
 
-  // Bottom floor, rear ventilated plate (inferred), and dark inner rack cavity
+  // Bottom floor and rear ventilated plate (hollow cavity holds internal modules)
   const floor = new THREE.Mesh(new THREE.BoxGeometry(W, 0.1, D), mats.petgBlack);
   floor.position.set(0, -H / 2 + 0.05, 0);
   const rear = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.09), mats.petgBlack);
   rear.position.set(0, 0, -D / 2 + 0.045);
-  const innerCore = new THREE.Mesh(
-    new THREE.BoxGeometry(W - wallT * 2.1, H - 0.24, D - 0.26),
-    mats.portVoid
-  );
-  innerCore.position.set(0, -0.06, -0.04);
-  chassis.add(floor, rear, innerCore);
+  chassis.add(floor, rear);
 
   // Rear ventilation slats + IEC/DC rear panel detail (clean inferred back face)
   for (let i = 0; i < 6; i++) {
@@ -95,7 +91,7 @@ export function createFiveURackModel(THREE) {
   // 2. Macro: White Top Cooling Deck + Spiral Fan Grille + Twin Carry Handles
   const topDeck = new THREE.Group();
   topDeck.name = 'top-cooling-deck';
-  topDeck.userData = { label: 'Top Exhaust Fan Deck & Carry Handles', explodeDir: new THREE.Vector3(0, 0.55, 0) };
+  topDeck.userData = { label: 'Top Exhaust Fan Deck & Carry Handles', explodeDir: new THREE.Vector3(0, 0.85, -0.1) };
 
   const topPlate = new THREE.Mesh(
     new THREE.BoxGeometry(W - 0.34, 0.055, D - BROW_Z - 0.14),
@@ -171,7 +167,7 @@ export function createFiveURackModel(THREE) {
   // 4. Macro: Upper Modular 2.5U Blade Bay (6 vertical blades + white dual-RJ45 bay)
   const upperBay = new THREE.Group();
   upperBay.name = 'upper-modular-bay';
-  upperBay.userData = { label: 'Modular Orange Pi / RJ45 / DC Faceplates', explodeDir: new THREE.Vector3(0, 0.18, 0.72) };
+  upperBay.userData = { label: 'Modular Orange Pi / RJ45 / DC Faceplates', explodeDir: new THREE.Vector3(0, 0.42, 1.12) };
 
   const bladeW = 0.295;
   const bladeH = 0.74;
@@ -252,7 +248,7 @@ export function createFiveURackModel(THREE) {
   // 5. Macro: Lower 2.5U Switch & Slotted Cable Bar Bay
   const lowerBay = new THREE.Group();
   lowerBay.name = 'lower-switch-bay';
-  lowerBay.userData = { label: 'Managed Gigabit Switch & Cable Bar', explodeDir: new THREE.Vector3(0, -0.15, 0.65) };
+  lowerBay.userData = { label: 'Managed Gigabit Switch & Cable Bar', explodeDir: new THREE.Vector3(0, -0.35, 1.05) };
 
   const lowerPlate = new THREE.Mesh(new THREE.BoxGeometry(W - 0.56, 0.72, 0.05), mats.petgPlate);
   lowerPlate.position.set(0, -0.5, FRONT_Z);
@@ -359,7 +355,11 @@ export function createFiveURackModel(THREE) {
   cables.add(plugC);
   root.add(cables);
 
-  const parts = [chassis, topDeck, rails, upperBay, lowerBay, terminalStrip, cables];
+  // 8. Macro: Internal Electronics Modules (MikroTik, Orange Pi, Relays, Switch, PSU & Buck)
+  const internals = createRackInternals(THREE, mats);
+  root.add(internals.group);
+
+  const parts = [chassis, topDeck, rails, upperBay, lowerBay, terminalStrip, cables, internals.group];
   parts.forEach((p) => { p.userData.basePos = p.position.clone(); });
 
   function setExplode(t) {
@@ -369,5 +369,11 @@ export function createFiveURackModel(THREE) {
     });
   }
 
-  return { group: root, parts, setExplode };
+  return {
+    group: root,
+    parts,
+    setExplode,
+    setRelayState: internals.setRelayState,
+    pulseLeds: internals.pulseLeds,
+  };
 }

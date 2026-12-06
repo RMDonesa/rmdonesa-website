@@ -22,9 +22,9 @@
       body: 'Every site build starts with one clean room footprint — no loose modems or dangling power bricks.',
     },
     {
-      at: 0.42,
-      title: '02 · Corner Wall Rack & Modular Stack',
-      body: 'MikroTik hEX, managed gigabit switch, Orange Pi Zero 3, mini PC, 4-ch optocoupled relays, 12V PSU, and our 5U printed rack in one enclosure.',
+      at: 0.44,
+      title: '02 · Wall-Bolted 5U Rack & Internal Modules',
+      body: 'Bolted straight to the corner wall — explodes open to reveal the MikroTik hEX, Orange Pi Zero 3, 4-ch optocoupled relays, managed switch, and 12V PSU inside.',
     },
     {
       at: 0.72,
@@ -91,8 +91,8 @@
     scene.add(room.group);
 
     const rack = createCornerWallRack(THREE);
-    rack.group.position.set(-2.15, 1.48, -2.68);
-    rack.group.rotation.y = 0.42;
+    rack.group.position.set(-2.05, 1.48, -2.68);
+    rack.group.rotation.y = 0.0;
     scene.add(rack.group);
 
     // Sync phone relay toggles to the 3D rack's optocoupled relay LEDs
@@ -105,20 +105,20 @@
     // Smooth 4-beat camera spline (position + lookAt)
     const camPosCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(0.58, 1.54, 4.75),   // 0.00 Outside ajar doorway
-      new THREE.Vector3(0.42, 1.52, 2.05),   // 0.22 Passing through open door
-      new THREE.Vector3(-0.78, 1.52, -0.52), // 0.45 Facing corner wall rack
-      new THREE.Vector3(-1.35, 1.48, -1.25), // 0.58 Rack hardware close-up
+      new THREE.Vector3(0.35, 1.54, 1.95),   // 0.22 Passing through open door
+      new THREE.Vector3(-0.95, 1.72, -0.45), // 0.45 Approaching bolted 5U rack
+      new THREE.Vector3(-1.18, 1.76, -0.95), // 0.58 Exploded rack close-up (3/4 angle)
       new THREE.Vector3(2.15, 1.54, 0.45),   // 0.78 Over operator's right shoulder
-      new THREE.Vector3(0.35, 1.46, -0.45),  // 1.00 Rack left + docked phone dashboard right
+      new THREE.Vector3(-0.15, 1.66, -0.35), // 1.00 Exploded rack left + phone dashboard right
     ]);
 
     const camLookCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(0.28, 1.38, 1.5),
-      new THREE.Vector3(-1.25, 1.46, -1.75),
-      new THREE.Vector3(-2.12, 1.44, -2.65),
-      new THREE.Vector3(-2.12, 1.42, -2.62),
+      new THREE.Vector3(-1.35, 1.48, -1.85),
+      new THREE.Vector3(-2.05, 1.46, -2.6),
+      new THREE.Vector3(-2.05, 1.44, -2.55),
       new THREE.Vector3(0.15, 1.38, -1.25),
-      new THREE.Vector3(-1.18, 1.42, -2.18),
+      new THREE.Vector3(-1.35, 1.44, -2.35),
     ]);
 
     let targetT = 0, curT = 0, manualOverride = false;
@@ -163,7 +163,9 @@
 
     function applyScene(t, nowSec) {
       room.setDoorOpen(Math.min(1, t / 0.22));
-      rack.setRackDoorOpen(Math.max(0, Math.min(1, (t - 0.26) / 0.22)));
+      // Smoothly explode the bolted 5U rack open on Beat 2 and keep internal modules visible through Beat 4
+      const exp = Math.max(0, Math.min(1, (t - 0.3) / 0.22));
+      rack.setExplode(exp * 0.85);
       rack.pulseLeds(nowSec);
 
       const pos = camPosCurve.getPoint(t);
