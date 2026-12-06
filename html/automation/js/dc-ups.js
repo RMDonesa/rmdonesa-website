@@ -47,7 +47,7 @@
     '</svg>' +
     '<div><div class="readouts">' +
     '<div class="readout"><span>Source</span><b id="u-src" class="ok">mains</b></div>' +
-    '<div class="readout"><span>Transfer</span><b id="u-xfer">—</b></div>' +
+    '<div class="readout"><span>Transfer</span><b id="u-xfer">none</b></div>' +
     '<div class="readout"><span>Loads up</span><b id="u-up" class="ok">4 / 4</b></div>' +
     '<div class="readout"><span>Reboots</span><b id="u-reb" class="ok">0</b></div></div>' +
     '<div class="viz-label" style="margin-top:.9rem">Supply at the load, around the cut</div>' +
@@ -58,7 +58,7 @@
     '<text class="svg-sub" x="2" y="26">typical AC UPS</text><text class="svg-sub" x="2" y="78">this DC bus</text>' +
     '<path id="u-tr-ac" d="" fill="none" stroke="#94a3b8" stroke-width="1.6"/>' +
     '<path id="u-tr-dc" d="" fill="none" stroke="var(--ok)" stroke-width="1.8"/>' +
-    '<text class="svg-sub" x="124" y="58" id="u-gap" opacity="0">← 5–10 ms dark: reboot</text>' +
+    '<text class="svg-sub" x="124" y="58" id="u-gap" opacity="0">← 5 to 10 ms dark: reboot</text>' +
     '</svg></div></div>' +
     '<p class="viz-note">The battery sits on the same 24V bus as the mains supply, so there is nothing to "switch". ' +
     'The diodes just let whichever source is higher carry the load. The AC UPS trace is a typical line-interactive transfer, shown for comparison.</p>';
@@ -109,7 +109,7 @@
     $('u-mains-sub').textContent = onBattery ? 'brownout / cut' : 'AC → DC PSU';
     $('u-batt-sub').textContent = onBattery ? 'carrying the rack' : '100Ah · standby';
     set('u-src', onBattery ? 'battery' : 'mains', onBattery ? 'warn' : 'ok');
-    set('u-xfer', onBattery ? '< 1 ms' : '—', onBattery ? 'ok' : '');
+    set('u-xfer', onBattery ? '< 1 ms' : 'none', onBattery ? 'ok' : '');
     btn.textContent = onBattery ? 'Restore mains' : 'Cut mains power';
     if (onBattery) drawTraces(true);
     else { $('u-tr-ac').setAttribute('d', 'M0,34 H300'); $('u-tr-dc').setAttribute('d', 'M0,86 H300'); $('u-gap').setAttribute('opacity', 0); }
