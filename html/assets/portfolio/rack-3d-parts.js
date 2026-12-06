@@ -125,6 +125,18 @@ export function createRackMaterials(THREE) {
       emissiveIntensity: 1.2,
       roughness: 0.2,
     }),
+    rj45Clear: new THREE.MeshPhysicalMaterial({
+      color: 0xdbeafe,
+      roughness: 0.18,
+      metalness: 0.05,
+      transmission: 0.48,
+      thickness: 0.05,
+    }),
+    patchCyan: new THREE.MeshStandardMaterial({
+      color: 0x0284c7,
+      roughness: 0.42,
+      metalness: 0.06,
+    }),
   };
 }
 
@@ -254,6 +266,18 @@ export function createCarryHandle(THREE, mats) {
   const mesh = new THREE.Mesh(geo, mats.petgBlack);
   mesh.rotation.y = Math.PI / 2;
   return mesh;
+}
+
+export function createRJ45Plug(THREE, mats, bootMat) {
+  const g = new THREE.Group();
+  // Translucent RJ45 modular plug body inserted into socket (+Z outward)
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.072, 0.08), mats.rj45Clear);
+  head.position.z = 0.04;
+  // Molded snagless strain-relief boot
+  const boot = new THREE.Mesh(new THREE.BoxGeometry(0.064, 0.054, 0.075), bootMat || mats.pvcRed);
+  boot.position.z = 0.105;
+  g.add(head, boot);
+  return g;
 }
 
 export function createBarrelPlug(THREE, mats, scale = 1) {
