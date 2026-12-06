@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Systems, Network &amp; IoT Automation | General Santos City | Rey Donesa</title>
-  <meta name="description" content="Custom MikroTik network engineering, tailored IoT dashboards, and rapid 3D prototyping by Rey Maurice Donesa in General Santos City.">
+  <title>Network, IoT &amp; Solar Automation GenSan | Rey Donesa</title>
+  <meta name="description" content="Custom MikroTik network engineering, offline-first IoT and solar automation dashboards, and custom enclosures by Rey Maurice Donesa in General Santos City.">
   <meta name="keywords" content="MikroTik RouterOS, Bufferbloat CAKE, Queue Trees, Tuya Local LAN, Orange Pi Zero 3, Flask IoT Dashboard, Zero-Idle Failover, ESP32 Relays, JuanFi Hotspot, LiFePO4 DC UPS, General Santos City, GenSan Automation, Philippines">
   <meta name="subject" content="Tailored MikroTik Network Engineering and Offline-First IoT Automation Systems">
   <meta name="robots" content="index, follow">
@@ -177,13 +177,42 @@
     .project-tags { font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent); margin-bottom: 0.45rem; }
     .project-title { font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 0.65rem; }
 
-    .plain-english-box {
-      background: rgba(9, 13, 22, 0.65); border: 1px solid var(--border);
-      padding: 0.85rem 1.05rem; border-radius: 8px; margin-bottom: 0.85rem;
+    .case-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem; margin-bottom: 0.9rem;
     }
-    .plain-english-box p { color: #e2e8f0; font-size: 0.93rem; line-height: 1.55; }
-    .plain-english-box p + p { margin-top: 0.45rem; }
-    .project-desc { color: var(--text-muted); font-size: 0.9rem; }
+    .case-step {
+      background: rgba(9, 13, 22, 0.65); border: 1px solid var(--border);
+      padding: 0.85rem 1rem; border-radius: 8px;
+    }
+    .case-step-label {
+      display: block; font-family: var(--font-mono); font-size: 0.7rem;
+      font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent); margin-bottom: 0.35rem;
+    }
+    .case-step p { color: #e2e8f0; font-size: 0.9rem; line-height: 1.5; }
+
+    .rack-showcase {
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 1.75rem; align-items: center;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.5rem;
+    }
+    .rack-photo {
+      border-radius: var(--radius-md); overflow: hidden;
+      border: 1px solid var(--border); background: #05080f; aspect-ratio: 4 / 3.4;
+    }
+    .rack-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.45s var(--ease-out);
+    }
+    .rack-photo:hover img { transform: scale(1.025); }
+    .rack-copy h3 { font-size: 1.35rem; color: #fff; margin-bottom: 0.6rem; }
+    .rack-copy p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .rack-points {
+      list-style: none; display: grid; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: 0.8rem; color: #cbd5e1;
+      border-top: 1px solid var(--border); padding-top: 0.9rem; margin-bottom: 1.15rem;
+    }
 
     details { border-top: 1px solid var(--border); background: rgba(9, 13, 22, 0.45); }
     summary {
@@ -209,10 +238,16 @@
     .faq-q { font-weight: 700; color: #fff; font-size: 1.04rem; margin-bottom: 0.45rem; }
     .faq-a { color: var(--text-muted); font-size: 0.93rem; line-height: 1.55; }
 
+    @media (max-width: 820px) {
+      .case-grid, .rack-showcase { grid-template-columns: 1fr; }
+    }
     @media (max-width: 560px) {
       .project-header { padding: 1.2rem; }
       summary { padding: 0.85rem 1.2rem; }
       .metrics-row { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rack-photo:hover img { transform: none; }
     }
   </style>
   <link rel="stylesheet" href="../assets/portfolio/motion.css">
@@ -244,7 +279,7 @@
   <!-- Hero Block -->
   <section class="hero hero-grid">
     <div>
-    <h1>Custom Network Engineering, IoT Systems &amp; 3D Prototyping in General Santos City.</h1>
+    <h1>Systems, Network, IoT &amp; Solar Automation in General Santos City.</h1>
     <p class="hero-p">
       From custom web panels with 1-click MikroTik script triggers and offline-first smart devices, to live CCTV camera controls and automated disaster recovery backups—I design modular, dependable systems that eliminate daily operational friction. Based in General Santos City, serving clients across the Philippines and worldwide.
     </p>
@@ -342,7 +377,7 @@
     <article class="project-card reveal" id="build-failover">
       <div class="project-header">
         <div class="project-tags">MIKROTIK • QUEUES • HOTSPOTS • ZERO-IDLE FAILOVER</div>
-        <div class="project-title">Autonomous Multi-WAN Failover &amp; Hotspot Profile Throttling</div>
+        <h3 class="project-title">Autonomous Multi-WAN Failover &amp; Hotspot Profile Throttling</h3>
         <div class="metrics-row">
           <div class="metric-chip">
             <div class="metric-val">0 Watts</div>
@@ -357,15 +392,22 @@
             <div class="metric-label">Data Quota Guarded</div>
           </div>
         </div>
-        <div class="plain-english-box">
-          <p><strong>The Practical Need:</strong> Backup cellular connections burn money and electricity if left running 24/7, while heavy users can quickly saturate an emergency backup link.</p>
-          <p><strong>The Implemented Solution:</strong> The router pings target anchors continuously. On line failure, it signals a local relay to boot the backup modem, re-routes traffic, and automatically swaps hotspot guest profiles to lightweight tiers to conserve data until primary fiber returns.</p>
+        <div class="case-grid">
+          <div class="case-step">
+            <span class="case-step-label">Problem</span>
+            <p>Backup cellular connections burn money and electricity if left running 24/7, while heavy users can quickly saturate an emergency backup link.</p>
+          </div>
+          <div class="case-step">
+            <span class="case-step-label">What I Built</span>
+            <p>MikroTik Netwatch pings target anchors continuously, triggers a local LAN relay to boot the backup modem on line failure, re-routes traffic, and swaps hotspot guest profiles to lightweight tiers.</p>
+          </div>
+          <div class="case-step">
+            <span class="case-step-label">Result</span>
+            <p>0 W standby waste, under 15-second outage detection, and metered backup data quotas protected automatically until primary fiber returns.</p>
+          </div>
         </div>
         <div class="viz" id="failover-sim"></div>
         <p class="build-aside">Why I built it: a 5G modem left on all day "just in case" wastes power and data. Now it stays off until the fiber actually drops.</p>
-        <div class="project-desc">
-          Demonstrates advanced RouterOS Netwatch scripting, interface byte metering, and dynamic hotspot profile switching.
-        </div>
       </div>
       <details>
         <summary>View Technical Architecture &amp; Logic Flow (For Engineers &amp; AI)</summary>
@@ -395,7 +437,7 @@
     <article class="project-card reveal" id="build-cooling">
       <div class="project-header">
         <div class="project-tags">CUSTOM DASHBOARD • GOODWE REST API • LOCAL TUYA • CHART.JS</div>
-        <div class="project-title">Custom Unified Equipment Dashboard &amp; Automated Active Cooling</div>
+        <h3 class="project-title">Custom Unified Equipment Dashboard &amp; Automated Active Cooling</h3>
         <div class="metrics-row">
           <div class="metric-chip">
             <div class="metric-val">&minus;15&deg;C</div>
@@ -410,15 +452,22 @@
             <div class="metric-label">Direct LAN Triggers</div>
           </div>
         </div>
-        <div class="plain-english-box">
-          <p><strong>The Practical Need:</strong> High-value equipment (inverters, server racks, solar gear) often comes with scattered mobile apps, cloud delays, and overheating risks during heavy midday operation.</p>
-          <p><strong>The Implemented Solution:</strong> A self-hosted responsive control panel querying the equipment API directly. When core temperatures hit 50°C, the system commands local Wi-Fi relays to run external cooling fans over the LAN, cooling the hardware down before shutting off automatically.</p>
+        <div class="case-grid">
+          <div class="case-step">
+            <span class="case-step-label">Problem</span>
+            <p>High-value solar inverters and server gear often rely on scattered mobile apps, cloud delays, and face overheating risks during heavy midday operation.</p>
+          </div>
+          <div class="case-step">
+            <span class="case-step-label">What I Built</span>
+            <p>A self-hosted control panel querying the inverter API every 300s and commanding local Wi-Fi relays over LAN to run external cooling fans at 50°C with a 10-minute hold down to 40°C.</p>
+          </div>
+          <div class="case-step">
+            <span class="case-step-label">Result</span>
+            <p>15°C drop in peak inverter core temperature, zero cloud lag on fan triggers, and automated two-tier warning and critical escalation alerts.</p>
+          </div>
         </div>
         <div class="viz" id="thermal-viz"></div>
         <p class="build-aside">Why I built it: three apps to check one inverter, and none of them could switch on a fan. The panel reads the inverter directly and acts on its own.</p>
-        <div class="project-desc">
-          Demonstrates custom Flask dashboard engineering, third-party API polling (DirectSEMS), and closed-loop thermal hysteresis.
-        </div>
       </div>
       <details>
         <summary>View Telemetry Architecture &amp; Thermal Escalation (For Engineers &amp; AI)</summary>
@@ -439,7 +488,7 @@
     <article class="project-card reveal" id="build-ups">
       <div class="project-header">
         <div class="project-tags">SOLID-STATE DC UPS • 24V LIFEPO4 • ZERO-DROP RELAYS</div>
-        <div class="project-title">Zero-Lag Direct-DC Battery Backup for Network Racks</div>
+        <h3 class="project-title">Zero-Lag Direct-DC Battery Backup for Network Racks</h3>
         <div class="metrics-row">
           <div class="metric-chip">
             <div class="metric-val">&lt; 1ms</div>
@@ -454,15 +503,22 @@
             <div class="metric-label">During Brownouts</div>
           </div>
         </div>
-        <div class="plain-english-box">
-          <p><strong>The Practical Need:</strong> Standard AC UPS equipment suffers from inverter lag, battery degradation, and noisy alarms that can still cause router reboots during voltage sags.</p>
-          <p><strong>The Implemented Solution:</strong> Direct DC battery bus paralleled with mains power using ideal diodes. During brownouts or line cuts, switchover is sub-millisecond with zero reboot risk, regulated by custom charge-management logic.</p>
+        <div class="case-grid">
+          <div class="case-step">
+            <span class="case-step-label">Problem</span>
+            <p>Standard AC UPS equipment suffers from inverter transfer lag, battery degradation, and noisy alarms that still let routers reboot during short voltage sags.</p>
+          </div>
+          <div class="case-step">
+            <span class="case-step-label">What I Built</span>
+            <p>A 24V LiFePO4 battery bus paralleled directly with mains power through ideal diodes, paired with ESP32 cell telemetry and scheduled charge cutoffs.</p>
+          </div>
+          <div class="case-step">
+            <span class="case-step-label">Result</span>
+            <p>Sub-millisecond bus transfer, 10+ hours of rack runtime, and zero MikroTik, Orange Pi, or NAS reboots during GenSan brownouts.</p>
+          </div>
         </div>
         <div class="viz" id="dcups-viz"></div>
         <p class="build-aside">Why I built it: an AC UPS still let the router reboot on short power blinks. With the battery on the same DC bus, nothing in the rack notices a cut.</p>
-        <div class="project-desc">
-          Demonstrates microcontroller sensor telemetry, automated relay contactors, and inrush-protected power distribution.
-        </div>
       </div>
       <details>
         <summary>View Electrical Architecture &amp; Telemetry Loop (For Engineers &amp; AI)</summary>
@@ -489,7 +545,7 @@
     <article class="project-card reveal" id="build-siren">
       <div class="project-header">
         <div class="project-tags">EARTHQUAKE TELEMETRY • WEBHOOKS • VOICE NOTIFICATION</div>
-        <div class="project-title">Sensor-Driven Emergency Siren &amp; Broadcast Announcer</div>
+        <h3 class="project-title">Sensor-Driven Emergency Siren &amp; Broadcast Announcer</h3>
         <div class="metrics-row">
           <div class="metric-chip">
             <div class="metric-val">&lt; 2s</div>
@@ -504,15 +560,22 @@
             <div class="metric-label">LAN + Cloud Resilient</div>
           </div>
         </div>
-        <div class="plain-english-box">
-          <p><strong>The Practical Need:</strong> Mobile phone earthquake and emergency alerts are easily missed when phones are muted or charging in another room.</p>
-          <p><strong>The Implemented Solution:</strong> Android emergency system alerts are ingested instantly via local webhooks, activating high-decibel sirens and spoken voice announcements across the facility.</p>
+        <div class="case-grid">
+          <div class="case-step">
+            <span class="case-step-label">Problem</span>
+            <p>Mobile phone earthquake and emergency alerts are easily missed at night when phones are muted or charging in another room.</p>
+          </div>
+          <div class="case-step">
+            <span class="case-step-label">What I Built</span>
+            <p>An Android gateway posting emergency broadcasts over local LAN webhooks to the edge server, triggering debounced high-dB sirens and Philippine English TTS voice alerts.</p>
+          </div>
+          <div class="case-step">
+            <span class="case-step-label">Result</span>
+            <p>Under 2-second end-to-end audible alert dispatch armed 24/7 with offline TTS fallback, while routine status audio stays muted overnight.</p>
+          </div>
         </div>
         <div class="viz" id="siren-viz"></div>
         <p class="build-aside">Why I built it: a phone on silent in another room won't wake anyone up. A siren and a spoken alert will.</p>
-        <div class="project-desc">
-          Demonstrates Android emergency broadcast webhook integration, neural TTS dispatch, and offline sensor-loss fallback logic.
-        </div>
       </div>
       <details>
         <summary>View Emergency Sequence &amp; Audio Topology (For Engineers &amp; AI)</summary>
@@ -534,6 +597,30 @@
     <div class="section-head">
       <h2>Turnkey Hardware &amp; Custom Enclosures</h2>
       <p>I design and 3D-print custom PETG housings for Single Board Computers and relays, delivering ready-to-mount appliances from my General Santos workshop.</p>
+    </div>
+    <div class="rack-showcase reveal">
+      <div class="rack-photo">
+        <img
+          src="../assets/portfolio/rack-5u.jpg"
+          width="786"
+          height="1000"
+          loading="lazy"
+          alt="Custom 3D-printed 5U modular network rack housing MikroTik and switch ports, Orange Pi edge server I/O, top exhaust fan grille, and DC power distribution"
+        >
+      </div>
+      <div class="rack-copy">
+        <div class="hw-badge accent">IN-HOUSE 5U MODULAR RACK</div>
+        <h3>Built &amp; Housed in One GenSan Workshop</h3>
+        <p>Instead of loose routers, hanging power adapters, and tangled cables on a wall, MikroTik routers, switches, Orange Pi controllers, and DC terminal blocks can be packaged into custom 3D-printed modular racks and PETG enclosures made for boarding houses, cafes, solar setups, and homes.</p>
+        <ul class="rack-points">
+          <li>• Modular front faceplates for SBCs, RJ45 keystones &amp; managed switches</li>
+          <li>• Integrated top exhaust fan mount &amp; tidy DC barrel / terminal bus</li>
+          <li>• Fabricated in-house via <a href="/3d-printing/" style="color:var(--accent);">RM 3D Workshop</a></li>
+        </ul>
+        <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-outline" target="_blank" rel="noopener">
+          Ask About a Custom Rack Build
+        </a>
+      </div>
     </div>
     <div class="hardware-grid reveal-stagger">
       <div class="hw-card">
