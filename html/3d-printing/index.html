@@ -227,7 +227,7 @@
         "name": "How does pricing work? Is there a minimum order?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Pricing is based on material weight in grams, machine printing time, and any required CAD preparation or post-processing. There is no minimum order quantity—we happily print single one-off replacement brackets or batch runs of 50+ fidget clickers and personalized tags."
+          "text": "Pricing is based on material weight in grams, machine printing time, and any required CAD preparation or post-processing. There is no minimum order. We happily print single one-off replacement brackets or batch runs of 50+ fidget clickers and personalized tags."
         }
       },
       {
@@ -660,7 +660,7 @@
 
     <div class="faq-block reveal">
       <h3 class="faq-q">How does pricing work? Is there a minimum order?</h3>
-      <div class="faq-a">Pricing is based on material weight in grams, machine printing time, and any required CAD preparation or post-processing. There is no minimum order quantity—we happily print single one-off replacement brackets or batch runs of 50+ fidget clickers and personalized tags.</div>
+      <div class="faq-a">Pricing is based on material weight in grams, machine printing time, and any required CAD preparation or post-processing. There is no minimum order. We happily print single one-off replacement brackets or batch runs of 50+ fidget clickers and personalized tags.</div>
     </div>
 
     <div class="faq-block reveal">
@@ -729,7 +729,7 @@
     if (!clean || /^image(\s*\(\d+\))?$/i.test(clean)) {
       return `RM 3D GenSan workshop print sample #${index + 1}`;
     }
-    return `RM 3D workshop print — ${clean}`;
+    return `RM 3D workshop print: ${clean}`;
   }
 
   // 1. List images in gallery/: gallery.php scans the folder (newest first),
@@ -768,7 +768,7 @@
       if (loadedCount > 0) {
         galleryStatus.textContent = `Showing ${loadedCount} workshop print${loadedCount === 1 ? '' : 's'}:`;
       } else if (settledCount >= total) {
-        galleryStatus.innerHTML = `Workshop print photos load on the live GenSan gallery — <a href="${messengerUrl}" target="_blank" rel="noopener">message RM 3D on Messenger</a> to see recent samples in PETG, PLA, or TPU.`;
+        galleryStatus.innerHTML = `Workshop print photos load on the live GenSan gallery. <a href="${messengerUrl}" target="_blank" rel="noopener">Message RM 3D on Messenger</a> to see recent samples in PETG, PLA, or TPU.`;
       }
     }
 

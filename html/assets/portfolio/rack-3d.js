@@ -191,7 +191,7 @@ export function createFiveURackModel(THREE) {
       grommet.position.set(bx, 0.09, FRONT_Z + 0.025);
       upperBay.add(grommet);
     } else if (i === 1) {
-      // Blade 2: Orange Pi SBC I/O — metallic RJ45, orange-tongue USB-A, USB-C ports
+      // Blade 2: Orange Pi SBC I/O: metallic RJ45, orange-tongue USB-A, USB-C ports
       const eth = createRJ45Socket(THREE, mats, 1.05, true);
       eth.position.set(bx, 0.42, FRONT_Z + 0.018);
       upperBay.add(eth);

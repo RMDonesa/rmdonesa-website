@@ -68,7 +68,7 @@
       if (bad) fails.push(m.key);
     });
     spotBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.t === t)); });
-    document.getElementById('mt-verdict').textContent = t + '°C — ' +
+    document.getElementById('mt-verdict').textContent = t + '°C: ' +
       (fails.length === 0 ? 'either material is fine here.' :
         fails.length === 1 ? 'PLA will soften. This is a PETG job.' :
           'too hot for both. Let\'s talk about placement or a different material.');

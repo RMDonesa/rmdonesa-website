@@ -60,8 +60,8 @@
     '<path id="u-tr-dc" d="" fill="none" stroke="var(--ok)" stroke-width="1.8"/>' +
     '<text class="svg-sub" x="124" y="58" id="u-gap" opacity="0">← 5–10 ms dark: reboot</text>' +
     '</svg></div></div>' +
-    '<p class="viz-note">The battery sits on the same 24V bus as the mains supply, so there is nothing to "switch" — ' +
-    'the diodes just let whichever source is higher carry the load. The AC UPS trace is a typical line-interactive transfer, shown for comparison.</p>';
+    '<p class="viz-note">The battery sits on the same 24V bus as the mains supply, so there is nothing to "switch". ' +
+    'The diodes just let whichever source is higher carry the load. The AC UPS trace is a typical line-interactive transfer, shown for comparison.</p>';
 
   var $ = function (id) { return document.getElementById(id); };
   var btn = $('u-toggle'), onBattery = false, raf = null;
