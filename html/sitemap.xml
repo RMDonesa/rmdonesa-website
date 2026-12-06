@@ -1,21 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rmdonesa.com/</loc>
     <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://rmdonesa.com/assets/og/home.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rmdonesa.com/assets/portfolio/rack-5u.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://rmdonesa.com/automation/</loc>
     <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <image:image><image:loc>https://rmdonesa.com/assets/og/automation.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rmdonesa.com/assets/portfolio/rack-5u.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rmdonesa.com/automation/img/hw-mikrotik-hex.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rmdonesa.com/automation/img/hw-orangepi-zero3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rmdonesa.com/automation/img/hw-relay-8ch.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rmdonesa.com/automation/img/hw-psu-12v5a.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://rmdonesa.com/3d-printing/</loc>
     <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <image:image><image:loc>https://rmdonesa.com/assets/og/3d-printing.jpg</image:loc></image:image>
   </url>
 </urlset>
