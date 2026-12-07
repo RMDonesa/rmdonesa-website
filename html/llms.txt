@@ -6,6 +6,7 @@
 - [Studio home](https://rmdonesa.com/): Overview of the automation studio and RM 3D workshop, contact links.
 - [Network, IoT & Solar Automation](https://rmdonesa.com/automation/): MikroTik engineering, zero-idle failover, solar telemetry dashboards, offline-first relays, the 3D-printed 5U rack walkthrough, and FAQ.
 - [RM 3D Printing & Prototyping](https://rmdonesa.com/3d-printing/): Materials (PETG, PLA, TPU), CoreXY production hardware, enclosures, batch runs, delivery options in GenSan, and FAQ.
+- [Services overview](https://rmdonesa.com/services/): All four services (solar, MikroTik, IoT, 3D printing), who they are for and how quotes work.
 - [Solar Automation & Monitoring, General Santos City](https://rmdonesa.com/services/solar-automation/): Inverter and battery dashboards, automatic inverter cooling, battery-aware rules, direct-DC backup. FAQ.
 - [MikroTik Network Setup, GenSan](https://rmdonesa.com/services/mikrotik-network/): Multi-WAN failover, CAKE/FQ-CoDel bufferbloat fixes, JuanFi and voucher hotspots, WireGuard, router dashboards. FAQ.
 - [Offline-First IoT & Smart Automation, General Santos City](https://rmdonesa.com/services/iot-automation/): Local Tuya relays, ESP32 and Orange Pi controllers, CCTV-linked controls, gate strikes, irrigation, sirens. FAQ.
