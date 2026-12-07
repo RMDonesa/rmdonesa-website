@@ -17,6 +17,8 @@ Read this first in every session, instead of scanning the code. For exact lines,
 | Personal hub (home) | `html/index.php` | same file | `studio.css`, inline | `assets/portfolio/rack-5u.jpg` |
 | 3D printing portfolio (RM 3D) | `html/3d-printing/index.html` | `gallery.php` (lists `gallery/` images as JSON, newest first; fallback `gallery/manifest.json`) | `studio.css`, `js/print-hero.js`, `js/materials.js`, `js/settings-explainer.js`, `viz.css`, shared `motion.*` | `videos.json`; media in `3d-printing/timelapse`, `gallery` (NAS only) |
 | Automation portfolio | `html/automation/index.html` | none (static) | `studio.css`, `js/hero-map.js`, `js/failover-sim.js`, `js/thermal.js`, `js/dc-ups.js`, `js/siren.js`, `js/walkthrough*.js`, `walkthrough.css`, `rack-viewer.js` (`rack-3d*.js`, `js/three/three.module.min.js`), `viz.css` | `assets/portfolio/rack-5u.jpg` |
+| Service pages (SEO) | `html/services/{solar-automation,mikrotik-network,iot-automation}/index.html` | none (static) | `studio.css`, `assets/portfolio/article.css`, shared `motion.*` | — |
+| Build logs (case studies) | `html/builds/index.html` + `builds/{multi-wan-failover,solar-inverter-cooling-dashboard,dc-ups-network-rack,earthquake-siren-alerts}/` | none (static) | `article.css`; each log reuses one simulator from `automation/js/` + `automation/viz.css` | — |
 | DNS cache reset tool | `html/dns/index.html` | none | inline | — |
 | Redtop vouchers: generator ⚠ | `html/redtop/generator/index.html`, `template.html` (print) | `manage_vouchers.php` (actions; `consume` is used by the Redtop MikroTik and needs no login) | `generator/js/generate.js`, `redtop/auth-gate.js` | `generator/Vouchers.json`, `RefundVouchers.json`, `voucherprint/` |
 | Redtop vouchers: viewer and audit | `html/redtop/viewer/selectvoucher.html`, `refundvoucher.html`, `audit.html` | `viewer/auth.php`, `viewer/vouchers.php`, `lib/voucher_auth.php` | inline | symlinks to the generator JSON |
@@ -31,5 +33,5 @@ Read this first in every session, instead of scanning the code. For exact lines,
 Test pages in `html/RMP/` (`test*.html`, `voucher.html`) are utilities, not features.
 
 ## Rules when changing code
-- New page: add it to `sitemap.xml` (and to `llms.txt` if it's public).
+- New page: add it to `sitemap.xml` (and to `llms.txt` if it's public). Service pages and build logs share one head/header/footer pattern: copy an existing one, keep its JSON-LD (`WebPage` + `BreadcrumbList` + `Service`/`TechArticle` + `FAQPage` matching the visible FAQ).
 - After adding, moving or renaming a page, PHP action or function: run `python3 scripts/codemap.py` and update the feature map above. `/handoff` does this.

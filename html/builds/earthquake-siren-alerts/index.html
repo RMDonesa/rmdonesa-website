@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earthquake Siren &amp; Voice Alert System | GenSan Build Log</title>
+  <meta name="description" content="Build log: an earthquake and emergency alert system in General Santos City that turns broadcast alerts into a siren and a spoken Philippine English announcement in under 2 seconds.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Rey Maurice Donesa">
+  <meta name="theme-color" content="#090d16">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary">
+  <link rel="canonical" href="https://rmdonesa.com/builds/earthquake-siren-alerts/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rmdonesa.com/builds/earthquake-siren-alerts/">
+  <meta property="og:title" content="Earthquake Siren &amp; Voice Alert System | GenSan Build Log">
+  <meta property="og:description" content="Build log: an earthquake and emergency alert system in General Santos City that turns broadcast alerts into a siren and a spoken Philippine English announcement in under 2 seconds.">
+  <meta property="og:site_name" content="Rey Maurice Donesa">
+  <meta property="og:locale" content="en_PH">
+  <meta property="og:image" content="https://rmdonesa.com/assets/og/automation.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Earthquake Siren &amp; Voice Alert System | GenSan Build Log">
+  <meta name="twitter:description" content="Build log: an earthquake and emergency alert system in General Santos City that turns broadcast alerts into a siren and a spoken Philippine English announcement in under 2 seconds.">
+  <meta name="twitter:image" content="https://rmdonesa.com/assets/og/automation.jpg">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebPage", "@id": "https://rmdonesa.com/builds/earthquake-siren-alerts/#webpage", "url": "https://rmdonesa.com/builds/earthquake-siren-alerts/", "name": "Earthquake Siren & Voice Alert System | GenSan Build Log", "description": "Build log: an earthquake and emergency alert system in General Santos City that turns broadcast alerts into a siren and a spoken Philippine English announcement in under 2 seconds.", "inLanguage": "en-PH", "isPartOf": {"@id": "https://rmdonesa.com/#website"}, "about": {"@id": "https://rmdonesa.com/#person"}, "breadcrumb": {"@id": "https://rmdonesa.com/builds/earthquake-siren-alerts/#breadcrumb"}},
+    {"@type": "BreadcrumbList", "@id": "https://rmdonesa.com/builds/earthquake-siren-alerts/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rmdonesa.com/"}, {"@type": "ListItem", "position": 2, "name": "Builds", "item": "https://rmdonesa.com/builds/"}, {"@type": "ListItem", "position": 3, "name": "Earthquake siren", "item": "https://rmdonesa.com/builds/earthquake-siren-alerts/"}]},
+    {"@type": "TechArticle", "@id": "https://rmdonesa.com/builds/earthquake-siren-alerts/#article", "headline": "Earthquake siren and voice alert system", "description": "Build log: an earthquake and emergency alert system in General Santos City that turns broadcast alerts into a siren and a spoken Philippine English announcement in under 2 seconds.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en-PH", "author": {"@id": "https://rmdonesa.com/#person"}, "publisher": {"@id": "https://rmdonesa.com/#studio"}, "mainEntityOfPage": {"@id": "https://rmdonesa.com/builds/earthquake-siren-alerts/#webpage"}, "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg", "about": ["Emergency alerts", "Webhooks", "Text to speech", "Home automation"], "locationCreated": {"@type": "Place", "name": "General Santos City, Philippines"}}
+  ]}
+  </script>
+  <link rel="stylesheet" href="/assets/portfolio/studio.css">
+  <link rel="stylesheet" href="/assets/portfolio/motion.css">
+  <link rel="stylesheet" href="/assets/portfolio/article.css">
+  <link rel="stylesheet" href="/automation/viz.css">
+  <script src="/assets/portfolio/motion.js" defer></script>
+  <script src="/automation/js/siren.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand" translate="no">RM<span>.DONESA</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/automation/">Automation</a>
+      <a href="/3d-printing/">RM 3D</a>
+      <a href="/builds/" class="hide-xs">Builds</a>
+      <a href="https://www.facebook.com/messages/t/1223528970839245" class="nav-cta" target="_blank" rel="noopener">Message</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrapper">
+<article class="article">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/builds/">Builds</a> <span aria-hidden="true">/</span> <span aria-current="page">Earthquake siren</span></nav>
+  <header class="article-hero">
+    <div class="article-meta">BUILD LOG · ALERTS · WEBHOOKS · VOICE</div>
+    <h1>Earthquake Alerts You Can Hear: A Siren and Voice Announcer at Home</h1>
+    <p class="lead">Phone alerts get missed when the phone is on silent in another room. This build in General Santos City turns emergency broadcasts into a siren and a spoken alert in under 2 seconds.</p>
+  </header>
+<div class="prose">
+  <div class="metrics-row">
+    <div class="metric-chip"><div class="metric-val">&lt; 2 s</div><div class="metric-label">Alert dispatch</div></div>
+    <div class="metric-chip"><div class="metric-val">24/7</div><div class="metric-label">Armed</div></div>
+    <div class="metric-chip"><div class="metric-val">Offline</div><div class="metric-label">TTS fallback</div></div>
+  </div>
+
+  <h2>The problem</h2>
+  <p>Phone earthquake and emergency alerts are easy to miss at night, when the phone is on silent or charging in another room. In Mindanao, earthquakes are a real risk, and the seconds between an alert and the shaking matter.</p>
+
+  <h2>What I built</h2>
+  <p>An Android phone acts as a sensor gateway. When it receives an emergency broadcast, it sends a webhook over the local network to the edge server on the Orange Pi. The server sounds a loud siren and speaks the alert through a hardware speaker, so everyone in the house hears it, whatever their phones are doing.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>Gateway.</strong> A dedicated Android phone watches for seismic and emergency broadcast alerts and posts a webhook to the edge server the moment one arrives.</li>
+    <li><strong>Debounce.</strong> The server filters duplicate and false-positive triggers before sounding anything, so one alert does not fire the siren five times.</li>
+    <li><strong>Voice.</strong> <code>edge-tts</code> speaks the alert in a Philippine English neural voice. If the internet is down, it falls back to offline speech, so the announcement still plays.</li>
+    <li><strong>Quiet hours.</strong> A mute schedule silences routine status announcements overnight, while emergency sirens stay armed 24/7.</li>
+  </ul>
+
+  <h2>Results</h2>
+  <ul>
+    <li>Under 2 seconds from broadcast to audible siren.</li>
+    <li>Works over the local network, with offline voice fallback.</li>
+    <li>Quiet nights: only real emergencies make noise after hours.</li>
+  </ul>
+
+  <h2>Try the simulation</h2>
+  <p>Play the alert sequence.</p>
+  <div class="viz" id="siren-viz"></div>
+
+  <h2>Where this fits</h2>
+  <p>Homes, boarding houses and dorms where people sleep far from their phones, and any building that wants one loud, clear alert instead of many quiet ones. The same siren and voice setup can be triggered by smoke sensors, a gate or a camera. See the <a href="/services/iot-automation/">IoT automation service</a>.</p>
+  <h2>Related</h2>
+  <div class="related">
+    <a href="/services/iot-automation/"><span class="r-title">Service: Offline-first IoT automation</span><span class="r-sub">Local relays, ESP32 and Orange Pi controllers, CCTV-linked controls.</span></a>
+    <a href="/builds/dc-ups-network-rack/"><span class="r-title">Direct-DC LiFePO4 backup for a network rack</span><span class="r-sub">Ideal diodes, a 24 V bus and ESP32 battery telemetry: no reboots during brownouts.</span></a>
+    <a href="/builds/solar-inverter-cooling-dashboard/"><span class="r-title">Solar dashboard with automatic inverter cooling</span><span class="r-sub">One local panel for inverter and battery, fans on at 50°C, peak core temperature down 15°C.</span></a>
+  </div>
+</div>
+
+  <section class="contact-card">
+    <h2>Want something like this?</h2>
+    <p>Send a photo of your setup and what keeps breaking. Quote-only, on-site in GenSan and nearby, remote anywhere.</p>
+    <div class="contact-links">
+      <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-primary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.38 2.88.38 5.52 0 10-4.14 10-9.26S17.52 2 12 2zm1.04 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg> Message on Messenger</a>
+      <a href="https://www.facebook.com/RMDigitalGSC/" class="btn btn-outline" target="_blank" rel="noopener">RM Digital GSC (Facebook)</a>
+    </div>
+    <p class="quote-hint">Quote-only · On-site in GenSan, Polomolok and Koronadal · Remote anywhere</p>
+  </section>
+</article>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 Rey Maurice Donesa · General Santos City, Philippines. Self-hosted on local hardware.</p>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/automation/">Automation</a>
+      <a href="/builds/">Builds</a>
+      <a href="/3d-printing/">RM 3D</a>
+      <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">Facebook</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/RMDonesa" target="_blank" rel="me noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

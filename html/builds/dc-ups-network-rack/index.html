@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>24V LiFePO4 Direct-DC UPS for a Network Rack | GenSan Build Log</title>
+  <meta name="description" content="Build log: a 24 V 100 Ah LiFePO4 battery paralleled with mains through ideal diodes, so a MikroTik, Orange Pi, NAS and access points never reboot during brownouts in General Santos City.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Rey Maurice Donesa">
+  <meta name="theme-color" content="#090d16">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary">
+  <link rel="canonical" href="https://rmdonesa.com/builds/dc-ups-network-rack/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rmdonesa.com/builds/dc-ups-network-rack/">
+  <meta property="og:title" content="24V LiFePO4 Direct-DC UPS for a Network Rack | GenSan Build Log">
+  <meta property="og:description" content="Build log: a 24 V 100 Ah LiFePO4 battery paralleled with mains through ideal diodes, so a MikroTik, Orange Pi, NAS and access points never reboot during brownouts in General Santos City.">
+  <meta property="og:site_name" content="Rey Maurice Donesa">
+  <meta property="og:locale" content="en_PH">
+  <meta property="og:image" content="https://rmdonesa.com/assets/og/automation.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="24V LiFePO4 Direct-DC UPS for a Network Rack | GenSan Build Log">
+  <meta name="twitter:description" content="Build log: a 24 V 100 Ah LiFePO4 battery paralleled with mains through ideal diodes, so a MikroTik, Orange Pi, NAS and access points never reboot during brownouts in General Santos City.">
+  <meta name="twitter:image" content="https://rmdonesa.com/assets/og/automation.jpg">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebPage", "@id": "https://rmdonesa.com/builds/dc-ups-network-rack/#webpage", "url": "https://rmdonesa.com/builds/dc-ups-network-rack/", "name": "24V LiFePO4 Direct-DC UPS for a Network Rack | GenSan Build Log", "description": "Build log: a 24 V 100 Ah LiFePO4 battery paralleled with mains through ideal diodes, so a MikroTik, Orange Pi, NAS and access points never reboot during brownouts in General Santos City.", "inLanguage": "en-PH", "isPartOf": {"@id": "https://rmdonesa.com/#website"}, "about": {"@id": "https://rmdonesa.com/#person"}, "breadcrumb": {"@id": "https://rmdonesa.com/builds/dc-ups-network-rack/#breadcrumb"}},
+    {"@type": "BreadcrumbList", "@id": "https://rmdonesa.com/builds/dc-ups-network-rack/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rmdonesa.com/"}, {"@type": "ListItem", "position": 2, "name": "Builds", "item": "https://rmdonesa.com/builds/"}, {"@type": "ListItem", "position": 3, "name": "DC UPS for a network rack", "item": "https://rmdonesa.com/builds/dc-ups-network-rack/"}]},
+    {"@type": "TechArticle", "@id": "https://rmdonesa.com/builds/dc-ups-network-rack/#article", "headline": "Direct-DC LiFePO4 UPS for a network rack", "description": "Build log: a 24 V 100 Ah LiFePO4 battery paralleled with mains through ideal diodes, so a MikroTik, Orange Pi, NAS and access points never reboot during brownouts in General Santos City.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en-PH", "author": {"@id": "https://rmdonesa.com/#person"}, "publisher": {"@id": "https://rmdonesa.com/#studio"}, "mainEntityOfPage": {"@id": "https://rmdonesa.com/builds/dc-ups-network-rack/#webpage"}, "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg", "about": ["DC UPS", "LiFePO4", "Ideal diode", "ESP32"], "locationCreated": {"@type": "Place", "name": "General Santos City, Philippines"}}
+  ]}
+  </script>
+  <link rel="stylesheet" href="/assets/portfolio/studio.css">
+  <link rel="stylesheet" href="/assets/portfolio/motion.css">
+  <link rel="stylesheet" href="/assets/portfolio/article.css">
+  <link rel="stylesheet" href="/automation/viz.css">
+  <script src="/assets/portfolio/motion.js" defer></script>
+  <script src="/automation/js/dc-ups.js?v=20261207" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand" translate="no">RM<span>.DONESA</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/automation/">Automation</a>
+      <a href="/3d-printing/">RM 3D</a>
+      <a href="/builds/" class="hide-xs">Builds</a>
+      <a href="https://www.facebook.com/messages/t/1223528970839245" class="nav-cta" target="_blank" rel="noopener">Message</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrapper">
+<article class="article">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/builds/">Builds</a> <span aria-hidden="true">/</span> <span aria-current="page">DC UPS for a network rack</span></nav>
+  <header class="article-hero">
+    <div class="article-meta">BUILD LOG · POWER · LIFEPO4 · DC UPS</div>
+    <h1>Direct-DC Battery Backup: No More Router Reboots During Brownouts</h1>
+    <p class="lead">A 24 V 100 Ah LiFePO4 pack shares the DC bus with the mains supply through ideal diodes, so the MikroTik, Orange Pi, NAS and access points in my General Santos City rack do not notice a power cut. More than 10 hours of runtime.</p>
+  </header>
+<div class="prose">
+  <div class="metrics-row">
+    <div class="metric-chip"><div class="metric-val">&lt; 1 ms</div><div class="metric-label">Switchover</div></div>
+    <div class="metric-chip"><div class="metric-val">10+ hrs</div><div class="metric-label">Rack runtime</div></div>
+    <div class="metric-chip"><div class="metric-val">0 reboots</div><div class="metric-label">During brownouts</div></div>
+  </div>
+
+  <h2>The problem</h2>
+  <p>An ordinary AC UPS still let my router reboot on short power blinks. Most of them switch over only after the mains has already dropped, so there is a short gap, and they waste power converting battery DC to AC and back to DC for every device. Their small sealed batteries also wear out within a few years and beep loudly at night.</p>
+
+  <h2>What I built</h2>
+  <p>Almost everything in a network rack runs on DC anyway. So instead of an AC UPS, the rack has one 24 V DC bus fed by two sources at once: a regulated 24 V mains supply and a 24 V 100 Ah LiFePO4 battery. Ideal-diode modules join them. Whichever source has the higher voltage carries the load, and when the mains disappears, the battery is already connected. There is no relay to click over and no inverter in the path.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>Ideal-diode OR-ing.</strong> High-current ideal-diode modules join the mains supply and the battery onto one bus, with sub-millisecond transfer and none of the losses of a conventional diode or an inverter.</li>
+    <li><strong>Inrush protection.</strong> Low-ESR capacitor banks and NTC thermistors soften the inrush spikes from the step-down converters that make 12 V, 9 V and 5 V for each device.</li>
+    <li><strong>Battery telemetry.</strong> Custom ESP32 firmware (called "James Watt") reads cell voltages, current, temperature and state of charge, and posts them to the dashboard's <code>/bms/update</code> endpoint.</li>
+    <li><strong>Charge control.</strong> Relay 5 runs the charger in two modes: a countdown timer, or a live cutoff at 28.5 V or 85% state of charge. Scheduled charging runs between 09:00 and 15:00.</li>
+  </ul>
+  <div class="ascii-diagram">
+[ 24V AC mains supply ] --> [ Ideal diode ] --+
+                                              +--> [ NTC inrush / cap bank ] --> [ Buck: 12V / 9V / 5V ]
+[ 24V 100Ah LiFePO4 ]   --> [ Ideal diode ] --+                                        |
+        |                                                                              v
+[ ESP32 "James Watt" telemetry ] --> [ Relay 5 / cutoff ]           [ MikroTik, Orange Pi, NAS, APs ]
+  </div>
+
+  <h2>Results</h2>
+  <ul>
+    <li>Sub-millisecond transfer: the MikroTik, Orange Pi and NAS do not notice a power cut.</li>
+    <li>More than 10 hours of runtime for the whole rack on battery.</li>
+    <li>Zero reboots during GenSan brownouts since it went in.</li>
+  </ul>
+
+  <h2>Try the simulation</h2>
+  <p>Pull the mains and watch the battery take over the bus.</p>
+  <div class="viz" id="dcups-viz"></div>
+
+  <h2>Where this fits</h2>
+  <p>Any place where a router reboot is a real problem: PisoWiFi and hotspot venues, small offices, CCTV recorders and home labs. It pairs well with <a href="/builds/multi-wan-failover/">automatic internet failover</a>, so both power and internet ride through an outage. See the <a href="/services/solar-automation/">solar and power service</a>.</p>
+  <h2>Related</h2>
+  <div class="related">
+    <a href="/services/solar-automation/"><span class="r-title">Service: Solar automation and monitoring</span><span class="r-sub">Inverter and battery dashboards, automatic cooling, DC backup.</span></a>
+    <a href="/builds/multi-wan-failover/"><span class="r-title">Zero-idle multi-WAN failover</span><span class="r-sub">MikroTik Netwatch, an Orange Pi and a backup modem that stays off until the fiber drops.</span></a>
+    <a href="/builds/solar-inverter-cooling-dashboard/"><span class="r-title">Solar dashboard with automatic inverter cooling</span><span class="r-sub">One local panel for inverter and battery, fans on at 50°C, peak core temperature down 15°C.</span></a>
+  </div>
+</div>
+
+  <section class="contact-card">
+    <h2>Want something like this?</h2>
+    <p>Send a photo of your setup and what keeps breaking. Quote-only, on-site in GenSan and nearby, remote anywhere.</p>
+    <div class="contact-links">
+      <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-primary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.38 2.88.38 5.52 0 10-4.14 10-9.26S17.52 2 12 2zm1.04 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg> Message on Messenger</a>
+      <a href="https://www.facebook.com/RMDigitalGSC/" class="btn btn-outline" target="_blank" rel="noopener">RM Digital GSC (Facebook)</a>
+    </div>
+    <p class="quote-hint">Quote-only · On-site in GenSan, Polomolok and Koronadal · Remote anywhere</p>
+  </section>
+</article>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 Rey Maurice Donesa · General Santos City, Philippines. Self-hosted on local hardware.</p>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/automation/">Automation</a>
+      <a href="/builds/">Builds</a>
+      <a href="/3d-printing/">RM 3D</a>
+      <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">Facebook</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/RMDonesa" target="_blank" rel="me noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

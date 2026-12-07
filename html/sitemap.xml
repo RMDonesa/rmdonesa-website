@@ -23,4 +23,36 @@
     <lastmod>2026-12-06</lastmod>
     <image:image><image:loc>https://rmdonesa.com/assets/og/3d-printing.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://rmdonesa.com/services/solar-automation/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://rmdonesa.com/services/mikrotik-network/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://rmdonesa.com/services/iot-automation/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://rmdonesa.com/builds/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://rmdonesa.com/builds/multi-wan-failover/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://rmdonesa.com/builds/dc-ups-network-rack/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://rmdonesa.com/builds/earthquake-siren-alerts/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
 </urlset>

@@ -387,6 +387,10 @@ $year = date("Y");
       <p>&copy; <?php echo $year; ?> Rey Maurice Donesa · General Santos City, Philippines. Self-hosted on local hardware.</p>
       <div class="footer-links">
         <a href="/automation/">Automation</a>
+        <a href="/services/mikrotik-network/">MikroTik</a>
+        <a href="/services/solar-automation/">Solar</a>
+        <a href="/services/iot-automation/">IoT</a>
+        <a href="/builds/">Builds</a>
         <a href="/3d-printing/">RM 3D</a>
         <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">Facebook</a>
         <a href="https://github.com/RMDonesa" target="_blank" rel="me noopener">GitHub</a>

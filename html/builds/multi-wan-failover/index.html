@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log</title>
+  <meta name="description" content="Build log: a MikroTik rack in General Santos City that detects a failed PLDT fiber line in under 15 seconds, powers on DITO and Converge backup modems over LAN, and keeps them off the rest of the time.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Rey Maurice Donesa">
+  <meta name="theme-color" content="#090d16">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary">
+  <link rel="canonical" href="https://rmdonesa.com/builds/multi-wan-failover/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rmdonesa.com/builds/multi-wan-failover/">
+  <meta property="og:title" content="Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log">
+  <meta property="og:description" content="Build log: a MikroTik rack in General Santos City that detects a failed PLDT fiber line in under 15 seconds, powers on DITO and Converge backup modems over LAN, and keeps them off the rest of the time.">
+  <meta property="og:site_name" content="Rey Maurice Donesa">
+  <meta property="og:locale" content="en_PH">
+  <meta property="og:image" content="https://rmdonesa.com/assets/og/automation.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log">
+  <meta name="twitter:description" content="Build log: a MikroTik rack in General Santos City that detects a failed PLDT fiber line in under 15 seconds, powers on DITO and Converge backup modems over LAN, and keeps them off the rest of the time.">
+  <meta name="twitter:image" content="https://rmdonesa.com/assets/og/automation.jpg">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebPage", "@id": "https://rmdonesa.com/builds/multi-wan-failover/#webpage", "url": "https://rmdonesa.com/builds/multi-wan-failover/", "name": "Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log", "description": "Build log: a MikroTik rack in General Santos City that detects a failed PLDT fiber line in under 15 seconds, powers on DITO and Converge backup modems over LAN, and keeps them off the rest of the time.", "inLanguage": "en-PH", "isPartOf": {"@id": "https://rmdonesa.com/#website"}, "about": {"@id": "https://rmdonesa.com/#person"}, "breadcrumb": {"@id": "https://rmdonesa.com/builds/multi-wan-failover/#breadcrumb"}},
+    {"@type": "BreadcrumbList", "@id": "https://rmdonesa.com/builds/multi-wan-failover/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rmdonesa.com/"}, {"@type": "ListItem", "position": 2, "name": "Builds", "item": "https://rmdonesa.com/builds/"}, {"@type": "ListItem", "position": 3, "name": "Multi-WAN failover", "item": "https://rmdonesa.com/builds/multi-wan-failover/"}]},
+    {"@type": "TechArticle", "@id": "https://rmdonesa.com/builds/multi-wan-failover/#article", "headline": "Zero-idle MikroTik multi-WAN failover", "description": "Build log: a MikroTik rack in General Santos City that detects a failed PLDT fiber line in under 15 seconds, powers on DITO and Converge backup modems over LAN, and keeps them off the rest of the time.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en-PH", "author": {"@id": "https://rmdonesa.com/#person"}, "publisher": {"@id": "https://rmdonesa.com/#studio"}, "mainEntityOfPage": {"@id": "https://rmdonesa.com/builds/multi-wan-failover/#webpage"}, "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg", "about": ["MikroTik RouterOS", "Multi-WAN failover", "Orange Pi", "Tuya Local"], "locationCreated": {"@type": "Place", "name": "General Santos City, Philippines"}}
+  ]}
+  </script>
+  <link rel="stylesheet" href="/assets/portfolio/studio.css">
+  <link rel="stylesheet" href="/assets/portfolio/motion.css">
+  <link rel="stylesheet" href="/assets/portfolio/article.css">
+  <link rel="stylesheet" href="/automation/viz.css">
+  <script src="/assets/portfolio/motion.js" defer></script>
+  <script src="/automation/js/failover-sim.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand" translate="no">RM<span>.DONESA</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/automation/">Automation</a>
+      <a href="/3d-printing/">RM 3D</a>
+      <a href="/builds/" class="hide-xs">Builds</a>
+      <a href="https://www.facebook.com/messages/t/1223528970839245" class="nav-cta" target="_blank" rel="noopener">Message</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrapper">
+<article class="article">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/builds/">Builds</a> <span aria-hidden="true">/</span> <span aria-current="page">Multi-WAN failover</span></nav>
+  <header class="article-hero">
+    <div class="article-meta">BUILD LOG · MIKROTIK · FAILOVER · HOTSPOT</div>
+    <h1>Zero-Idle Multi-WAN Failover: A Backup Modem That Stays Off Until the Fiber Drops</h1>
+    <p class="lead">How my rack in General Santos City switches from PLDT fiber to DITO and Converge backups, while the backup modems use no power until they are needed.</p>
+  </header>
+<div class="prose">
+  <div class="metrics-row">
+    <div class="metric-chip"><div class="metric-val">0 W</div><div class="metric-label">Standby waste</div></div>
+    <div class="metric-chip"><div class="metric-val">&lt; 15 s</div><div class="metric-label">Failure detection</div></div>
+    <div class="metric-chip"><div class="metric-val">Guarded</div><div class="metric-label">Backup data quota</div></div>
+  </div>
+
+  <h2>The problem</h2>
+  <p>A backup cellular modem left on all day "just in case" wastes power and data. And when the main line does fail, a few heavy users on the backup can drain its data budget fast. Most failover setups only change the route: the modem stays on 24/7 and every guest keeps the same speed on an expensive backup link.</p>
+
+  <h2>What I built</h2>
+  <p>My rack runs PLDT fiber as the main line, with DITO and Converge as backups. The MikroTik watches the fiber, and only when it degrades does it power on a backup modem, move traffic over and switch hotspot guests to lighter speed tiers. The backup modems use no power while the fiber is healthy.</p>
+
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Watch the line.</strong> MikroTik <code>/tool netwatch</code> probes a public anchor (1.1.1.1) and tracks round-trip time, jitter and packet loss.</li>
+    <li><strong>Call the controller.</strong> On degradation, RouterOS sends a local HTTP request with <code>/tool fetch</code> to a small Flask service running in Docker on an Orange Pi Zero 3.</li>
+    <li><strong>Power the backup over LAN.</strong> The Flask service switches Tuya smart plugs directly on the LAN (port 6668, using <code>tinytuya</code>) to power the backup modems in priority order.</li>
+    <li><strong>Protect the budget.</strong> Hotspot user profiles switch to lighter tiers while on backup, so one heavy user cannot burn the data.</li>
+    <li><strong>Meter the backup.</strong> A poller reads the byte counters on the DITO interface (<code>ether2-isp2-dito</code>), keeps a running total across router reboots and deducts it from a monthly budget, with spoken reminders as it runs low.</li>
+  </ol>
+  <div class="ascii-diagram">
+[ PLDT Fiber: WAN1 ] --> [ Netwatch probe 1.1.1.1 ] --(degraded)--> [ /tool fetch HTTP ]
+                                                                           |
+                                                                           v
+[ Backup: DITO ]     <-- [ Tuya plug, LAN 6668 ] <-- [ Orange Pi Flask service ]
+[ Backup: Converge ] <-- [ Tuya plug, LAN 6668 ]                 |
+                                                                 v
+[ DITO byte poller ] --(ether2-isp2-dito)--> [ Budget ledger + voice reminders ]
+  </div>
+
+  <h2>Why the plugs are switched over LAN, not the cloud</h2>
+  <p>This is the detail that makes it work. A normal smart plug is switched through the vendor's cloud. But the moment you need the backup modem is exactly the moment the internet is down, so a cloud command would never arrive. Talking to the plug directly on the local network means the backup comes up with no internet at all.</p>
+
+  <h2>Results</h2>
+  <ul>
+    <li>Zero standby power on the backup modems while the fiber is up.</li>
+    <li>A failed main line is detected in under 15 seconds.</li>
+    <li>Backup data is metered and protected automatically until the fiber returns.</li>
+  </ul>
+
+  <h2>Try the simulation</h2>
+  <p>Cut the fiber and watch the router bring the backup up.</p>
+  <div class="viz" id="failover-sim"></div>
+
+  <h2>Where this fits</h2>
+  <p>Cafes, boarding houses and home offices in GenSan that keep a SIM-based backup. If you have a second connection that sits idle most of the month, this makes it switch on by itself and keeps its data for when it matters. See the <a href="/services/mikrotik-network/">MikroTik network service</a>, or the dashboard code at <a href="https://github.com/RMDonesa/rm-opi-control-panel" target="_blank" rel="noopener">rm-opi-control-panel</a>.</p>
+  <h2>Related</h2>
+  <div class="related">
+    <a href="/services/mikrotik-network/"><span class="r-title">Service: MikroTik network setup</span><span class="r-sub">Failover, hotspots and vouchers, bufferbloat fixes, WireGuard.</span></a>
+    <a href="/builds/dc-ups-network-rack/"><span class="r-title">Direct-DC LiFePO4 backup for a network rack</span><span class="r-sub">Ideal diodes, a 24 V bus and ESP32 battery telemetry: no reboots during brownouts.</span></a>
+    <a href="/builds/solar-inverter-cooling-dashboard/"><span class="r-title">Solar dashboard with automatic inverter cooling</span><span class="r-sub">One local panel for inverter and battery, fans on at 50°C, peak core temperature down 15°C.</span></a>
+  </div>
+</div>
+
+  <section class="contact-card">
+    <h2>Want something like this?</h2>
+    <p>Send a photo of your setup and what keeps breaking. Quote-only, on-site in GenSan and nearby, remote anywhere.</p>
+    <div class="contact-links">
+      <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-primary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.38 2.88.38 5.52 0 10-4.14 10-9.26S17.52 2 12 2zm1.04 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg> Message on Messenger</a>
+      <a href="https://www.facebook.com/RMDigitalGSC/" class="btn btn-outline" target="_blank" rel="noopener">RM Digital GSC (Facebook)</a>
+    </div>
+    <p class="quote-hint">Quote-only · On-site in GenSan, Polomolok and Koronadal · Remote anywhere</p>
+  </section>
+</article>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 Rey Maurice Donesa · General Santos City, Philippines. Self-hosted on local hardware.</p>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/automation/">Automation</a>
+      <a href="/builds/">Builds</a>
+      <a href="/3d-printing/">RM 3D</a>
+      <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">Facebook</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/RMDonesa" target="_blank" rel="me noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
