@@ -58,7 +58,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/api/index.html` | 111 | Tuya Device Control |
 | `html/api/panel.php` | 736 | RM Remote |
 | `html/api/wifi_codes.php` | 111 | RM Wifi Codes |
-| `html/assets/portfolio/article.css` | 89 |  |
+| `html/assets/portfolio/article.css` | 102 |  |
 | `html/assets/portfolio/motion.css` | 162 |  |
 | `html/assets/portfolio/motion.js` | 113 |  |
 | `html/assets/portfolio/rack-3d-internals.js` | 172 |  |
@@ -66,7 +66,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/assets/portfolio/rack-3d.js` | 372 |  |
 | `html/assets/portfolio/rack-viewer.js` | 236 |  |
 | `html/assets/portfolio/studio.css` | 230 |  |
-| `html/automation/index.html` | 1037 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
+| `html/automation/index.html` | 1038 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
 | `html/automation/stack-modules.css` | 46 |  |
 | `html/automation/viz.css` | 91 |  |
 | `html/automation/walkthrough.css` | 199 |  |
@@ -79,7 +79,8 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/automation/js/walkthrough-rack.js` | 49 |  |
 | `html/automation/js/walkthrough-room.js` | 153 |  |
 | `html/automation/js/walkthrough.js` | 250 |  |
-| `html/builds/index.html` | 107 | Build Logs: Network, Solar &amp; IoT Projects in GenSan | Re |
+| `html/builds/index.html` | 108 | Build Logs: Network, Solar &amp; IoT Projects in GenSan | Re |
+| `html/builds/3d-printed-5u-rack/index.html` | 140 | 3D-Printed 5U Modular Network Rack | GenSan Build Log |
 | `html/builds/dc-ups-network-rack/index.html` | 146 | 24V LiFePO4 Direct-DC UPS for a Network Rack | GenSan Build  |
 | `html/builds/earthquake-siren-alerts/index.html` | 139 | Earthquake Siren &amp; Voice Alert System | GenSan Build Log |
 | `html/builds/multi-wan-failover/index.html` | 152 | Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log |
@@ -309,7 +310,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/api/index.html (111 lines)
 
 
-## html/automation/index.html (1037 lines)
+## html/automation/index.html (1038 lines)
 
 **Landmark comments**
 
@@ -327,13 +328,16 @@ Feature-level map: `docs/CODEMAP.md`.
 - 662 <!-- Demonstration 4 -->
 - 714 <!-- Turnkey Hardware Section -->
 - 721 <!-- Interactive 3D Room-to-Phone Walkthrough (desktop) + Static Story Fall -->
-- 919 <!-- How a job usually goes -->
-- 945 <!-- Grounding FAQ -->
-- 978 <!-- Contact Callout -->
-- 979 <!-- Local Service Coverage & 3D Additive Workshop -->
+- 920 <!-- How a job usually goes -->
+- 946 <!-- Grounding FAQ -->
+- 979 <!-- Contact Callout -->
+- 980 <!-- Local Service Coverage & 3D Additive Workshop -->
 
 
-## html/builds/index.html (107 lines)
+## html/builds/index.html (108 lines)
+
+
+## html/builds/3d-printed-5u-rack/index.html (140 lines)
 
 
 ## html/builds/dc-ups-network-rack/index.html (146 lines)

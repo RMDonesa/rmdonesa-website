@@ -16,6 +16,7 @@
 - [Solar dashboard with automatic inverter cooling](https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/): GoodWe and LiFePO4 telemetry on an Orange Pi; fans at 50°C; peak core temperature down 15°C.
 - [Direct-DC LiFePO4 UPS for a network rack](https://rmdonesa.com/builds/dc-ups-network-rack/): 24 V 100 Ah via ideal diodes; under 1 ms transfer, 10+ hours runtime, no reboots in brownouts.
 - [Earthquake siren and voice announcer](https://rmdonesa.com/builds/earthquake-siren-alerts/): Emergency broadcasts to siren and Philippine English TTS in under 2 s.
+- [3D-printed 5U modular network rack](https://rmdonesa.com/builds/3d-printed-5u-rack/): PETG rack for a MikroTik, managed switch, Orange Pi, relays and DC distribution; interactive 3D model.
 
 ## Identity, Geographic Base & Verified Links
 - Primary Name: Rey Maurice Donesa (Rey Donesa)
