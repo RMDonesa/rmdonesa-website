@@ -16,6 +16,7 @@ $year = date("Y");
   <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary">
   <link rel="canonical" href="https://rmdonesa.com/">
+  <link rel="me" href="https://github.com/RMDonesa">
 
   <!-- OpenGraph / Social Preview -->
   <meta property="og:type" content="website">
@@ -388,7 +389,7 @@ $year = date("Y");
         <a href="/automation/">Automation</a>
         <a href="/3d-printing/">RM 3D</a>
         <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://github.com/RMDonesa" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/RMDonesa" target="_blank" rel="me noopener">GitHub</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>

@@ -69,3 +69,5 @@
 ## Optional
 - [Sitemap](https://rmdonesa.com/sitemap.xml): Canonical list of public URLs.
 - [GitHub](https://github.com/RMDonesa): Public code and projects.
+- [rm-opi-control-panel](https://github.com/RMDonesa/rm-opi-control-panel): Orange Pi home automation dashboard (solar telemetry, GPIO relays, MikroTik, alerts) running the builds on /automation/.
+- [rm-wifi-portal](https://github.com/RMDonesa/rm-wifi-portal): MikroTik captive portal for JuanFi PisoWiFi hotspots.
