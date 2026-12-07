@@ -37,8 +37,10 @@
   </script>
   <link rel="stylesheet" href="/assets/portfolio/studio.css?v=20261207">
   <link rel="stylesheet" href="/assets/portfolio/motion.css">
-  <link rel="stylesheet" href="/assets/portfolio/article.css">
+  <link rel="stylesheet" href="/assets/portfolio/article.css?v=20261207">
   <link rel="stylesheet" href="/automation/viz.css">
+  <script src="/assets/portfolio/motion.js" defer></script>
+  <script src="/assets/portfolio/stl-viewer.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -83,8 +85,25 @@
   <figure><div class="photo-slot" role="img" aria-label="Photo coming soon: An Orange Pi Zero 3 in its printed case"><span>An Orange Pi Zero 3 in its printed case</span></div></figure>
 
   <h2>Custom 1U trays for the rack</h2>
-  <p>Not every device is made for a rack. Small switches, power supplies, modems and single-board computers each get a tray shaped to hold them, so they slide into the rack and stay put instead of sitting loose on a shelf.</p>
-  <figure><div class="photo-slot" role="img" aria-label="Photo coming soon: Custom 1U trays holding different devices"><span>Custom 1U trays holding different devices</span></div></figure>
+  <p>Not every device is made for a rack. These trays are my own designs for a 10-inch rack, each shaped around the gear it holds. Tap a tray to turn it around in 3D.</p>
+  <div class="part-grid">
+    <div class="part-card">
+      <div class="stl-stage" data-mesh="models/tray-ruijie-es208gc.mesh" data-label="Ruijie ES208GC switch tray"></div>
+      <h3>Ruijie ES208GC switch tray</h3>
+      <p>Holds the managed switch, with two keystone ports beside it to make the most of 1U.</p>
+    </div>
+    <div class="part-card">
+      <div class="stl-stage" data-mesh="models/tray-mikrotik-hex.mesh" data-label="Bare MikroTik hEX tray"></div>
+      <h3>Bare MikroTik hEX tray</h3>
+      <p>Fits the hEX board without its case for better cooling, with room behind it for other devices and wiring.</p>
+    </div>
+    <div class="part-card">
+      <div class="stl-stage" data-mesh="models/tray-terminal-block.mesh" data-label="Terminal block tray"></div>
+      <h3>Terminal block tray</h3>
+      <p>The power and relay I/O tray in most of my racks, with four keystone ports for RJ45 inputs.</p>
+    </div>
+  </div>
+  <p class="quote-hint">3D models are for viewing only.</p>
 
   <h2>Holders, brackets and small fixes</h2>
   <p>The rest are one-offs: holders that keep a device upright, brackets that fix a part to a wall or a frame, and trays that organise cables and small parts. Each one starts with measurements of the real object, so it fits on the first or second print.</p>
