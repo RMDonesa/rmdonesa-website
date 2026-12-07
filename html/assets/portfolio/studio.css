@@ -227,3 +227,16 @@ footer {
   html { scroll-behavior: auto; }
   .btn:hover { transform: none; }
 }
+
+/* Photo placeholder: marks where an owner photo goes until it is taken. */
+.photo-slot {
+  display: grid; place-items: center; aspect-ratio: 4 / 3; width: 100%;
+  border: 1px dashed var(--border-strong); border-radius: var(--radius-md);
+  background: var(--surface); color: var(--text-muted); padding: 1rem; text-align: center;
+  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.03em;
+}
+.photo-slot::before { content: "PHOTO COMING SOON"; display: block; color: var(--accent); margin-bottom: 0.35rem; }
+.article .photo-slot, .article .photo-shot { margin: 1.25rem 0 0.4rem; }
+.article .photo-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+.article figure figcaption { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem; }
+.hw-mod-media .photo-slot { border: 0; border-radius: 0; }

@@ -65,7 +65,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/assets/portfolio/rack-3d-parts.js` | 316 |  |
 | `html/assets/portfolio/rack-3d.js` | 372 |  |
 | `html/assets/portfolio/rack-viewer.js` | 236 |  |
-| `html/assets/portfolio/studio.css` | 230 |  |
+| `html/assets/portfolio/studio.css` | 243 |  |
 | `html/automation/index.html` | 1038 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
 | `html/automation/stack-modules.css` | 46 |  |
 | `html/automation/viz.css` | 91 |  |
@@ -79,12 +79,13 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/automation/js/walkthrough-rack.js` | 49 |  |
 | `html/automation/js/walkthrough-room.js` | 153 |  |
 | `html/automation/js/walkthrough.js` | 250 |  |
-| `html/builds/index.html` | 109 | Build Logs: Network, Solar &amp; IoT Projects in GenSan | Re |
+| `html/builds/index.html` | 110 | Build Logs: Network, Solar &amp; IoT Projects in GenSan | Re |
 | `html/builds/3d-printed-5u-rack/index.html` | 140 | 3D-Printed 5U Modular Network Rack | GenSan Build Log |
 | `html/builds/dc-ups-network-rack/index.html` | 146 | 24V LiFePO4 Direct-DC UPS for a Network Rack | GenSan Build  |
 | `html/builds/earthquake-siren-alerts/index.html` | 139 | Earthquake Siren &amp; Voice Alert System | GenSan Build Log |
 | `html/builds/multi-wan-failover/index.html` | 152 | Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log |
-| `html/builds/orange-pi-home-server/index.html` | 141 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan B |
+| `html/builds/orange-pi-home-server/index.html` | 149 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan B |
+| `html/builds/petg-enclosures/index.html` | 144 | Custom PETG Enclosures, Rack Trays &amp; Holders for IoT Gea |
 | `html/builds/solar-inverter-cooling-dashboard/index.html` | 151 | Solar Inverter Cooling &amp; Monitoring Dashboard | GenSan B |
 | `html/dns/index.html` | 300 | Network & DNS Cache Reset | RM Portal |
 | `html/redtop/auth-gate.js` | 49 |  |
@@ -335,7 +336,7 @@ Feature-level map: `docs/CODEMAP.md`.
 - 980 <!-- Local Service Coverage & 3D Additive Workshop -->
 
 
-## html/builds/index.html (109 lines)
+## html/builds/index.html (110 lines)
 
 
 ## html/builds/3d-printed-5u-rack/index.html (140 lines)
@@ -350,7 +351,10 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/builds/multi-wan-failover/index.html (152 lines)
 
 
-## html/builds/orange-pi-home-server/index.html (141 lines)
+## html/builds/orange-pi-home-server/index.html (149 lines)
+
+
+## html/builds/petg-enclosures/index.html (144 lines)
 
 
 ## html/builds/solar-inverter-cooling-dashboard/index.html (151 lines)

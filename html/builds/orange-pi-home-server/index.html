@@ -35,7 +35,7 @@
     {"@type": "TechArticle", "@id": "https://rmdonesa.com/builds/orange-pi-home-server/#article", "headline": "One Orange Pi Zero 3, four home automation jobs", "description": "Build log: one Orange Pi Zero 3 in General Santos City runs a smart-device dashboard, an internet watchdog, a battery-aware NAS guard and a 3D printer auto-off, all locally.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en-PH", "author": {"@id": "https://rmdonesa.com/#person"}, "publisher": {"@id": "https://rmdonesa.com/#studio"}, "mainEntityOfPage": {"@id": "https://rmdonesa.com/builds/orange-pi-home-server/#webpage"}, "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg", "isBasedOn": "https://github.com/RMDonesa/rm-opi-control-panel", "about": ["Orange Pi Zero 3", "Self-hosted dashboard", "Home automation", "Network monitoring", "Tuya local control", "NAS power management"], "locationCreated": {"@type": "Place", "name": "General Santos City, Philippines"}}
   ]}
   </script>
-  <link rel="stylesheet" href="/assets/portfolio/studio.css">
+  <link rel="stylesheet" href="/assets/portfolio/studio.css?v=20261207">
   <link rel="stylesheet" href="/assets/portfolio/motion.css">
   <link rel="stylesheet" href="/assets/portfolio/article.css">
   <link rel="stylesheet" href="/automation/viz.css">
@@ -73,10 +73,14 @@
   <p>An Orange Pi Zero 3 on Armbian runs one Flask app in Docker. The container uses host networking and can reach the GPIO pins, so the same app talks to the 8-channel relay board, Tuya devices on the LAN, the MikroTik router, the Unraid NAS and the printers. The dashboard installs on a phone as an app (PWA). It is reachable from outside through a Cloudflare Tunnel behind Google Sign-In with an allow-list, and no ports are opened on the router.</p>
   <p>The board draws only a few watts, so it stays on battery backup with the network gear. The code is public: <a href="https://github.com/RMDonesa/rm-opi-control-panel" target="_blank" rel="noopener">rm-opi-control-panel on GitHub</a>.</p>
 
+  <figure><div class="photo-slot" role="img" aria-label="Photo coming soon: The Orange Pi Zero 3 in its case, wired to the relay board"><span>The Orange Pi Zero 3 in its case, wired to the relay board</span></div></figure>
+
   <h2>Job 1: A dashboard for every smart device</h2>
   <p><strong>Problem.</strong> Each smart plug, relay and speaker had its own app, and most of those apps go through a cloud server. When the internet drops, the switches stop working.</p>
   <p><strong>What it does.</strong> One page controls everything. Tuya plugs and switches are driven locally over the LAN with TinyTuya, so they keep working without internet. The relay board is switched straight from the GPIO pins. Family members get a simpler member view with only the devices they need, and admins see the rest.</p>
   <p><strong>A small detail that matters.</strong> The Nest Hub speaker sits on a Tuya plug. When someone says "Hey Google, play..." the dashboard sees Spotify start and turns the plug on. After a set number of idle minutes, it pauses Spotify and turns the plug off. It only switches off sessions it turned on itself, so a plug someone switched on by hand is left alone.</p>
+
+  <figure><div class="photo-slot" role="img" aria-label="Photo coming soon: The dashboard on a phone: device switches and member view"><span>The dashboard on a phone: device switches and member view</span></div></figure>
 
   <h2>Job 2: An internet watchdog, no MikroTik needed</h2>
   <p><strong>Problem.</strong> Not every home or shop has a MikroTik router to run failover. A basic ISP modem cannot tell when the internet is down, or do anything about it.</p>
@@ -88,9 +92,13 @@
   <p><strong>What it does.</strong> The Orange Pi already reads the battery for the solar dashboard. When voltage drops to 12.3 V or charge drops to 15%, it waits for a second reading to confirm, so one bad sample does not shut anything down. Then it connects to the NAS over SSH and shuts it down in order: flush writes, stop Docker, stop the array, power off. It fires once and waits to be re-armed.</p>
   <p>The same page has Wake-on-LAN to bring the NAS back, a status view of the disks, and Jellyfin Quick Connect so family members can sign in on the TV without typing a password.</p>
 
+  <figure><div class="photo-slot" role="img" aria-label="Photo coming soon: The NAS guard settings: trigger voltage and charge level"><span>The NAS guard settings: trigger voltage and charge level</span></div></figure>
+
   <h2>Job 4: Printers that switch themselves off</h2>
   <p><strong>Problem.</strong> Long 3D prints finish in the middle of the night, and the printer then sits powered on until morning.</p>
   <p><strong>What it does.</strong> The Orange Pi watches the Elegoo and Snapmaker printers on the LAN. A rule only arms after it has seen a real print running. Once the print is done and the nozzle has cooled to 50°C, it waits 5 more minutes, then switches off the printer's Tuya plug. A printer that is idle, paused or just switched on is never cut off by surprise.</p>
+
+  <figure><div class="photo-slot" role="img" aria-label="Photo coming soon: A printer on its Tuya plug, switched off after a print"><span>A printer on its Tuya plug, switched off after a print</span></div></figure>
 
   <h2>What I learned</h2>
   <ul>

@@ -15,12 +15,10 @@
     <image:image><image:loc>https://rmdonesa.com/automation/img/hw-mikrotik-hex.jpg</image:loc></image:image>
     <image:image><image:loc>https://rmdonesa.com/automation/img/hw-orangepi-zero3.jpg</image:loc></image:image>
     <image:image><image:loc>https://rmdonesa.com/automation/img/hw-relay-8ch.jpg</image:loc></image:image>
-    <image:image><image:loc>https://rmdonesa.com/automation/img/hw-ruijie-es208gc.jpg</image:loc></image:image>
-    <image:image><image:loc>https://rmdonesa.com/automation/img/hw-psu-12v-range.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://rmdonesa.com/3d-printing/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <image:image><image:loc>https://rmdonesa.com/assets/og/3d-printing.jpg</image:loc></image:image>
   </url>
   <url>
@@ -58,6 +56,12 @@
   <url>
     <loc>https://rmdonesa.com/builds/orange-pi-home-server/</loc>
     <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://rmdonesa.com/builds/petg-enclosures/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://rmdonesa.com/builds/petg-enclosures/img/enclosure-white.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rmdonesa.com/builds/petg-enclosures/img/enclosure-black.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://rmdonesa.com/builds/3d-printed-5u-rack/</loc>
