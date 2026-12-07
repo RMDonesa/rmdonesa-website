@@ -570,7 +570,7 @@
       <p>Verified production prints, character figures, and prototypes manufactured in GenSan. Click any image to view full scale.</p>
     </div>
     <div class="gallery-container">
-      <div id="gallery-status" class="gallery-status">Loading workshop gallery...</div>
+      <div id="gallery-status" class="gallery-status" role="status" aria-live="polite">Loading workshop gallery…</div>
       <div id="gallery-grid" class="gallery-grid"></div>
     </div>
   </section>
@@ -582,7 +582,7 @@
       <p>Toolhead layer deposition captures streamed via YouTube.</p>
     </div>
     <div class="timelapse-container">
-      <div id="timelapse-status" class="gallery-status">Loading machine timelapses...</div>
+      <div id="timelapse-status" class="gallery-status" role="status" aria-live="polite">Loading machine timelapses…</div>
       <div id="timelapse-grid" class="timelapse-grid"></div>
     </div>
   </section>
@@ -717,7 +717,7 @@
 <!-- Modal / Lightbox for Full-Scale Photos -->
 <div id="image-modal" class="modal" role="dialog" aria-modal="true" aria-label="Enlarged workshop print" aria-hidden="true">
   <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close enlarged image">&times;</button>
-  <img id="modal-img" class="modal-content" src="" alt="Enlarged 3D Print View">
+  <img id="modal-img" class="modal-content" alt="Enlarged 3D Print View">
 </div>
 
 <script>

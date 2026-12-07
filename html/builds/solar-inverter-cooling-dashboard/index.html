@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Solar Inverter Cooling &amp; Monitoring Dashboard | GenSan Build Log</title>
-  <meta name="description" content="Build log: a self-hosted dashboard in General Santos City that reads a GoodWe solar inverter and LiFePO4 battery, and switches on cooling fans over LAN. Peak inverter core temperature dropped 15°C.">
+  <title>Solar Inverter Cooling Dashboard | GenSan Build Log</title>
+  <meta name="description" content="Build log: a self-hosted GenSan dashboard reads a GoodWe inverter and LiFePO4 battery and runs cooling fans over LAN. Peak core temp fell 15°C.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="Rey Maurice Donesa">
   <meta name="theme-color" content="#090d16">
@@ -19,20 +19,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/">
-  <meta property="og:title" content="Solar Inverter Cooling &amp; Monitoring Dashboard | GenSan Build Log">
-  <meta property="og:description" content="Build log: a self-hosted dashboard in General Santos City that reads a GoodWe solar inverter and LiFePO4 battery, and switches on cooling fans over LAN. Peak inverter core temperature dropped 15°C.">
+  <meta property="og:title" content="Solar Inverter Cooling Dashboard | GenSan Build Log">
+  <meta property="og:description" content="Build log: a self-hosted GenSan dashboard reads a GoodWe inverter and LiFePO4 battery and runs cooling fans over LAN. Peak core temp fell 15°C.">
   <meta property="og:site_name" content="Rey Maurice Donesa">
   <meta property="og:locale" content="en_PH">
   <meta property="og:image" content="https://rmdonesa.com/assets/og/automation.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Solar Inverter Cooling &amp; Monitoring Dashboard | GenSan Build Log">
-  <meta name="twitter:description" content="Build log: a self-hosted dashboard in General Santos City that reads a GoodWe solar inverter and LiFePO4 battery, and switches on cooling fans over LAN. Peak inverter core temperature dropped 15°C.">
+  <meta name="twitter:title" content="Solar Inverter Cooling Dashboard | GenSan Build Log">
+  <meta name="twitter:description" content="Build log: a self-hosted GenSan dashboard reads a GoodWe inverter and LiFePO4 battery and runs cooling fans over LAN. Peak core temp fell 15°C.">
   <meta name="twitter:image" content="https://rmdonesa.com/assets/og/automation.jpg">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [
-    {"@type": "WebPage", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#webpage", "url": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/", "name": "Solar Inverter Cooling & Monitoring Dashboard | GenSan Build Log", "description": "Build log: a self-hosted dashboard in General Santos City that reads a GoodWe solar inverter and LiFePO4 battery, and switches on cooling fans over LAN. Peak inverter core temperature dropped 15°C.", "inLanguage": "en-PH", "isPartOf": {"@id": "https://rmdonesa.com/#website"}, "about": {"@id": "https://rmdonesa.com/#person"}, "breadcrumb": {"@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#breadcrumb"}},
+    {"@type": "WebPage", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#webpage", "url": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/", "name": "Solar Inverter Cooling Dashboard | GenSan Build Log", "description": "Build log: a self-hosted GenSan dashboard reads a GoodWe inverter and LiFePO4 battery and runs cooling fans over LAN. Peak core temp fell 15°C.", "inLanguage": "en-PH", "isPartOf": {"@id": "https://rmdonesa.com/#website"}, "about": {"@id": "https://rmdonesa.com/#person"}, "breadcrumb": {"@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#breadcrumb"}},
     {"@type": "BreadcrumbList", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rmdonesa.com/"}, {"@type": "ListItem", "position": 2, "name": "Builds", "item": "https://rmdonesa.com/builds/"}, {"@type": "ListItem", "position": 3, "name": "Solar cooling dashboard", "item": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/"}]},
-    {"@type": "TechArticle", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#article", "headline": "Self-hosted solar dashboard with automatic inverter cooling", "description": "Build log: a self-hosted dashboard in General Santos City that reads a GoodWe solar inverter and LiFePO4 battery, and switches on cooling fans over LAN. Peak inverter core temperature dropped 15°C.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en-PH", "author": {"@id": "https://rmdonesa.com/#person"}, "publisher": {"@id": "https://rmdonesa.com/#studio"}, "mainEntityOfPage": {"@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#webpage"}, "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg", "about": ["Solar inverter monitoring", "GoodWe", "Orange Pi", "Home automation"], "locationCreated": {"@type": "Place", "name": "General Santos City, Philippines"}}
+    {"@type": "TechArticle", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#article", "headline": "Self-hosted solar dashboard with automatic inverter cooling", "description": "Build log: a self-hosted GenSan dashboard reads a GoodWe inverter and LiFePO4 battery and runs cooling fans over LAN. Peak core temp fell 15°C.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en-PH", "author": {"@id": "https://rmdonesa.com/#person"}, "publisher": {"@id": "https://rmdonesa.com/#studio"}, "mainEntityOfPage": {"@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#webpage"}, "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg", "about": ["Solar inverter monitoring", "GoodWe", "Orange Pi", "Home automation"], "locationCreated": {"@type": "Place", "name": "General Santos City, Philippines"}}
   ]}
   </script>
   <link rel="stylesheet" href="/assets/portfolio/studio.css">

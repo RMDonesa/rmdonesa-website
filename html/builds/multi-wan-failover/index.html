@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log</title>
-  <meta name="description" content="Build log: a MikroTik rack in General Santos City that detects a failed PLDT fiber line in under 15 seconds, powers on DITO and Converge backup modems over LAN, and keeps them off the rest of the time.">
+  <meta name="description" content="Build log: a MikroTik rack in GenSan detects a failed PLDT fiber line in under 15 s and powers on DITO and Converge backup modems only when needed.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="Rey Maurice Donesa">
   <meta name="theme-color" content="#090d16">
@@ -20,19 +20,19 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://rmdonesa.com/builds/multi-wan-failover/">
   <meta property="og:title" content="Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log">
-  <meta property="og:description" content="Build log: a MikroTik rack in General Santos City that detects a failed PLDT fiber line in under 15 seconds, powers on DITO and Converge backup modems over LAN, and keeps them off the rest of the time.">
+  <meta property="og:description" content="Build log: a MikroTik rack in GenSan detects a failed PLDT fiber line in under 15 s and powers on DITO and Converge backup modems only when needed.">
   <meta property="og:site_name" content="Rey Maurice Donesa">
   <meta property="og:locale" content="en_PH">
   <meta property="og:image" content="https://rmdonesa.com/assets/og/automation.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log">
-  <meta name="twitter:description" content="Build log: a MikroTik rack in General Santos City that detects a failed PLDT fiber line in under 15 seconds, powers on DITO and Converge backup modems over LAN, and keeps them off the rest of the time.">
+  <meta name="twitter:description" content="Build log: a MikroTik rack in GenSan detects a failed PLDT fiber line in under 15 s and powers on DITO and Converge backup modems only when needed.">
   <meta name="twitter:image" content="https://rmdonesa.com/assets/og/automation.jpg">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [
-    {"@type": "WebPage", "@id": "https://rmdonesa.com/builds/multi-wan-failover/#webpage", "url": "https://rmdonesa.com/builds/multi-wan-failover/", "name": "Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log", "description": "Build log: a MikroTik rack in General Santos City that detects a failed PLDT fiber line in under 15 seconds, powers on DITO and Converge backup modems over LAN, and keeps them off the rest of the time.", "inLanguage": "en-PH", "isPartOf": {"@id": "https://rmdonesa.com/#website"}, "about": {"@id": "https://rmdonesa.com/#person"}, "breadcrumb": {"@id": "https://rmdonesa.com/builds/multi-wan-failover/#breadcrumb"}},
+    {"@type": "WebPage", "@id": "https://rmdonesa.com/builds/multi-wan-failover/#webpage", "url": "https://rmdonesa.com/builds/multi-wan-failover/", "name": "Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log", "description": "Build log: a MikroTik rack in GenSan detects a failed PLDT fiber line in under 15 s and powers on DITO and Converge backup modems only when needed.", "inLanguage": "en-PH", "isPartOf": {"@id": "https://rmdonesa.com/#website"}, "about": {"@id": "https://rmdonesa.com/#person"}, "breadcrumb": {"@id": "https://rmdonesa.com/builds/multi-wan-failover/#breadcrumb"}},
     {"@type": "BreadcrumbList", "@id": "https://rmdonesa.com/builds/multi-wan-failover/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rmdonesa.com/"}, {"@type": "ListItem", "position": 2, "name": "Builds", "item": "https://rmdonesa.com/builds/"}, {"@type": "ListItem", "position": 3, "name": "Multi-WAN failover", "item": "https://rmdonesa.com/builds/multi-wan-failover/"}]},
-    {"@type": "TechArticle", "@id": "https://rmdonesa.com/builds/multi-wan-failover/#article", "headline": "Zero-idle MikroTik multi-WAN failover", "description": "Build log: a MikroTik rack in General Santos City that detects a failed PLDT fiber line in under 15 seconds, powers on DITO and Converge backup modems over LAN, and keeps them off the rest of the time.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en-PH", "author": {"@id": "https://rmdonesa.com/#person"}, "publisher": {"@id": "https://rmdonesa.com/#studio"}, "mainEntityOfPage": {"@id": "https://rmdonesa.com/builds/multi-wan-failover/#webpage"}, "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg", "about": ["MikroTik RouterOS", "Multi-WAN failover", "Orange Pi", "Tuya Local"], "locationCreated": {"@type": "Place", "name": "General Santos City, Philippines"}}
+    {"@type": "TechArticle", "@id": "https://rmdonesa.com/builds/multi-wan-failover/#article", "headline": "Zero-idle MikroTik multi-WAN failover", "description": "Build log: a MikroTik rack in GenSan detects a failed PLDT fiber line in under 15 s and powers on DITO and Converge backup modems only when needed.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en-PH", "author": {"@id": "https://rmdonesa.com/#person"}, "publisher": {"@id": "https://rmdonesa.com/#studio"}, "mainEntityOfPage": {"@id": "https://rmdonesa.com/builds/multi-wan-failover/#webpage"}, "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg", "about": ["MikroTik RouterOS", "Multi-WAN failover", "Orange Pi", "Tuya Local"], "locationCreated": {"@type": "Place", "name": "General Santos City, Philippines"}}
   ]}
   </script>
   <link rel="stylesheet" href="/assets/portfolio/studio.css">
