@@ -33,6 +33,9 @@ html/redtop/generator/voucherprint/
 html/redtop/viewer/Vouchers.json
 html/redtop/viewer/RefundVouchers.json
 html/api/router_data.json
+html/api/devices.json
+# outside-webroot runtime data (e.g. quote backup log)
+data/
 # media and downloads (kept on the NAS only)
 html/Downloads/
 html/3d-printing/timelapse/

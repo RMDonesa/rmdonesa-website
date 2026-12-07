@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a Quote | Rey Maurice Donesa — GenSan</title>
+  <meta name="description" content="Request a free quote for solar automation, MikroTik networks, offline-first IoT, or custom PETG 3D printing in General Santos City and Region XII.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#090d16">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://rmdonesa.com/quote/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rmdonesa.com/quote/">
+  <meta property="og:title" content="Request a Quote | Rey Maurice Donesa — GenSan">
+  <meta property="og:description" content="Request a free quote for solar automation, MikroTik networks, offline-first IoT, or custom PETG 3D printing in General Santos City and Region XII.">
+  <meta property="og:site_name" content="Rey Maurice Donesa">
+  <meta property="og:locale" content="en_PH">
+  <meta property="og:image" content="https://rmdonesa.com/assets/og/home.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Request a Quote | Rey Maurice Donesa — GenSan">
+  <meta name="twitter:description" content="Request a free quote for solar automation, MikroTik networks, offline-first IoT, or custom PETG 3D printing in General Santos City and Region XII.">
+  <meta name="twitter:image" content="https://rmdonesa.com/assets/og/home.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/portfolio/studio.css">
+  <link rel="stylesheet" href="../assets/portfolio/article.css">
+  <style>
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-top: 1.5rem;
+    }
+    .quote-form { display: grid; gap: 1.15rem; }
+    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .field { display: grid; gap: 0.42rem; }
+    .field label {
+      font-size: 0.88rem; font-weight: 500; color: var(--text);
+    }
+    .field .req { color: var(--accent); margin-left: 0.15rem; }
+    .field .hint { font-size: 0.78rem; color: var(--text-muted); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      font: inherit;
+      font-size: 0.95rem;
+      min-height: 44px;
+      transition: border-color 0.2s ease;
+    }
+    .field textarea { min-height: 128px; resize: vertical; line-height: 1.5; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .hp-field {
+      position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none;
+    }
+    .form-actions {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 0.25rem;
+    }
+    .form-status {
+      display: none;
+      padding: 0.9rem 1.05rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      border: 1px solid var(--border);
+    }
+    .form-status.is-visible { display: block; }
+    .form-status.is-ok {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #dcfce7;
+    }
+    .form-status.is-err {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fee2e2;
+    }
+    .form-status.is-busy {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--text);
+    }
+    .alt-contact {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center;
+    }
+    .alt-contact a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 640px) {
+      .quote-card { padding: 1.35rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-actions .btn { width: 100%; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "@id": "https://rmdonesa.com/quote/#webpage",
+        "url": "https://rmdonesa.com/quote/",
+        "name": "Request a Quote | Rey Maurice Donesa — GenSan",
+        "description": "Request a free quote for solar automation, MikroTik networks, offline-first IoT, or custom PETG 3D printing in General Santos City and Region XII.",
+        "isPartOf": { "@id": "https://rmdonesa.com/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rmdonesa.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Request a Quote", "item": "https://rmdonesa.com/quote/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand" translate="no">RM<span>.DONESA</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/services/" class="hide-xs">Services</a>
+      <a href="/automation/">Automation</a>
+      <a href="/3d-printing/">RM 3D</a>
+      <a href="/builds/" class="hide-xs">Builds</a>
+      <a href="/quote/" class="nav-cta" aria-current="page">Quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrapper">
+  <article class="article">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Request a Quote</span></nav>
+    <header class="article-hero">
+      <div class="article-meta">FREE QUOTE · GENERAL SANTOS CITY &amp; REMOTE</div>
+      <h1>Request a Quote</h1>
+      <p class="lead">Tell me what you want to build, fix, or 3D print. I review every inquiry personally and reply directly via your preferred channel.</p>
+    </header>
+
+    <section class="quote-card" aria-label="Quote request form">
+      <form id="quoteForm" class="quote-form" action="/quote/submit.php" method="post" novalidate>
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="service">Service needed<span class="req" aria-hidden="true">*</span></label>
+            <select id="service" name="service" required>
+              <option value="solar">Solar Automation &amp; Monitoring</option>
+              <option value="mikrotik">MikroTik Network / Hotspot / Failover</option>
+              <option value="iot">Offline-First IoT &amp; Smart Controls</option>
+              <option value="3d-printing">3D Printing &amp; Prototyping (RM 3D)</option>
+              <option value="other">Other / Multiple Services</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="location">Location<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="location" name="location" required maxlength="120" placeholder="e.g., General Santos City, Polomolok, or Remote">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Your name<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" placeholder="Juan Dela Cruz">
+          </div>
+          <div class="field">
+            <label for="phone">Mobile / Phone number<span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="phone" name="phone" required maxlength="40" autocomplete="tel" placeholder="09XX XXX XXXX">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="email">Email <span class="hint">(optional)</span></label>
+            <input type="email" id="email" name="email" maxlength="120" autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="contact_pref">Preferred way to reply</label>
+            <select id="contact_pref" name="contact_pref">
+              <option value="SMS / Call">SMS / Call</option>
+              <option value="Email">Email</option>
+              <option value="Messenger">Facebook Messenger</option>
+              <option value="Viber / WhatsApp">Viber / WhatsApp</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="details">Project details<span class="req" aria-hidden="true">*</span></label>
+          <textarea id="details" name="details" required maxlength="3000" placeholder="Describe your setup, what keeps breaking, or paste an STL / MakerWorld / photo link."></textarea>
+        </div>
+
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGkZp-7qpBgvmLpa" data-action="quote" data-theme="dark"></div>
+
+        <div id="quoteStatus" class="form-status" role="status" aria-live="polite"></div>
+
+        <div class="form-actions">
+          <button type="submit" id="quoteSubmit" class="btn btn-primary">Send Quote Request</button>
+          <span class="hint">No minimum order · Quote-only · On-site in Region XII or remote anywhere</span>
+        </div>
+      </form>
+
+      <div class="alt-contact">
+        <span>Prefer email? <a href="mailto:rmdonesa@gmail.com">rmdonesa@gmail.com</a></span>
+        <span>3D printing photos &amp; updates: <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">RM Digital GSC (Facebook)</a></span>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>&copy; Rey Maurice Donesa · General Santos City, Philippines.</p>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/services/">Services</a>
+      <a href="/automation/">Automation</a>
+      <a href="/builds/">Builds</a>
+      <a href="/3d-printing/">RM 3D</a>
+      <a href="https://github.com/RMDonesa" target="_blank" rel="me noopener">GitHub</a>
+      <a href="/llms.txt">llms.txt</a>
+    </div>
+  </div>
+</footer>
+<script src="/quote/quote.js" defer></script>
+</body>
+</html>

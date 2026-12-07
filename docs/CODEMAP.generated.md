@@ -10,9 +10,9 @@ Feature-level map: `docs/CODEMAP.md`.
 | --- | --- | --- |
 | `index.html` | 35 | Welcome to our server |
 | `html/404.html` | 47 | Page not found | Rey Maurice Donesa |
-| `html/index.php` | 405 | Rey Maurice Donesa | Automation &amp; 3D Printing GenSan |
+| `html/index.php` | 419 | Rey Maurice Donesa | Automation &amp; 3D Printing GenSan |
 | `html/3d-printing/gallery.php` | 35 |  |
-| `html/3d-printing/index.html` | 958 | 3D Printing &amp; Prototyping GenSan | RM 3D |
+| `html/3d-printing/index.html` | 959 | 3D Printing &amp; Prototyping GenSan | RM 3D |
 | `html/3d-printing/viz.css` | 61 |  |
 | `html/3d-printing/js/materials.js` | 93 |  |
 | `html/3d-printing/js/print-hero.js` | 83 |  |
@@ -67,7 +67,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/assets/portfolio/rack-viewer.js` | 236 |  |
 | `html/assets/portfolio/stl-viewer.js` | 140 |  |
 | `html/assets/portfolio/studio.css` | 243 |  |
-| `html/automation/index.html` | 1038 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
+| `html/automation/index.html` | 1036 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
 | `html/automation/stack-modules.css` | 46 |  |
 | `html/automation/viz.css` | 91 |  |
 | `html/automation/walkthrough.css` | 199 |  |
@@ -80,15 +80,18 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/automation/js/walkthrough-rack.js` | 49 |  |
 | `html/automation/js/walkthrough-room.js` | 153 |  |
 | `html/automation/js/walkthrough.js` | 250 |  |
-| `html/builds/index.html` | 110 | Build Logs: Network, Solar &amp; IoT Projects in GenSan | Re |
+| `html/builds/index.html` | 110 | Build Logs: Network, Solar &amp; IoT Projects | Rey Donesa |
 | `html/builds/3d-printed-5u-rack/index.html` | 141 | 3D-Printed 5U Modular Network Rack | GenSan Build Log |
-| `html/builds/dc-ups-network-rack/index.html` | 146 | 24V LiFePO4 Direct-DC UPS for a Network Rack | GenSan Build  |
+| `html/builds/dc-ups-network-rack/index.html` | 146 | 24V LiFePO4 Direct-DC UPS for a Network Rack | Build Log |
 | `html/builds/earthquake-siren-alerts/index.html` | 139 | Earthquake Siren &amp; Voice Alert System | GenSan Build Log |
 | `html/builds/multi-wan-failover/index.html` | 152 | Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log |
-| `html/builds/orange-pi-home-server/index.html` | 152 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan B |
-| `html/builds/petg-enclosures/index.html` | 178 | Custom PETG Enclosures, Rack Trays &amp; Holders for IoT Gea |
-| `html/builds/solar-inverter-cooling-dashboard/index.html` | 151 | Solar Inverter Cooling &amp; Monitoring Dashboard | GenSan B |
+| `html/builds/orange-pi-home-server/index.html` | 152 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan |
+| `html/builds/petg-enclosures/index.html` | 178 | Custom PETG Enclosures &amp; Rack Trays | GenSan Build Log |
+| `html/builds/solar-inverter-cooling-dashboard/index.html` | 151 | Solar Inverter Cooling Dashboard | GenSan Build Log |
 | `html/dns/index.html` | 300 | Network & DNS Cache Reset | RM Portal |
+| `html/quote/index.html` | 251 | Request a Quote | Rey Maurice Donesa — GenSan |
+| `html/quote/quote.js` | 81 |  |
+| `html/quote/submit.php` | 176 |  |
 | `html/redtop/auth-gate.js` | 49 |  |
 | `html/redtop/generator/index.html` | 599 | RM Voucher Generator |
 | `html/redtop/generator/manage_vouchers.php` | 218 |  |
@@ -104,10 +107,10 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/redtop/viewer/refundvoucher.html` | 596 | RM Voucher |
 | `html/redtop/viewer/selectvoucher.html` | 603 | RM Voucher |
 | `html/redtop/viewer/vouchers.php` | 19 |  |
-| `html/services/index.html` | 110 | Services: Solar, MikroTik, IoT Automation &amp; 3D Printing  |
+| `html/services/index.html` | 110 | Services: Solar, MikroTik, IoT &amp; 3D Printing | Rey Dones |
 | `html/services/iot-automation/index.html` | 146 | Offline-First IoT &amp; Home Automation in GenSan | Rey Done |
 | `html/services/mikrotik-network/index.html` | 143 | MikroTik Network Setup &amp; Hotspots in GenSan | Rey Donesa |
-| `html/services/solar-automation/index.html` | 146 | Solar Automation &amp; Monitoring in General Santos City | R |
+| `html/services/solar-automation/index.html` | 146 | Solar Automation &amp; Monitoring in GenSan | Rey Donesa |
 | `lib/env.php` | 27 |  |
 | `lib/voucher_auth.php` | 77 |  |
 | `movies/OthersMain.html` | 25 | RM Anime Stream |
@@ -148,6 +151,14 @@ Feature-level map: `docs/CODEMAP.md`.
 - 99 `copyCode()`
 
 
+## html/quote/submit.php (176 lines)
+
+**Functions**
+
+- 15 `respond()`
+- 22 `clean_str()`
+
+
 ## html/redtop/generator/manage_vouchers.php (218 lines)
 
 **Functions**
@@ -177,7 +188,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/404.html (47 lines)
 
 
-## html/3d-printing/index.html (958 lines)
+## html/3d-printing/index.html (959 lines)
 
 **Landmark comments**
 
@@ -197,13 +208,13 @@ Feature-level map: `docs/CODEMAP.md`.
 - 625 <!-- Local Logistics & Courier Fulfillment Section -->
 - 649 <!-- FAQ Section -->
 - 682 <!-- Contact Callout -->
-- 717 <!-- Modal / Lightbox for Full-Scale Photos -->
+- 718 <!-- Modal / Lightbox for Full-Scale Photos -->
 
 **Modals**
 
-- 718 modal `image-modal`
-- 719 modal `modal-close-btn`
-- 720 modal `modal-img`
+- 719 modal `image-modal`
+- 720 modal `modal-close-btn`
+- 721 modal `modal-img`
 
 
 ## html/RMP/gcash.html (180 lines)
@@ -314,7 +325,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/api/index.html (111 lines)
 
 
-## html/automation/index.html (1038 lines)
+## html/automation/index.html (1036 lines)
 
 **Landmark comments**
 
@@ -374,6 +385,9 @@ Feature-level map: `docs/CODEMAP.md`.
 - 103 <!-- Terminal Command Display -->
 - 112 <!-- Step 2: Browser Memory / Socket Pool Flush -->
 - 130 <!-- Footer -->
+
+
+## html/quote/index.html (251 lines)
 
 
 ## html/redtop/generator/index.html (599 lines)
@@ -645,6 +659,14 @@ Feature-level map: `docs/CODEMAP.md`.
 - 164 `applyScene()`
 - 199 `tick()`
 - 208 `start()`
+
+
+## html/quote/quote.js (81 lines)
+
+**Functions**
+
+- 15 `setStatus()`
+- 20 `resetTurnstile()`
 
 
 ## html/redtop/auth-gate.js (49 lines)
