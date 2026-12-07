@@ -112,3 +112,5 @@
 .stl-stage .stl-reset { position: absolute; right: 0.6rem; bottom: 0.6rem; }
 .stl-stage .stl-load { position: relative; z-index: 1; }
 .part-card .part-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #05080f; }
+.article .photo-shot.is-phone { max-width: 300px; margin-left: auto; margin-right: auto; }
+.article .photo-shot.is-phone figcaption { text-align: center; }
