@@ -99,3 +99,16 @@
   .article .rack-photo { max-width: none; aspect-ratio: 4 / 3.4; }
   .article .rack-photo img { height: 100%; object-fit: cover; }
 }
+
+/* Printed-part cards with a view-only 3D model (stl-viewer.js). */
+.part-grid { display: grid; gap: 1rem; margin: 1.25rem 0 1.5rem; }
+@media (min-width: 720px) { .part-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
+.part-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.part-card h3 { font-size: 1rem; margin: 0.9rem 1rem 0.3rem; color: #fff; }
+.part-card p { font-size: 0.9rem; color: var(--text-muted); margin: 0 1rem 1rem; }
+.stl-stage { position: relative; aspect-ratio: 4 / 3; background: #05080f; display: grid; place-items: center; }
+.stl-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.stl-stage canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.stl-stage .stl-reset { position: absolute; right: 0.6rem; bottom: 0.6rem; }
+.stl-stage .stl-load { position: relative; z-index: 1; }
+.part-card .part-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #05080f; }

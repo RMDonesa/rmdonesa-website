@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom PETG Enclosures, Rack Trays &amp; Holders for IoT Gear | GenSan Build Log</title>
+  <meta name="description" content="Build log: 3D-printed PETG cases for ESP32 and Orange Pi boards, custom rack trays and holders, and a 5U network rack, made in General Santos City for hot, humid rooms.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Rey Maurice Donesa">
+  <meta name="theme-color" content="#090d16">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary">
+  <link rel="canonical" href="https://rmdonesa.com/builds/petg-enclosures/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rmdonesa.com/builds/petg-enclosures/">
+  <meta property="og:title" content="Custom PETG Enclosures, Rack Trays &amp; Holders for IoT Gear | GenSan Build Log">
+  <meta property="og:description" content="Build log: 3D-printed PETG cases for ESP32 and Orange Pi boards, custom rack trays and holders, and a 5U network rack, made in General Santos City for hot, humid rooms.">
+  <meta property="og:site_name" content="Rey Maurice Donesa">
+  <meta property="og:locale" content="en_PH">
+  <meta property="og:image" content="https://rmdonesa.com/assets/og/3d-printing.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Custom PETG Enclosures, Rack Trays &amp; Holders for IoT Gear | GenSan Build Log">
+  <meta name="twitter:description" content="Build log: 3D-printed PETG cases for ESP32 and Orange Pi boards, custom rack trays and holders, and a 5U network rack, made in General Santos City for hot, humid rooms.">
+  <meta name="twitter:image" content="https://rmdonesa.com/assets/og/3d-printing.jpg">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebPage", "@id": "https://rmdonesa.com/builds/petg-enclosures/#webpage", "url": "https://rmdonesa.com/builds/petg-enclosures/", "name": "Custom PETG Enclosures, Rack Trays &amp; Holders for IoT Gear | GenSan Build Log", "description": "Build log: 3D-printed PETG cases for ESP32 and Orange Pi boards, custom rack trays and holders, and a 5U network rack, made in General Santos City for hot, humid rooms.", "inLanguage": "en-PH", "isPartOf": {"@id": "https://rmdonesa.com/#website"}, "about": {"@id": "https://rmdonesa.com/#person"}, "breadcrumb": {"@id": "https://rmdonesa.com/builds/petg-enclosures/#breadcrumb"}},
+    {"@type": "BreadcrumbList", "@id": "https://rmdonesa.com/builds/petg-enclosures/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rmdonesa.com/"}, {"@type": "ListItem", "position": 2, "name": "Builds", "item": "https://rmdonesa.com/builds/"}, {"@type": "ListItem", "position": 3, "name": "PETG enclosures", "item": "https://rmdonesa.com/builds/petg-enclosures/"}]},
+    {"@type": "TechArticle", "@id": "https://rmdonesa.com/builds/petg-enclosures/#article", "headline": "Custom PETG enclosures, rack trays and holders for IoT gear", "description": "Build log: 3D-printed PETG cases for ESP32 and Orange Pi boards, custom rack trays and holders, and a 5U network rack, made in General Santos City for hot, humid rooms.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en-PH", "author": {"@id": "https://rmdonesa.com/#person"}, "publisher": {"@id": "https://rmdonesa.com/#studio"}, "mainEntityOfPage": {"@id": "https://rmdonesa.com/builds/petg-enclosures/#webpage"}, "image": "https://rmdonesa.com/builds/petg-enclosures/img/enclosure-white.jpg", "about": ["3D printing", "PETG", "Electronics enclosures", "ESP32", "Orange Pi", "Network rack"], "locationCreated": {"@type": "Place", "name": "General Santos City, Philippines"}}
+  ]}
+  </script>
+  <link rel="stylesheet" href="/assets/portfolio/studio.css?v=20261207">
+  <link rel="stylesheet" href="/assets/portfolio/motion.css">
+  <link rel="stylesheet" href="/assets/portfolio/article.css?v=20261207b">
+  <link rel="stylesheet" href="/automation/viz.css">
+  <script src="/assets/portfolio/motion.js" defer></script>
+  <script src="/assets/portfolio/stl-viewer.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand" translate="no">RM<span>.DONESA</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/automation/">Automation</a>
+      <a href="/3d-printing/">RM 3D</a>
+      <a href="/builds/" class="hide-xs">Builds</a>
+      <a href="https://www.facebook.com/messages/t/1223528970839245" class="nav-cta" target="_blank" rel="noopener">Message</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrapper">
+<article class="article">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/builds/">Builds</a> <span aria-hidden="true">/</span> <span aria-current="page">PETG enclosures</span></nav>
+  <header class="article-hero">
+    <div class="article-meta">BUILD LOG · RM 3D · PETG · ENCLOSURES</div>
+    <h1>Printed to Fit: PETG Enclosures, Rack Trays and Holders for IoT Gear</h1>
+    <p class="lead">Store-bought cases rarely fit a board with a relay, a DC lead and a sensor cable hanging off it. So I print my own in PETG, here in General Santos City: small cases for ESP32 and Orange Pi boards, custom trays for the rack, holders for odd-shaped devices, and the biggest print so far, a full 5U network rack.</p>
+  </header>
+<div class="prose">
+  <div class="metrics-row">
+    <div class="metric-chip"><div class="metric-val">PETG</div><div class="metric-label">Main material</div></div>
+    <div class="metric-chip"><div class="metric-val">75°C</div><div class="metric-label">Heat resistance</div></div>
+    <div class="metric-chip"><div class="metric-val">5U</div><div class="metric-label">Biggest build</div></div>
+  </div>
+
+  <h2>The problem</h2>
+  <p>Electronics in a GenSan home live in hot cabinets, humid ceilings and dusty corners. Bare boards collect dust and are easy to short. Generic plastic boxes need drilling by hand, and the holes never line up with the ports. PLA, the most common printing plastic, softens in a hot cabinet or a car.</p>
+
+  <h2>Why PETG</h2>
+  <p>PETG is the main material in my workshop. It handles heat up to about 75°C, takes knocks without cracking and holds up to sun, which suits tropical rooms and outdoor boxes. Filament is kept in heated dryers before printing, because damp PETG prints weak and stringy.</p>
+
+  <h2>Small enclosures for ESP32 and Orange Pi boards</h2>
+  <p>Each case is modelled around the actual board, so the ports, buttons and LEDs line up with their openings. The lid screws onto posts in the corners, and side tabs let the box be screwed to a wall or a cabinet panel.</p>
+  <figure class="photo-shot"><img src="img/enclosure-white.jpg" width="960" height="720" loading="lazy" alt="White PETG enclosure with screw posts in each corner, side mounting tabs, and a separate lid with a rectangular port cutout and two round holes"><figcaption>A white PETG enclosure with its lid off: corner screw posts, mounting tabs and cutouts in the lid.</figcaption></figure>
+  <figure class="photo-shot"><img src="img/enclosure-black.jpg" width="960" height="720" loading="lazy" alt="The same enclosure printed in black PETG, lid beside it"><figcaption>The same design in black, for a darker cabinet or rack.</figcaption></figure>
+  <div class="part-grid">
+    <div class="part-card">
+      <img class="part-photo" src="img/case-esp32.jpg" width="960" height="626" loading="lazy" alt="ESP32 development board seated in a grey printed case, with the vented lid beside it">
+      <h3>ESP32 case</h3>
+      <p>A slim case with a vented lid and slots that line up with the USB port and buttons.</p>
+    </div>
+    <div class="part-card">
+      <img class="part-photo" src="img/case-esp8266.jpg" width="835" height="960" loading="lazy" alt="ESP8266 board stacked with an Ethernet module and a power board on a printed mounting plate with screw ears">
+      <h3>ESP8266 mount</h3>
+      <p>A plate that stacks the board with its network and power modules, with ears to screw it to a wall.</p>
+    </div>
+    <div class="part-card">
+      <img class="part-photo" src="img/case-orange-pi-zero3.jpg" width="960" height="785" loading="lazy" alt="Three printed Orange Pi Zero 3 cases: two orange ones with honeycomb fan tops and a clear one with a metal fan grille">
+      <h3>Orange Pi Zero 3 cases</h3>
+      <p>A few versions for different spots, with honeycomb vents and room for a small fan on top.</p>
+    </div>
+  </div>
+
+  <h2>Custom 1U trays for the rack</h2>
+  <p>Not every device is made for a rack. These trays are my own designs for a 10-inch rack, each shaped around the gear it holds. Tap a tray to turn it around in 3D.</p>
+  <div class="part-grid">
+    <div class="part-card">
+      <div class="stl-stage" data-mesh="models/tray-ruijie-es208gc.mesh" data-label="Ruijie ES208GC switch tray"></div>
+      <h3>Ruijie ES208GC switch tray</h3>
+      <p>Holds the managed switch, with two keystone ports beside it to make the most of 1U.</p>
+    </div>
+    <div class="part-card">
+      <div class="stl-stage" data-mesh="models/tray-mikrotik-hex.mesh" data-label="Bare MikroTik hEX tray"></div>
+      <h3>Bare MikroTik hEX tray</h3>
+      <p>Fits the hEX board without its case for better cooling, with room behind it for other devices and wiring.</p>
+    </div>
+    <div class="part-card">
+      <div class="stl-stage" data-mesh="models/tray-terminal-block.mesh" data-label="Terminal block tray"></div>
+      <h3>Terminal block tray</h3>
+      <p>The power and relay I/O tray in most of my racks, with four keystone ports for RJ45 inputs.</p>
+    </div>
+  </div>
+  <p class="quote-hint">3D models are for viewing only.</p>
+
+  <h2>Holders, brackets and small fixes</h2>
+  <p>The rest are one-offs: holders that keep a device upright, brackets that fix a part to a wall or a frame, and trays that organise cables and small parts. Each one starts with measurements of the real object, so it fits on the first or second print.</p>
+  <figure class="photo-shot"><img src="img/mount-mikrotik-hex.jpg" width="960" height="647" loading="lazy" alt="MikroTik hEX router held in a black printed rack mount, with patch cables plugged in"><figcaption>A printed rack mount for a MikroTik hEX, with its enclosure included.</figcaption></figure>
+
+  <h2>The biggest one: a 5U network rack</h2>
+  <p>The largest print so far is a 5U modular rack, printed from the open Lab Rax design. It holds the router, a managed switch, the Orange Pi, relays and DC power, with front plates that can be swapped one at a time. It has its own build log with an interactive 3D model.</p>
+  <figure class="photo-shot"><img src="/assets/portfolio/rack-5u.jpg" width="786" height="1000" loading="lazy" alt="Black 3D-printed 5U rack with modular faceplates, RJ45 and USB ports and DC leads"><figcaption>The printed 5U rack. <a href="/builds/3d-printed-5u-rack/">Read the rack build log</a>.</figcaption></figure>
+
+  <h2>How a custom piece gets made</h2>
+  <ul>
+    <li><strong>Measure.</strong> Board size, port positions, screw holes and cable exits, from the real device.</li>
+    <li><strong>Model.</strong> The part is drawn in CAD with clearance around the board and room for the cables.</li>
+    <li><strong>Test fit.</strong> A first print checks that everything lines up. Small fixes go into the model, not onto the part with a knife.</li>
+    <li><strong>Final print.</strong> The finished piece is printed in dried PETG on a CoreXY printer.</li>
+  </ul>
+
+  <h2>Where this fits</h2>
+  <p>Anyone with a board, sensor or small device that needs a proper home: makers, small shops, ISPs and PisoWiFi owners with gear in a cabinet, and anyone fitting electronics into a rack. Send a photo and the measurements, or the STL, STEP or 3MF file if you already have one. See <a href="/3d-printing/">RM 3D printing</a>.</p>
+  <h2>Related</h2>
+  <div class="related">
+    <a href="/3d-printing/"><span class="r-title">RM 3D printing and prototyping</span><span class="r-sub">PETG, PLA and TPU prints, enclosures and short batch runs in GenSan.</span></a>
+    <a href="/builds/3d-printed-5u-rack/"><span class="r-title">3D-printed 5U modular network rack</span><span class="r-sub">Router, switch, Orange Pi, relays and DC power in one printed PETG frame.</span></a>
+    <a href="/builds/orange-pi-home-server/"><span class="r-title">Orange Pi home server: four jobs on one board</span><span class="r-sub">The board inside one of these cases: dashboard, internet watchdog, NAS guard, printer auto-off.</span></a>
+  </div>
+</div>
+
+  <section class="contact-card">
+    <h2>Want something like this?</h2>
+    <p>Send a photo of your setup and what keeps breaking. Quote-only, on-site in GenSan and nearby, remote anywhere.</p>
+    <div class="contact-links">
+      <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-primary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.38 2.88.38 5.52 0 10-4.14 10-9.26S17.52 2 12 2zm1.04 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg> Message on Messenger</a>
+      <a href="https://www.facebook.com/RMDigitalGSC/" class="btn btn-outline" target="_blank" rel="noopener">RM Digital GSC (Facebook)</a>
+    </div>
+    <p class="quote-hint">Quote-only · On-site in GenSan, Polomolok and Koronadal · Remote anywhere</p>
+  </section>
+</article>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 Rey Maurice Donesa · General Santos City, Philippines. Self-hosted on local hardware.</p>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/automation/">Automation</a>
+      <a href="/builds/">Builds</a>
+      <a href="/3d-printing/">RM 3D</a>
+      <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">Facebook</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/RMDonesa" target="_blank" rel="me noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
