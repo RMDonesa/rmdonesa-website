@@ -58,13 +58,14 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/api/index.html` | 111 | Tuya Device Control |
 | `html/api/panel.php` | 736 | RM Remote |
 | `html/api/wifi_codes.php` | 111 | RM Wifi Codes |
-| `html/assets/portfolio/article.css` | 102 |  |
+| `html/assets/portfolio/article.css` | 117 |  |
 | `html/assets/portfolio/motion.css` | 162 |  |
 | `html/assets/portfolio/motion.js` | 113 |  |
 | `html/assets/portfolio/rack-3d-internals.js` | 172 |  |
 | `html/assets/portfolio/rack-3d-parts.js` | 316 |  |
 | `html/assets/portfolio/rack-3d.js` | 372 |  |
 | `html/assets/portfolio/rack-viewer.js` | 236 |  |
+| `html/assets/portfolio/stl-viewer.js` | 140 |  |
 | `html/assets/portfolio/studio.css` | 243 |  |
 | `html/automation/index.html` | 1038 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
 | `html/automation/stack-modules.css` | 46 |  |
@@ -80,12 +81,12 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/automation/js/walkthrough-room.js` | 153 |  |
 | `html/automation/js/walkthrough.js` | 250 |  |
 | `html/builds/index.html` | 110 | Build Logs: Network, Solar &amp; IoT Projects in GenSan | Re |
-| `html/builds/3d-printed-5u-rack/index.html` | 140 | 3D-Printed 5U Modular Network Rack | GenSan Build Log |
+| `html/builds/3d-printed-5u-rack/index.html` | 141 | 3D-Printed 5U Modular Network Rack | GenSan Build Log |
 | `html/builds/dc-ups-network-rack/index.html` | 146 | 24V LiFePO4 Direct-DC UPS for a Network Rack | GenSan Build  |
 | `html/builds/earthquake-siren-alerts/index.html` | 139 | Earthquake Siren &amp; Voice Alert System | GenSan Build Log |
 | `html/builds/multi-wan-failover/index.html` | 152 | Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log |
-| `html/builds/orange-pi-home-server/index.html` | 149 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan B |
-| `html/builds/petg-enclosures/index.html` | 144 | Custom PETG Enclosures, Rack Trays &amp; Holders for IoT Gea |
+| `html/builds/orange-pi-home-server/index.html` | 152 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan B |
+| `html/builds/petg-enclosures/index.html` | 178 | Custom PETG Enclosures, Rack Trays &amp; Holders for IoT Gea |
 | `html/builds/solar-inverter-cooling-dashboard/index.html` | 151 | Solar Inverter Cooling &amp; Monitoring Dashboard | GenSan B |
 | `html/dns/index.html` | 300 | Network & DNS Cache Reset | RM Portal |
 | `html/redtop/auth-gate.js` | 49 |  |
@@ -103,6 +104,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/redtop/viewer/refundvoucher.html` | 596 | RM Voucher |
 | `html/redtop/viewer/selectvoucher.html` | 603 | RM Voucher |
 | `html/redtop/viewer/vouchers.php` | 19 |  |
+| `html/services/index.html` | 110 | Services: Solar, MikroTik, IoT Automation &amp; 3D Printing  |
 | `html/services/iot-automation/index.html` | 146 | Offline-First IoT &amp; Home Automation in GenSan | Rey Done |
 | `html/services/mikrotik-network/index.html` | 143 | MikroTik Network Setup &amp; Hotspots in GenSan | Rey Donesa |
 | `html/services/solar-automation/index.html` | 146 | Solar Automation &amp; Monitoring in General Santos City | R |
@@ -339,7 +341,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/builds/index.html (110 lines)
 
 
-## html/builds/3d-printed-5u-rack/index.html (140 lines)
+## html/builds/3d-printed-5u-rack/index.html (141 lines)
 
 
 ## html/builds/dc-ups-network-rack/index.html (146 lines)
@@ -351,10 +353,10 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/builds/multi-wan-failover/index.html (152 lines)
 
 
-## html/builds/orange-pi-home-server/index.html (149 lines)
+## html/builds/orange-pi-home-server/index.html (152 lines)
 
 
-## html/builds/petg-enclosures/index.html (144 lines)
+## html/builds/petg-enclosures/index.html (178 lines)
 
 
 ## html/builds/solar-inverter-cooling-dashboard/index.html (151 lines)
@@ -427,6 +429,9 @@ Feature-level map: `docs/CODEMAP.md`.
 - 259 modal `voucherModal`
 - 279 modal `manualDeleteModal`
 - 290 modal `guestModal`
+
+
+## html/services/index.html (110 lines)
 
 
 ## html/services/iot-automation/index.html (146 lines)
@@ -541,6 +546,20 @@ Feature-level map: `docs/CODEMAP.md`.
 - 121 `pickPart()`
 - 177 `tick()`
 - 190 `start()`
+
+
+## html/assets/portfolio/stl-viewer.js (140 lines)
+
+**Functions**
+
+- 25 `parseMesh()`
+- 37 `mount()`
+- 93 `resize()`
+- 100 `frame()`
+- 111 `kick()`
+- 112 `rotate()`
+- 113 `zoomBy()`
+- 121 `end()`
 
 
 ## html/automation/js/dc-ups.js (118 lines)
