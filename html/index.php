@@ -263,8 +263,8 @@ $year = date("Y");
         <a href="/services/" class="hide-xs">Services</a>
         <a href="/automation/">Automation</a>
         <a href="/3d-printing/">RM 3D</a>
-        <a href="https://www.facebook.com/RMDigitalGSC/" class="hide-xs" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://www.facebook.com/messages/t/1223528970839245" class="nav-cta" target="_blank" rel="noopener">Message</a>
+        <a href="/builds/" class="hide-xs">Builds</a>
+        <a href="/quote/" class="nav-cta">Request a Quote</a>
       </nav>
     </div>
   </header>
@@ -278,9 +278,9 @@ $year = date("Y");
             Built and bench-tested on live hardware by <strong>Rey</strong>, a Licensed Electronics Engineer (ECE). I set up MikroTik networks, zero-drop failover and solar monitoring, and I print tough PETG parts on a CoreXY printer for boarding houses, cafes, solar setups and homes around GenSan.
           </p>
           <div class="cta-row">
-            <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-primary" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.38 2.88.38 5.52 0 10-4.14 10-9.26S17.52 2 12 2zm1.04 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg>
-              Message on Messenger
+            <a href="/quote/" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Request a Quote
             </a>
             <a href="mailto:rmdonesa@gmail.com" class="btn btn-outline">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -380,15 +380,15 @@ $year = date("Y");
         <div class="contact-panel">
           <div class="contact-copy">
             <h2>Ready for a Quote or Site Look in GenSan?</h2>
-            <p>Send a photo of your rack or broken part, your router setup, or an STL link. Quotes are free, and I usually reply fast on Messenger or email.</p>
+            <p>Send details of your rack, router setup, solar system, or an STL link. Quotes are free and I reply directly via your preferred channel.</p>
           </div>
           <div class="contact-actions">
-            <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-primary" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.38 2.88.38 5.52 0 10-4.14 10-9.26S17.52 2 12 2zm1.04 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg>
-              Message on Messenger
+            <a href="/quote/" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Request a Quote
             </a>
-            <a href="https://www.facebook.com/RMDigitalGSC/" class="btn btn-outline" target="_blank" rel="noopener">
-              RM Digital GSC
+            <a href="mailto:rmdonesa@gmail.com" class="btn btn-outline">
+              rmdonesa@gmail.com
             </a>
           </div>
         </div>
@@ -407,6 +407,7 @@ $year = date("Y");
         <a href="/services/iot-automation/">IoT</a>
         <a href="/builds/">Builds</a>
         <a href="/3d-printing/">RM 3D</a>
+        <a href="/quote/">Quote</a>
         <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">Facebook</a>
         <a href="https://github.com/RMDonesa" target="_blank" rel="me noopener">GitHub</a>
         <a href="/llms.txt">llms.txt</a>

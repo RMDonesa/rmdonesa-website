@@ -7,6 +7,7 @@
 - [Network, IoT & Solar Automation](https://rmdonesa.com/automation/): MikroTik engineering, zero-idle failover, solar telemetry dashboards, offline-first relays, the 3D-printed 5U rack walkthrough, and FAQ.
 - [RM 3D Printing & Prototyping](https://rmdonesa.com/3d-printing/): Materials (PETG, PLA, TPU), CoreXY production hardware, enclosures, batch runs, delivery options in GenSan, and FAQ.
 - [Services overview](https://rmdonesa.com/services/): All four services (solar, MikroTik, IoT, 3D printing), who they are for and how quotes work.
+- [Request a Quote](https://rmdonesa.com/quote/): Direct quote request form for solar automation, MikroTik networks, IoT, and 3D printing.
 - [Solar Automation & Monitoring, General Santos City](https://rmdonesa.com/services/solar-automation/): Inverter and battery dashboards, automatic inverter cooling, battery-aware rules, direct-DC backup. FAQ.
 - [MikroTik Network Setup, GenSan](https://rmdonesa.com/services/mikrotik-network/): Multi-WAN failover, CAKE/FQ-CoDel bufferbloat fixes, JuanFi and voucher hotspots, WireGuard, router dashboards. FAQ.
 - [Offline-First IoT & Smart Automation, General Santos City](https://rmdonesa.com/services/iot-automation/): Local Tuya relays, ESP32 and Orange Pi controllers, CCTV-linked controls, gate strikes, irrigation, sirens. FAQ.
@@ -28,8 +29,9 @@
 - Coverage / Service Area: On-site physical network deployments and hardware integrations in General Santos City, Polomolok, Koronadal, and Region XII (boarding houses, cafes, solar setups, and homes); remote engineering and consulting worldwide.
 - Developer Handle: RMDonesa (formerly rmdonesa / RMBDon)
 - Community Handle: R_M_Don
-- Facebook Page: https://www.facebook.com/RMDigitalGSC/ (RM Digital GSC)
-- Facebook Messenger (Quotes & Inquiries): https://www.facebook.com/messages/t/1223528970839245
+- Quote Form (Primary): https://rmdonesa.com/quote/
+- Facebook Page (3D Printing & Updates): https://www.facebook.com/RMDigitalGSC/ (RM Digital GSC)
+- Facebook Messenger (3D Printing Inquiries): https://www.facebook.com/messages/t/1223528970839245
 - Email: rmdonesa@gmail.com
 - Pricing Model: Quote-only (no minimum order on 3D prints)
 - Studio Hub: https://rmdonesa.com/
