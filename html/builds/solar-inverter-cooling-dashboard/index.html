@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar Inverter Cooling &amp; Monitoring Dashboard | GenSan Build Log</title>
+  <meta name="description" content="Build log: a self-hosted dashboard in General Santos City that reads a GoodWe solar inverter and LiFePO4 battery, and switches on cooling fans over LAN. Peak inverter core temperature dropped 15°C.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Rey Maurice Donesa">
+  <meta name="theme-color" content="#090d16">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary">
+  <link rel="canonical" href="https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/">
+  <meta property="og:title" content="Solar Inverter Cooling &amp; Monitoring Dashboard | GenSan Build Log">
+  <meta property="og:description" content="Build log: a self-hosted dashboard in General Santos City that reads a GoodWe solar inverter and LiFePO4 battery, and switches on cooling fans over LAN. Peak inverter core temperature dropped 15°C.">
+  <meta property="og:site_name" content="Rey Maurice Donesa">
+  <meta property="og:locale" content="en_PH">
+  <meta property="og:image" content="https://rmdonesa.com/assets/og/automation.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Solar Inverter Cooling &amp; Monitoring Dashboard | GenSan Build Log">
+  <meta name="twitter:description" content="Build log: a self-hosted dashboard in General Santos City that reads a GoodWe solar inverter and LiFePO4 battery, and switches on cooling fans over LAN. Peak inverter core temperature dropped 15°C.">
+  <meta name="twitter:image" content="https://rmdonesa.com/assets/og/automation.jpg">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebPage", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#webpage", "url": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/", "name": "Solar Inverter Cooling & Monitoring Dashboard | GenSan Build Log", "description": "Build log: a self-hosted dashboard in General Santos City that reads a GoodWe solar inverter and LiFePO4 battery, and switches on cooling fans over LAN. Peak inverter core temperature dropped 15°C.", "inLanguage": "en-PH", "isPartOf": {"@id": "https://rmdonesa.com/#website"}, "about": {"@id": "https://rmdonesa.com/#person"}, "breadcrumb": {"@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#breadcrumb"}},
+    {"@type": "BreadcrumbList", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rmdonesa.com/"}, {"@type": "ListItem", "position": 2, "name": "Builds", "item": "https://rmdonesa.com/builds/"}, {"@type": "ListItem", "position": 3, "name": "Solar cooling dashboard", "item": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/"}]},
+    {"@type": "TechArticle", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#article", "headline": "Self-hosted solar dashboard with automatic inverter cooling", "description": "Build log: a self-hosted dashboard in General Santos City that reads a GoodWe solar inverter and LiFePO4 battery, and switches on cooling fans over LAN. Peak inverter core temperature dropped 15°C.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en-PH", "author": {"@id": "https://rmdonesa.com/#person"}, "publisher": {"@id": "https://rmdonesa.com/#studio"}, "mainEntityOfPage": {"@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#webpage"}, "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg", "about": ["Solar inverter monitoring", "GoodWe", "Orange Pi", "Home automation"], "locationCreated": {"@type": "Place", "name": "General Santos City, Philippines"}}
+  ]}
+  </script>
+  <link rel="stylesheet" href="/assets/portfolio/studio.css">
+  <link rel="stylesheet" href="/assets/portfolio/motion.css">
+  <link rel="stylesheet" href="/assets/portfolio/article.css">
+  <link rel="stylesheet" href="/automation/viz.css">
+  <script src="/assets/portfolio/motion.js" defer></script>
+  <script src="/automation/js/thermal.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand" translate="no">RM<span>.DONESA</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/automation/">Automation</a>
+      <a href="/3d-printing/">RM 3D</a>
+      <a href="/builds/" class="hide-xs">Builds</a>
+      <a href="https://www.facebook.com/messages/t/1223528970839245" class="nav-cta" target="_blank" rel="noopener">Message</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrapper">
+<article class="article">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/builds/">Builds</a> <span aria-hidden="true">/</span> <span aria-current="page">Solar cooling dashboard</span></nav>
+  <header class="article-hero">
+    <div class="article-meta">BUILD LOG · SOLAR · DASHBOARD · GOODWE</div>
+    <h1>A Self-Hosted Solar Dashboard That Cools the Inverter on Its Own</h1>
+    <p class="lead">One local panel for a GoodWe hybrid inverter and LiFePO4 battery, running on an Orange Pi in General Santos City. It switches on cooling fans when the inverter runs hot, and peak core temperature dropped by 15°C.</p>
+  </header>
+<div class="prose">
+  <div class="metrics-row">
+    <div class="metric-chip"><div class="metric-val">&minus;15&deg;C</div><div class="metric-label">Peak core temp</div></div>
+    <div class="metric-chip"><div class="metric-val">300 s</div><div class="metric-label">Telemetry interval</div></div>
+    <div class="metric-chip"><div class="metric-val">0 cloud lag</div><div class="metric-label">LAN fan triggers</div></div>
+  </div>
+
+  <h2>The problem</h2>
+  <p>I had three apps to check one solar system, and none of them could do anything about what they showed. Around midday, under full load, the inverter's core temperature climbed and nothing reacted until someone noticed. Solar inverters and server gear are expensive to replace, and heat shortens their life.</p>
+
+  <h2>What I built</h2>
+  <p>A single self-hosted control panel running on an Orange Pi Zero 3. It reads the inverter and the battery, shows everything on one screen, and acts on its own: it switches on external cooling fans when the inverter runs hot, and escalates alerts if the temperature keeps rising.</p>
+
+  <h2>How it works</h2>
+  <h3>Telemetry</h3>
+  <ul>
+    <li>A background thread reads the GoodWe inverter every 300 seconds: PV1 and PV2 string voltages, battery charge and discharge rates, state of health and core temperatures.</li>
+    <li>From those readings it estimates time until the battery reaches a 21% safety reserve, and time to full charge.</li>
+    <li>Chart.js draws 24-hour history curves on the dashboard.</li>
+  </ul>
+  <h3>Automatic cooling with hysteresis</h3>
+  <ul>
+    <li>At 50°C or higher, the panel switches a Tuya smart plug over the LAN to start external cooling fans.</li>
+    <li>The fans hold for at least 10 minutes and stop only once the inverter is back at 40°C or lower.</li>
+    <li>The gap between 50°C and 40°C, plus the minimum run time, stops the fans from flicking on and off every few seconds around one threshold.</li>
+  </ul>
+  <h3>Two-tier alerts</h3>
+  <ul>
+    <li><strong>Warning</strong> at 55°C for the inverter and 45°C for the battery management system (BMS).</li>
+    <li><strong>Critical</strong> at 65°C and 52°C: sirens plus a priority Pushover notification.</li>
+    <li>The Orange Pi watches its own CPU temperature too, and runs a dedicated fan through relay 7.</li>
+  </ul>
+
+  <h2>Results</h2>
+  <ul>
+    <li>Peak inverter core temperature dropped by 15°C.</li>
+    <li>No cloud lag on fan triggers: the command goes straight over the LAN.</li>
+    <li>One screen instead of three apps, and alerts that escalate on their own.</li>
+  </ul>
+
+  <h2>Try the simulation</h2>
+  <p>Switch the fan logic off and on to compare the inverter temperature over one sunny day.</p>
+  <div class="viz" id="thermal-viz"></div>
+
+  <h2>Where this fits</h2>
+  <p>Any home or small business with a hybrid solar setup, especially where the inverter sits in a hot room or a closed cabinet. The code is public at <a href="https://github.com/RMDonesa/rm-opi-control-panel" target="_blank" rel="noopener">rm-opi-control-panel</a>. See the <a href="/services/solar-automation/">solar automation service</a>.</p>
+  <h2>Related</h2>
+  <div class="related">
+    <a href="/services/solar-automation/"><span class="r-title">Service: Solar automation and monitoring</span><span class="r-sub">Inverter and battery dashboards, automatic cooling, DC backup.</span></a>
+    <a href="/builds/dc-ups-network-rack/"><span class="r-title">Direct-DC LiFePO4 backup for a network rack</span><span class="r-sub">Ideal diodes, a 24 V bus and ESP32 battery telemetry: no reboots during brownouts.</span></a>
+    <a href="/builds/multi-wan-failover/"><span class="r-title">Zero-idle multi-WAN failover</span><span class="r-sub">MikroTik Netwatch, an Orange Pi and a backup modem that stays off until the fiber drops.</span></a>
+  </div>
+</div>
+
+  <section class="contact-card">
+    <h2>Want something like this?</h2>
+    <p>Send a photo of your setup and what keeps breaking. Quote-only, on-site in GenSan and nearby, remote anywhere.</p>
+    <div class="contact-links">
+      <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-primary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.38 2.88.38 5.52 0 10-4.14 10-9.26S17.52 2 12 2zm1.04 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg> Message on Messenger</a>
+      <a href="https://www.facebook.com/RMDigitalGSC/" class="btn btn-outline" target="_blank" rel="noopener">RM Digital GSC (Facebook)</a>
+    </div>
+    <p class="quote-hint">Quote-only · On-site in GenSan, Polomolok and Koronadal · Remote anywhere</p>
+  </section>
+</article>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 Rey Maurice Donesa · General Santos City, Philippines. Self-hosted on local hardware.</p>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/automation/">Automation</a>
+      <a href="/builds/">Builds</a>
+      <a href="/3d-printing/">RM 3D</a>
+      <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">Facebook</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/RMDonesa" target="_blank" rel="me noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
