@@ -1,33 +1,35 @@
 # HANDOFF
 
-- **Date:** 2026-12-06
-- **Current branch:** `feat/automation-walkthrough` (from `main` @ `22c6540`, no code changes yet)
-- **Last AI used:** Antigravity, Claude Sonnet 5.5 (Medium)
+- **Date:** 2026-12-07
+- **Current branch:** `chore/handoff-rack` (from `main` @ `30b6821`; only this file changed)
+- **Last AI used:** Claude Code desktop, Claude Sonnet 5.5
 
 ## Completed & verified
-- PR #9 (`feat/studio-portfolio-upgrade`) merged to `main` and deployed to the NAS with `/deploy-site` (NAS HEAD `22c6540`). Verified with curl and `playwright-cli --browser msedge` at 390px and 1440px:
-  - `/`, `/automation/`, `/3d-printing/` return 200, with no overflow, Messenger and Email links present, 6 timelapses rendered.
-  - Lazy 3D rack loads on desktop only.
-  - Only console error on `/` and `/automation/` is the blocked Cloudflare Insights beacon (local network).
-- Copied reference photos from NAS `/mnt/cache_drive/pics` to the session scratch folder (rack photos, MikroTik hEX, Orange Pi Zero 3, relay board, R-TECH M-3AU, 12V 5A PSU). User confirmed all may be posted on the page.
+- PR #19 merged + deployed (NAS HEAD `30b6821`): `/builds/3d-printed-5u-rack/` (reuses `rack-viewer.js`), linked from `/builds/`, `/automation/`, sitemap, llms.txt, code map.
+  - playwright-cli msedge 390 and 1440: no overflow; 3D drag/Explode/Reset OK; 0 Three.js requests at 390 and reduced motion; links 200; JSON-LD and sitemap parse.
+  - Live: pages 200, protected files 404, no new nginx errors. Only console error is the blocked Cloudflare Insights beacon (local network).
+- IndexNow accepted (HTTP 200) for the new page, `/builds/`, `/automation/`.
 
 ## Files modified
-- None on this branch yet (only HANDOFF.md).
+- None on this branch except HANDOFF.md (site work is on `main`). `chore/handoff-seo` is superseded.
 
 ## Not verified / risks
-- Live `/3d-printing/gallery/` and `/3d-printing/timelapse/` return 404 through Cloudflare/NPM but 200 at origin (`127.0.0.1:8085` with Host header). Likely an NPM or Cloudflare rule. Not touched; user to decide.
-- `studio.css` cache is 4h, so returning visitors may see old styles.
-- Photos from Shopee and Reddit carry third-party branding. Crop or recreate them before publishing.
+- User to proofread the rack, other build-log and service-page wording.
+- Rack model draws 10 terminals but labels/page say "12-Way" (`rack-3d.js` ~line 303). Confirm the real count.
+- `/builds/` intro says every log runs 24/7 with numbers; unconfirmed for the rack. No print time, filament or dimensions given.
+- Desktop shows only the 3D model, never the real rack photo. Viewer has no keyboard rotate or spin pause. Header was 1px wider than 375px (not rechecked).
+
+## Open items
+- User: Search Console: resubmit sitemap, request indexing for `/services/*` and `/builds/*`.
+- GitHub: "Maintained by ... rmdonesa.com" footer in repo READMEs; new public repos only if the user wants them.
+- Build logs still unwritten: Orange Pi self-hosted stack, PETG enclosures.
+- Impeccable setup findings (`/impeccable doctor`): not run.
 
 ## Current bug / blocker
-- Gallery 404 at the public edge (see above).
+- `/3d-printing/gallery/` and `/timelapse/` were 404 at the public edge but 200 at origin (not rechecked).
 
 ## Exact next step
-- Build the scroll-driven 3D walkthrough on `/automation/`, all pieces at once:
-  - **Scene:** door, then corner room with the wall rack (MikroTik, switch, Orange Pi, mini PC, relay and PSU boards), then person holding a phone.
-  - **Dashboard:** phone screen opens a tabbed dashboard with Solar default, plus Network, relay controls and DC/UPS, reusing the 4 SVG simulators.
-  - **Fallback:** static photo story at 390px and with reduced motion.
-  - **Reuse and limits:** reuse `html/assets/portfolio/rack-3d*.js` and `rack-viewer.js`, keep new files under 250 lines, mount at `#hardware` (line ~641 of `html/automation/index.html`).
+- Re-check those two URLs with curl, public vs origin (`127.0.0.1:8085` with Host header on the NAS); ask before changing NPM or Cloudflare.
 
 ## Suggested model for next step
-- Strongest available (Opus 5.5 or top Gemini) for the 3D scene, then Sonnet 5.5 for UI polish.
+- Opus 5.5 (edge/proxy debugging).
