@@ -62,8 +62,17 @@ $year = date("Y");
         "alternateName": ["RMDonesa", "R_M_Don"],
         "url": "https://rmdonesa.com/",
         "email": "rmdonesa@gmail.com",
-        "jobTitle": "Systems, Network & Automation Specialist",
-        "knowsAbout": ["Systems Engineering", "MikroTik Networking", "IoT Automation", "Solar Automation", "Self-Hosted Infrastructure", "3D Printing Prototyping"],
+        "jobTitle": "Licensed Electronics Engineer (ECE), Systems & Automation Specialist",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Licensed Electronics Engineer (ECE)",
+          "credentialCategory": "Professional License",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Professional Regulation Commission (PRC), Philippines"
+          }
+        },
+        "knowsAbout": ["Electronics Engineering", "Systems Engineering", "MikroTik Networking", "IoT Automation", "Solar Automation", "Self-Hosted Infrastructure", "3D Printing Prototyping"],
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "General Santos City",
@@ -176,6 +185,8 @@ $year = date("Y");
     .hero-media:hover img { transform: scale(1.025); }
 
     .workshops { padding: 4.5rem 0; margin-bottom: 0; border-bottom: 1px solid var(--border); }
+    .workshops .section-head p a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .workshops .section-head p a:hover { color: #fff; }
     .studio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 
     .studio-card {
@@ -249,6 +260,7 @@ $year = date("Y");
     <div class="wrap nav-inner">
       <a href="/" class="brand" translate="no">RM<span>.DONESA</span></a>
       <nav class="nav-links" aria-label="Primary">
+        <a href="/services/" class="hide-xs">Services</a>
         <a href="/automation/">Automation</a>
         <a href="/3d-printing/">RM 3D</a>
         <a href="https://www.facebook.com/RMDigitalGSC/" class="hide-xs" target="_blank" rel="noopener">Facebook</a>
@@ -263,7 +275,7 @@ $year = date("Y");
         <div>
           <h1>Network, IoT &amp; Solar Automation. Custom 3D Printing in General Santos City.</h1>
           <p class="hero-lead">
-            Built and bench-tested on live hardware by <strong>Rey</strong>. I set up MikroTik networks, zero-drop failover and solar monitoring, and I print tough PETG parts on a CoreXY printer for boarding houses, cafes, solar setups and homes around GenSan.
+            Built and bench-tested on live hardware by <strong>Rey</strong>, a Licensed Electronics Engineer (ECE). I set up MikroTik networks, zero-drop failover and solar monitoring, and I print tough PETG parts on a CoreXY printer for boarding houses, cafes, solar setups and homes around GenSan.
           </p>
           <div class="cta-row">
             <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-primary" target="_blank" rel="noopener">
@@ -298,7 +310,7 @@ $year = date("Y");
       <div class="wrap">
         <div class="section-head">
           <h2>Two Workshops, One Engineering Bench</h2>
-          <p>Choose the service you need. Both come out of the same workshop in General Santos, so the automation hardware and the 3D-printed PETG enclosures are designed together.</p>
+          <p>Choose the service you need, or <a href="/services/">view all services</a>. Both come out of the same workshop in General Santos, so the automation hardware and the 3D-printed PETG enclosures are designed together.</p>
         </div>
 
         <div class="studio-grid">
@@ -388,6 +400,7 @@ $year = date("Y");
     <div class="wrap footer-inner">
       <p>&copy; <?php echo $year; ?> Rey Maurice Donesa · General Santos City, Philippines. Self-hosted on local hardware.</p>
       <div class="footer-links">
+        <a href="/services/">Services</a>
         <a href="/automation/">Automation</a>
         <a href="/services/mikrotik-network/">MikroTik</a>
         <a href="/services/solar-automation/">Solar</a>
