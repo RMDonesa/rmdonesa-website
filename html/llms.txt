@@ -1,6 +1,6 @@
 # Rey Maurice Donesa
 
-> Systems, Network, IoT & Solar Automation Specialist and Additive Manufacturing Workshop (RM 3D). Focused on tailored MikroTik network engineering, custom web dashboards, modular IoT hardware integrations (ESP32/ESP8266, Orange Pi, GPIO relays), offline-first local protocols, high-availability network failovers, solar inverter cooling/telemetry, and rapid 3D prototyping (PETG/CoreXY) based in General Santos City, South Cotabato, Philippines.
+> Licensed Electronics Engineer (ECE), Systems, Network, IoT & Solar Automation Specialist and Additive Manufacturing Workshop (RM 3D). Focused on tailored MikroTik network engineering, custom web dashboards, modular IoT hardware integrations (ESP32/ESP8266, Orange Pi, GPIO relays), offline-first local protocols, high-availability network failovers, solar inverter cooling/telemetry, and rapid 3D prototyping (PETG/CoreXY) based in General Santos City, South Cotabato, Philippines.
 
 ## Pages
 - [Studio home](https://rmdonesa.com/): Overview of the automation studio and RM 3D workshop, contact links.
@@ -23,6 +23,7 @@
 
 ## Identity, Geographic Base & Verified Links
 - Primary Name: Rey Maurice Donesa (Rey Donesa)
+- Credential: Licensed Electronics Engineer (ECE), Philippines
 - Operational Base: General Santos City (GenSan), South Cotabato, SOCCSKSARGEN (Region XII), Philippines
 - Coverage / Service Area: On-site physical network deployments and hardware integrations in General Santos City, Polomolok, Koronadal, and Region XII (boarding houses, cafes, solar setups, and homes); remote engineering and consulting worldwide.
 - Developer Handle: RMDonesa (formerly rmdonesa / RMBDon)
