@@ -86,3 +86,16 @@
 @media (max-width: 560px) {
   .metrics-row, .fit-list { grid-template-columns: 1fr; }
 }
+
+/* 5U rack build log: full photo on phones and reduced motion; fixed stage when rack-viewer.js runs. */
+.article .rack-photo {
+  max-width: 560px; margin: 1.25rem auto 1.5rem; overflow: hidden;
+  border: 1px solid var(--border); border-radius: 8px; background: #05080f;
+}
+.article .rack-photo img { display: block; width: 100%; height: auto; }
+.rack-hint { display: none; font-size: 0.88rem; color: var(--text-muted); }
+.rack-photo.is-3d + .rack-hint { display: block; }
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .article .rack-photo { max-width: none; aspect-ratio: 4 / 3.4; }
+  .article .rack-photo img { height: 100%; object-fit: cover; }
+}
