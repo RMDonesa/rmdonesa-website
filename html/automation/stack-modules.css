@@ -1,0 +1,45 @@
+/* Core Deployment Modules: note, option chips, drawn media (#hardware) */
+.hw-stack-note {
+  margin: 0 0 1rem; padding: 0.8rem 0.95rem;
+  border: 1px dashed var(--border-accent); border-radius: 10px;
+  background: rgba(15, 23, 42, 0.55);
+  font-size: 0.82rem; line-height: 1.5; color: var(--text-muted);
+}
+.hw-stack-note strong { color: #fff; margin-right: 0.25rem; }
+
+@media (min-width: 980px) { .hw-stack-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.hw-mod-card .hw-mod-body { display: flex; flex-direction: column; flex: 1; }
+.hw-mod-media { position: relative; }
+
+.hw-mod-opts {
+  list-style: none; margin: auto 0 0; padding: 0.7rem 0 0;
+  display: flex; flex-wrap: wrap; gap: 0.35rem;
+}
+.hw-mod-opts li {
+  font: 600 0.68rem var(--mono-font); color: var(--text-muted);
+  border: 1px solid var(--border-color); border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+}
+.hw-mod-opts li.is-on { color: var(--accent); border-color: var(--border-accent); }
+
+.hw-mod-tag {
+  position: absolute; left: 0.5rem; bottom: 0.5rem;
+  font: 700 0.64rem var(--mono-font); letter-spacing: 0.04em;
+  color: #fff; background: rgba(11, 18, 32, 0.85);
+  padding: 0.2rem 0.5rem; border-radius: 6px;
+}
+
+/* Drawn illustrations for parts without a product photo yet */
+.hw-mod-media.is-art {
+  background:
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px) 0 0 / 20px 20px,
+    #0b1220;
+}
+.hw-mod-media.is-art svg { width: 100%; height: 100%; display: block; }
+.is-art .a-body { fill: #111a2e; stroke: var(--accent); stroke-width: 1.5; }
+.is-art .a-port, .is-art .a-port rect { fill: #060b16; stroke: rgba(148, 163, 184, 0.55); stroke-width: 1; }
+.is-art .a-dim, .is-art .a-dim rect { fill: rgba(148, 163, 184, 0.35); }
+.is-art .a-led, .is-art .a-led circle { fill: #22c55e; }
+.is-art .a-wire { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; opacity: 0.6; }

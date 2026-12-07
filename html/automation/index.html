@@ -357,7 +357,8 @@
   </style>
   <link rel="stylesheet" href="../assets/portfolio/motion.css">
   <link rel="stylesheet" href="viz.css">
-  <link rel="stylesheet" href="walkthrough.css">
+  <link rel="stylesheet" href="walkthrough.css?v=2">
+  <link rel="stylesheet" href="stack-modules.css?v=2">
   <script src="../assets/portfolio/motion.js" defer></script>
   <script src="js/hero-map.js" defer></script>
   <script src="js/failover-sim.js" defer></script>
@@ -793,7 +794,11 @@
     </div>
     <div class="hw-stack-head reveal">
       <h3>Inside the Stack · Core Deployment Modules</h3>
-      <span>Mix-and-match inside the 5U wall rack per site</span>
+      <span>Our usual starting kit, sized per site</span>
+    </div>
+    <div class="hw-stack-note reveal" role="note">
+      <strong>A standard, not a fixed spec.</strong>
+      These are the parts most builds need. The final list follows your requirements: port count, load, budget and what the site has to run. Any change outside this standard gets its own quick study first, and goes in only if it is feasible.
     </div>
     <div class="hw-stack-grid reveal-stagger">
       <article class="hw-mod-card">
@@ -802,8 +807,20 @@
         </div>
         <div class="hw-mod-body">
           <span class="hw-mod-role">ROUTING &amp; QOS</span>
-          <h4>MikroTik hEX</h4>
-          <p>Multi-WAN failover, CAKE anti-bufferbloat queues, Netwatch triggers, and WireGuard site tunnels.</p>
+          <h4>MikroTik Router</h4>
+          <p>Multi-WAN failover, CAKE anti-bufferbloat queues, Netwatch triggers and WireGuard site tunnels.</p>
+          <ul class="hw-mod-opts" aria-label="Options"><li class="is-on">hEX shown</li><li>hAP</li><li>RB5009</li></ul>
+        </div>
+      </article>
+      <article class="hw-mod-card">
+        <div class="hw-mod-media is-dark">
+          <img src="img/hw-ruijie-es208gc.jpg" width="640" height="480" loading="lazy" alt="Ruijie Reyee RG-ES208GC 8-port Gigabit cloud-managed switch, front panel">
+        </div>
+        <div class="hw-mod-body">
+          <span class="hw-mod-role">SWITCHING &amp; VLANS</span>
+          <h4>Managed Switch</h4>
+          <p>Ruijie Reyee cloud-managed Gigabit switch (or similar) for VLANs, PoE cameras and APs, and cloud monitoring.</p>
+          <ul class="hw-mod-opts" aria-label="Options"><li>5 port</li><li class="is-on">8 port</li><li>PoE</li></ul>
         </div>
       </article>
       <article class="hw-mod-card">
@@ -813,7 +830,27 @@
         <div class="hw-mod-body">
           <span class="hw-mod-role">LOCAL EDGE BRAIN</span>
           <h4>Orange Pi Zero 3</h4>
-          <p>Runs the offline-first Flask phone dashboard, Tuya Local LAN controller, and alert webhooks.</p>
+          <p>Runs the offline-first Flask phone dashboard, Tuya Local LAN controller and alert webhooks.</p>
+          <ul class="hw-mod-opts" aria-label="Options"><li class="is-on">1 to 4 GB RAM</li><li>Pi 4 / 5</li></ul>
+        </div>
+      </article>
+      <article class="hw-mod-card">
+        <div class="hw-mod-media is-art">
+          <svg viewBox="0 0 320 240" role="img" aria-label="Illustration of a tiny mini PC with storage drives">
+            <rect x="46" y="96" width="186" height="58" rx="6" class="a-body"/>
+            <circle cx="66" cy="125" r="7" class="a-port"/><circle cx="66" cy="125" r="2.5" class="a-led"/>
+            <rect x="86" y="116" width="12" height="7" rx="1.5" class="a-port"/><rect x="86" y="128" width="12" height="7" rx="1.5" class="a-port"/>
+            <g class="a-dim"><rect x="160" y="108" width="60" height="4" rx="2"/><rect x="160" y="118" width="60" height="4" rx="2"/><rect x="160" y="128" width="60" height="4" rx="2"/><rect x="160" y="138" width="60" height="4" rx="2"/></g>
+            <rect x="246" y="78" width="40" height="34" rx="4" class="a-body"/><rect x="246" y="120" width="40" height="34" rx="4" class="a-body"/>
+            <circle cx="276" cy="95" r="2.5" class="a-led"/><circle cx="276" cy="137" r="2.5" class="a-led"/>
+            <path d="M232 125h14" class="a-wire"/>
+          </svg>
+        </div>
+        <div class="hw-mod-body">
+          <span class="hw-mod-role">OPTIONAL · SERVER BAY</span>
+          <h4>Mini PC</h4>
+          <p>When the site needs more muscle: a small NAS, Docker host, CCTV recorder or Home Assistant box. Built to fit the job.</p>
+          <ul class="hw-mod-opts" aria-label="Options"><li class="is-on">NAS</li><li>NVR</li><li>Docker</li></ul>
         </div>
       </article>
       <article class="hw-mod-card">
@@ -823,17 +860,20 @@
         <div class="hw-mod-body">
           <span class="hw-mod-role">PHYSICAL SWITCHING</span>
           <h4>Optocoupled Relay Bank</h4>
-          <p>Drives inverter cooling fans, backup modem power, DC gate solenoids, and 24/7 emergency sirens.</p>
+          <p>Drives inverter cooling fans, backup modem power, DC gate solenoids and 24/7 emergency sirens.</p>
+          <ul class="hw-mod-opts" aria-label="Options"><li>1 ch</li><li>4 ch</li><li class="is-on">8 ch</li></ul>
         </div>
       </article>
       <article class="hw-mod-card">
         <div class="hw-mod-media">
-          <img src="img/hw-psu-12v5a.jpg" width="640" height="498" loading="lazy" alt="12V 5A perforated metal switching power supply">
+          <img src="img/hw-psu-12v-range.jpg" width="640" height="484" loading="lazy" alt="Several 12V switching power supplies of different sizes, from small enclosed units to large high-amp models">
+          <span class="hw-mod-tag">12V range, small to high amp</span>
         </div>
         <div class="hw-mod-body">
           <span class="hw-mod-role">CLEAN DC POWER</span>
-          <h4>12V 5A Industrial PSU</h4>
-          <p>Feeds the consolidated DC terminal bus and buck rails, so there are no flimsy wall-wart adapters.</p>
+          <h4>Industrial PSU, Sized to Load</h4>
+          <p>Not locked to 5A. We add up what the rack draws, leave headroom, and pick the size that fits. It feeds one DC terminal bus, so there are no wall-wart adapters.</p>
+          <ul class="hw-mod-opts" aria-label="Sizes"><li>12V 3A</li><li>5A</li><li>10A</li><li>20A+</li></ul>
         </div>
       </article>
     </div>
