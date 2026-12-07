@@ -63,6 +63,7 @@ $year = date("Y");
         "url": "https://rmdonesa.com/",
         "email": "rmdonesa@gmail.com",
         "jobTitle": "Systems, Network & Automation Specialist",
+        "knowsAbout": ["Systems Engineering", "MikroTik Networking", "IoT Automation", "Solar Automation", "Self-Hosted Infrastructure", "3D Printing Prototyping"],
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "General Santos City",
@@ -83,6 +84,7 @@ $year = date("Y");
         "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg",
         "email": "rmdonesa@gmail.com",
         "founder": { "@id": "https://rmdonesa.com/#person" },
+        "knowsAbout": ["Systems Engineering", "MikroTik Networking", "IoT Automation", "Solar Automation", "Self-Hosted Infrastructure", "3D Printing Prototyping"],
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "General Santos City",
