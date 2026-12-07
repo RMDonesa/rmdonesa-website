@@ -10,7 +10,7 @@ KEY_FILE=$(ls html/ | grep -E '^[0-9a-f]{32}\.txt$' | head -1)
 KEY=${KEY_FILE%.txt}
 [ -n "$KEY" ] || { echo "No IndexNow key file in html/"; exit 1; }
 if [ $# -gt 0 ]; then
-  URLS=$(printf 'https://%s%s\n' "$HOST" "$@")
+  URLS=$(for p in "$@"; do printf 'https://%s%s\n' "$HOST" "$p"; done)
 else
   URLS=$(grep -oE '<loc>[^<]+</loc>' html/sitemap.xml | sed -E 's#</?loc>##g')
 fi
