@@ -56,12 +56,17 @@
   <url>
     <loc>https://rmdonesa.com/builds/orange-pi-home-server/</loc>
     <lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://rmdonesa.com/builds/orange-pi-home-server/img/orange-pi-case.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://rmdonesa.com/builds/petg-enclosures/</loc>
     <lastmod>2026-12-07</lastmod>
     <image:image><image:loc>https://rmdonesa.com/builds/petg-enclosures/img/enclosure-white.jpg</image:loc></image:image>
     <image:image><image:loc>https://rmdonesa.com/builds/petg-enclosures/img/enclosure-black.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rmdonesa.com/builds/petg-enclosures/img/case-esp32.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rmdonesa.com/builds/petg-enclosures/img/case-esp8266.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rmdonesa.com/builds/petg-enclosures/img/case-orange-pi-zero3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rmdonesa.com/builds/petg-enclosures/img/mount-mikrotik-hex.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://rmdonesa.com/builds/3d-printed-5u-rack/</loc>
