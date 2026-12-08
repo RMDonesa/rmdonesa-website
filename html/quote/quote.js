@@ -21,6 +21,11 @@
   if (serviceEl && validServices.includes(preset)) {
     serviceEl.value = preset;
   }
+  const detailsEl = document.getElementById('details');
+  const presetDetails = (params.get('details') || '').trim();
+  if (detailsEl && presetDetails && !detailsEl.value) {
+    detailsEl.value = presetDetails.slice(0, 1000);
+  }
 
   function setRequired(input, reqEl, optEl, isReq) {
     if (!input) return;

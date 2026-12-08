@@ -5,7 +5,7 @@ Read this first in every session, instead of scanning the code. For exact lines,
 ## Where things live
 - `html/`: web root of rmdonesa.com (PHP-FPM through the `nginx` container on the NAS). `movies/`: web root of movies.rmdonesa.com (static, no PHP).
 - `lib/env.php` loads `.env` with `env('KEY')`. `lib/voucher_auth.php` handles the voucher login session (`voucher_require_login()`).
-- Shared portfolio styles & assets: `html/assets/portfolio/studio.css`, `motion.{css,js}`, `rack-5u.jpg`, `rack-3d-parts.js`, `rack-3d.js`, `rack-viewer.js`. Local Three.js r160 lives at `html/automation/js/three/three.module.min.js`. Each portfolio page has its own `viz.css` and `js/`.
+- Shared portfolio styles & assets: `html/assets/portfolio/studio.css`, `motion.{css,js}`, `chat-widget.{css,js}`, `chat-kb.js`, `rack-5u.jpg`, `rack-3d-parts.js`, `rack-3d.js`, `rack-viewer.js`. Local Three.js r160 lives at `html/automation/js/three/three.module.min.js`. Each portfolio page has its own `viz.css` and `js/`.
 - SEO & product context: `html/favicon.svg`, `html/sitemap.xml`, `html/robots.txt`, `html/llms.txt`, `PRODUCT.md`, `docs/3d-refs/5u-printed-rack.jpg`, plus `<title>`/meta/JSON-LD in each page.
 - Runtime data on the NAS only (gitignored, never read or overwrite): voucher JSON, `voucherprint/`, `html/api/router_data.json`, `html/api/devices.json`, logs, media.
 

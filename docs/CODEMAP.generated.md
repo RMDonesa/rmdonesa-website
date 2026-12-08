@@ -10,9 +10,9 @@ Feature-level map: `docs/CODEMAP.md`.
 | --- | --- | --- |
 | `index.html` | 35 | Welcome to our server |
 | `html/404.html` | 47 | Page not found | Rey Maurice Donesa |
-| `html/index.php` | 419 | Rey Maurice Donesa | Automation &amp; 3D Printing GenSan |
+| `html/index.php` | 422 | Rey Maurice Donesa | Automation &amp; 3D Printing GenSan |
 | `html/3d-printing/gallery.php` | 35 |  |
-| `html/3d-printing/index.html` | 953 | 3D Printing &amp; Prototyping GenSan | RM 3D |
+| `html/3d-printing/index.html` | 956 | 3D Printing &amp; Prototyping GenSan | RM 3D |
 | `html/3d-printing/viz.css` | 64 |  |
 | `html/3d-printing/js/materials.js` | 93 |  |
 | `html/3d-printing/js/print-hero.js` | 83 |  |
@@ -59,6 +59,9 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/api/panel.php` | 736 | RM Remote |
 | `html/api/wifi_codes.php` | 111 | RM Wifi Codes |
 | `html/assets/portfolio/article.css` | 117 |  |
+| `html/assets/portfolio/chat-kb.js` | 219 |  |
+| `html/assets/portfolio/chat-widget.css` | 109 |  |
+| `html/assets/portfolio/chat-widget.js` | 230 |  |
 | `html/assets/portfolio/motion.css` | 167 |  |
 | `html/assets/portfolio/motion.js` | 113 |  |
 | `html/assets/portfolio/net-3d.js` | 247 |  |
@@ -72,7 +75,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/assets/portfolio/solar-viewer.js` | 212 |  |
 | `html/assets/portfolio/stl-viewer.js` | 140 |  |
 | `html/assets/portfolio/studio.css` | 247 |  |
-| `html/automation/index.html` | 1036 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
+| `html/automation/index.html` | 1039 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
 | `html/automation/stack-modules.css` | 46 |  |
 | `html/automation/viz.css` | 124 |  |
 | `html/automation/walkthrough.css` | 199 |  |
@@ -85,19 +88,19 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/automation/js/walkthrough-rack.js` | 49 |  |
 | `html/automation/js/walkthrough-room.js` | 153 |  |
 | `html/automation/js/walkthrough.js` | 250 |  |
-| `html/builds/index.html` | 110 | Build Logs: Network, Solar &amp; IoT Projects | Rey Donesa |
-| `html/builds/3d-printed-5u-rack/index.html` | 141 | 3D-Printed 5U Modular Network Rack | GenSan Build Log |
-| `html/builds/dc-ups-network-rack/index.html` | 147 | 24V LiFePO4 Direct-DC UPS for a Network Rack | Build Log |
-| `html/builds/earthquake-siren-alerts/index.html` | 139 | Earthquake Siren &amp; Voice Alert System | GenSan Build Log |
-| `html/builds/multi-wan-failover/index.html` | 165 | Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log |
-| `html/builds/orange-pi-home-server/index.html` | 152 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan |
-| `html/builds/petg-enclosures/index.html` | 178 | Custom PETG Enclosures &amp; Rack Trays | GenSan Build Log |
-| `html/builds/solar-inverter-cooling-dashboard/index.html` | 165 | Solar Inverter Cooling Dashboard | GenSan Build Log |
+| `html/builds/index.html` | 113 | Build Logs: Network, Solar &amp; IoT Projects | Rey Donesa |
+| `html/builds/3d-printed-5u-rack/index.html` | 144 | 3D-Printed 5U Modular Network Rack | GenSan Build Log |
+| `html/builds/dc-ups-network-rack/index.html` | 150 | 24V LiFePO4 Direct-DC UPS for a Network Rack | Build Log |
+| `html/builds/earthquake-siren-alerts/index.html` | 142 | Earthquake Siren &amp; Voice Alert System | GenSan Build Log |
+| `html/builds/multi-wan-failover/index.html` | 168 | Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log |
+| `html/builds/orange-pi-home-server/index.html` | 155 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan |
+| `html/builds/petg-enclosures/index.html` | 181 | Custom PETG Enclosures &amp; Rack Trays | GenSan Build Log |
+| `html/builds/solar-inverter-cooling-dashboard/index.html` | 168 | Solar Inverter Cooling Dashboard | GenSan Build Log |
 | `html/dns/dns.js` | 161 |  |
 | `html/dns/index.html` | 192 | DNS &amp; Connection Cache Reset | Rey Maurice Donesa |
-| `html/quote/index.html` | 251 | Request a Quote | Rey Maurice Donesa — GenSan |
-| `html/quote/quote.js` | 81 |  |
-| `html/quote/submit.php` | 176 |  |
+| `html/quote/index.html` | 273 | Request a Quote | Rey Maurice Donesa — GenSan |
+| `html/quote/quote.js` | 210 |  |
+| `html/quote/submit.php` | 197 |  |
 | `html/redtop/auth-gate.js` | 49 |  |
 | `html/redtop/generator/index.html` | 599 | RM Voucher Generator |
 | `html/redtop/generator/manage_vouchers.php` | 218 |  |
@@ -113,10 +116,10 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/redtop/viewer/refundvoucher.html` | 596 | RM Voucher |
 | `html/redtop/viewer/selectvoucher.html` | 603 | RM Voucher |
 | `html/redtop/viewer/vouchers.php` | 19 |  |
-| `html/services/index.html` | 110 | Services: Solar, MikroTik, IoT &amp; 3D Printing | Rey Dones |
-| `html/services/iot-automation/index.html` | 146 | Offline-First IoT &amp; Home Automation in GenSan | Rey Done |
-| `html/services/mikrotik-network/index.html` | 156 | MikroTik Network Setup &amp; Hotspots in GenSan | Rey Donesa |
-| `html/services/solar-automation/index.html` | 159 | Solar Automation &amp; Monitoring in GenSan | Rey Donesa |
+| `html/services/index.html` | 113 | Services: Solar, MikroTik, IoT &amp; 3D Printing | Rey Dones |
+| `html/services/iot-automation/index.html` | 149 | Offline-First IoT &amp; Home Automation in GenSan | Rey Done |
+| `html/services/mikrotik-network/index.html` | 159 | MikroTik Network Setup &amp; Hotspots in GenSan | Rey Donesa |
+| `html/services/solar-automation/index.html` | 162 | Solar Automation &amp; Monitoring in GenSan | Rey Donesa |
 | `lib/env.php` | 27 |  |
 | `lib/voucher_auth.php` | 77 |  |
 | `movies/OthersMain.html` | 25 | RM Anime Stream |
@@ -157,7 +160,7 @@ Feature-level map: `docs/CODEMAP.md`.
 - 99 `copyCode()`
 
 
-## html/quote/submit.php (176 lines)
+## html/quote/submit.php (197 lines)
 
 **Functions**
 
@@ -194,7 +197,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/404.html (47 lines)
 
 
-## html/3d-printing/index.html (953 lines)
+## html/3d-printing/index.html (956 lines)
 
 **Landmark comments**
 
@@ -202,25 +205,25 @@ Feature-level map: `docs/CODEMAP.md`.
 - 40 <!-- JSON-LD: page + breadcrumb -->
 - 92 <!-- JSON-LD Entity Schema 1: LocalBusiness & ProfessionalService -->
 - 211 <!-- JSON-LD Entity Schema 2: FAQPage (synced 1:1 with visible FAQ section) -->
-- 383 <!-- Hero Block -->
-- 411 <!-- Core Capabilities Section -->
-- 437 <!-- Materials & Finishing Section -->
-- 476 <!-- What moves the quote -->
-- 485 <!-- Hardware & Machines Section -->
-- 528 <!-- Custom Applications Section -->
-- 566 <!-- Clean Visual Prints Gallery Section -->
-- 578 <!-- Print Timelapses Section (YouTube Powered) -->
-- 590 <!-- From file to your hands -->
-- 625 <!-- Local Logistics & Courier Fulfillment Section -->
-- 649 <!-- FAQ Section -->
-- 682 <!-- Contact Callout -->
-- 718 <!-- Modal / Lightbox for Full-Scale Photos -->
+- 384 <!-- Hero Block -->
+- 412 <!-- Core Capabilities Section -->
+- 438 <!-- Materials & Finishing Section -->
+- 477 <!-- What moves the quote -->
+- 486 <!-- Hardware & Machines Section -->
+- 529 <!-- Custom Applications Section -->
+- 567 <!-- Clean Visual Prints Gallery Section -->
+- 579 <!-- Print Timelapses Section (YouTube Powered) -->
+- 591 <!-- From file to your hands -->
+- 626 <!-- Local Logistics & Courier Fulfillment Section -->
+- 650 <!-- FAQ Section -->
+- 683 <!-- Contact Callout -->
+- 719 <!-- Modal / Lightbox for Full-Scale Photos -->
 
 **Modals**
 
-- 719 modal `image-modal`
-- 720 modal `modal-close-btn`
-- 721 modal `modal-img`
+- 720 modal `image-modal`
+- 721 modal `modal-close-btn`
+- 722 modal `modal-img`
 
 
 ## html/RMP/gcash.html (180 lines)
@@ -331,7 +334,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/api/index.html (111 lines)
 
 
-## html/automation/index.html (1036 lines)
+## html/automation/index.html (1039 lines)
 
 **Landmark comments**
 
@@ -339,50 +342,50 @@ Feature-level map: `docs/CODEMAP.md`.
 - 40 <!-- JSON-LD: page + breadcrumb -->
 - 92 <!-- JSON-LD Entity Graph for AI & Search Indexers -->
 - 210 <!-- JSON-LD FAQ Schema for Rich Snippets & AI Retrieval Grounding -->
-- 389 <!-- Hero Block -->
-- 417 <!-- Core Competencies -->
-- 443 <!-- Tailored IoT Applications (Scope Demonstrations) -->
-- 484 <!-- Proven Builds with Measured Metrics -->
-- 491 <!-- Demonstration 1 -->
-- 552 <!-- Demonstration 2 -->
-- 604 <!-- Demonstration 3 -->
-- 662 <!-- Demonstration 4 -->
-- 714 <!-- Turnkey Hardware Section -->
-- 721 <!-- Interactive 3D Room-to-Phone Walkthrough (desktop) + Static Story Fall -->
-- 920 <!-- How a job usually goes -->
-- 946 <!-- Grounding FAQ -->
-- 979 <!-- Contact Callout -->
-- 980 <!-- Local Service Coverage & 3D Additive Workshop -->
+- 390 <!-- Hero Block -->
+- 418 <!-- Core Competencies -->
+- 444 <!-- Tailored IoT Applications (Scope Demonstrations) -->
+- 485 <!-- Proven Builds with Measured Metrics -->
+- 492 <!-- Demonstration 1 -->
+- 553 <!-- Demonstration 2 -->
+- 605 <!-- Demonstration 3 -->
+- 663 <!-- Demonstration 4 -->
+- 715 <!-- Turnkey Hardware Section -->
+- 722 <!-- Interactive 3D Room-to-Phone Walkthrough (desktop) + Static Story Fall -->
+- 921 <!-- How a job usually goes -->
+- 947 <!-- Grounding FAQ -->
+- 980 <!-- Contact Callout -->
+- 981 <!-- Local Service Coverage & 3D Additive Workshop -->
 
 
-## html/builds/index.html (110 lines)
+## html/builds/index.html (113 lines)
 
 
-## html/builds/3d-printed-5u-rack/index.html (141 lines)
+## html/builds/3d-printed-5u-rack/index.html (144 lines)
 
 
-## html/builds/dc-ups-network-rack/index.html (147 lines)
+## html/builds/dc-ups-network-rack/index.html (150 lines)
 
 
-## html/builds/earthquake-siren-alerts/index.html (139 lines)
+## html/builds/earthquake-siren-alerts/index.html (142 lines)
 
 
-## html/builds/multi-wan-failover/index.html (165 lines)
+## html/builds/multi-wan-failover/index.html (168 lines)
 
 
-## html/builds/orange-pi-home-server/index.html (152 lines)
+## html/builds/orange-pi-home-server/index.html (155 lines)
 
 
-## html/builds/petg-enclosures/index.html (178 lines)
+## html/builds/petg-enclosures/index.html (181 lines)
 
 
-## html/builds/solar-inverter-cooling-dashboard/index.html (165 lines)
+## html/builds/solar-inverter-cooling-dashboard/index.html (168 lines)
 
 
 ## html/dns/index.html (192 lines)
 
 
-## html/quote/index.html (251 lines)
+## html/quote/index.html (273 lines)
 
 
 ## html/redtop/generator/index.html (599 lines)
@@ -440,16 +443,16 @@ Feature-level map: `docs/CODEMAP.md`.
 - 290 modal `guestModal`
 
 
-## html/services/index.html (110 lines)
+## html/services/index.html (113 lines)
 
 
-## html/services/iot-automation/index.html (146 lines)
+## html/services/iot-automation/index.html (149 lines)
 
 
-## html/services/mikrotik-network/index.html (156 lines)
+## html/services/mikrotik-network/index.html (159 lines)
 
 
-## html/services/solar-automation/index.html (159 lines)
+## html/services/solar-automation/index.html (162 lines)
 
 
 ## movies/anime.html (67 lines)
@@ -504,6 +507,27 @@ Feature-level map: `docs/CODEMAP.md`.
 
 
 ## html/RMP/lazy/config.js (17 lines)
+
+
+## html/assets/portfolio/chat-kb.js (219 lines)
+
+
+## html/assets/portfolio/chat-widget.js (230 lines)
+
+**Functions**
+
+- 9 `detectPageContext()`
+- 17 `defaultServiceForPage()`
+- 26 `matchTopic()`
+- 88 `scrollBottom()`
+- 90 `appendUserMsg()`
+- 101 `appendBotMsg()`
+- 145 `respondWithPace()`
+- 156 `greet()`
+- 163 `handleTopicClick()`
+- 168 `handleFreeText()`
+- 209 `openPanel()`
+- 217 `closePanel()`
 
 
 ## html/assets/portfolio/motion.js (113 lines)
@@ -707,12 +731,16 @@ Feature-level map: `docs/CODEMAP.md`.
 - 127 `runDnsProbes()`
 
 
-## html/quote/quote.js (81 lines)
+## html/quote/quote.js (210 lines)
 
 **Functions**
 
-- 15 `setStatus()`
-- 20 `resetTurnstile()`
+- 30 `setRequired()`
+- 37 `syncContactRequirements()`
+- 68 `setStatus()`
+- 73 `buildMessengerSummary()`
+- 87 `renderMessengerSuccess()`
+- 138 `resetTurnstile()`
 
 
 ## html/redtop/auth-gate.js (49 lines)
