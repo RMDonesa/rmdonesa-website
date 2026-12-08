@@ -104,7 +104,7 @@
     openLink.target = '_blank';
     openLink.rel = 'noopener';
     openLink.className = 'btn btn-primary';
-    openLink.textContent = 'Continue in Messenger →';
+    openLink.textContent = 'Continue in Messenger';
     actions.appendChild(openLink);
 
     const copyBtn = document.createElement('button');

@@ -76,3 +76,6 @@
   font-size: 0.84rem; color: var(--text-muted); line-height: 1.45;
 }
 .scene-spec-line strong { color: #fff; font-weight: 600; }
+@media (pointer: coarse) {
+  .scene-3d-btns .viz-btn, .scene-part-btn { min-height: 44px; }
+}

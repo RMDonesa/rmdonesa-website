@@ -50,22 +50,25 @@ export function createSolarCoolingScene(THREE) {
   glass.position.z = pD * 0.45;
   tilt.add(glass);
 
-  // Silicon cell grid lines
+  // Silicon cell grid lines (shared geometries)
+  const cellColGeo = new THREE.BoxGeometry(0.012, pH - 0.04, 0.01);
   for (let c = -2; c <= 2; c++) {
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.012, pH - 0.04, 0.01), mats.cellGrid);
+    const bar = new THREE.Mesh(cellColGeo, mats.cellGrid);
     bar.position.set(c * 0.28, 0, pD * 0.58);
     tilt.add(bar);
   }
+  const cellRowGeo = new THREE.BoxGeometry(pW - 0.04, 0.012, 0.01);
   for (let r = -1; r <= 1; r++) {
-    const row = new THREE.Mesh(new THREE.BoxGeometry(pW - 0.04, 0.012, 0.01), mats.cellGrid);
+    const row = new THREE.Mesh(cellRowGeo, mats.cellGrid);
     row.position.set(0, r * 0.3, pD * 0.58);
     tilt.add(row);
   }
   panel.add(tilt);
 
   // Tilted aluminum mounting legs
+  const legGeo = new THREE.BoxGeometry(0.06, 0.95, 0.06);
   [-0.5, 0.5].forEach((lx) => {
-    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.95, 0.06), mats.stand);
+    const leg = new THREE.Mesh(legGeo, mats.stand);
     leg.position.set(lx, -0.55, -0.15);
     panel.add(leg);
   });
@@ -93,20 +96,24 @@ export function createSolarCoolingScene(THREE) {
   invLed.position.set(0.32, 0.34, 0.245);
   inverter.add(invLed);
 
-  // Side/rear extruded aluminum heatsink fins (glow warm when core temp rises)
+  // Side/rear extruded aluminum heatsink fins (shared geometries, glow warm when core temp rises)
+  const sideFinGeo = new THREE.BoxGeometry(0.06, 1.38, 0.36);
+  const rearFinGeo = new THREE.BoxGeometry(0.04, 1.38, 0.14);
   for (let i = 0; i < 8; i++) {
-    const fin = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.38, 0.36), mats.heatsink);
-    fin.position.set(-0.62 + (i % 2 === 0 ? 0 : 1.24), 0, -0.02);
-    if (i >= 2) {
-      fin.geometry = new THREE.BoxGeometry(0.04, 1.38, 0.14);
+    const isRear = i >= 2;
+    const fin = new THREE.Mesh(isRear ? rearFinGeo : sideFinGeo, mats.heatsink);
+    if (isRear) {
       fin.position.set(-0.46 + (i - 2) * 0.18, 0, -0.26);
+    } else {
+      fin.position.set(-0.62 + (i % 2 === 0 ? 0 : 1.24), 0, -0.02);
     }
     inverter.add(fin);
   }
 
   // Bottom DC/AC gland connectors
+  const glandGeo = new THREE.CylinderGeometry(0.045, 0.045, 0.14, 10);
   [-0.36, -0.14, 0.14, 0.36].forEach((gx) => {
-    const gland = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.14, 10), mats.inverterAccent);
+    const gland = new THREE.Mesh(glandGeo, mats.inverterAccent);
     gland.position.set(gx, -0.82, 0);
     inverter.add(gland);
   });

@@ -79,7 +79,7 @@
     const hud = document.createElement('div');
     hud.className = 'scene-3d-hud';
     hud.innerHTML =
-      '<span class="scene-3d-tag" id="net-label">Drag to inspect · Network Topology</span>' +
+      '<span class="scene-3d-tag" id="net-label">Drag to inspect: Network Topology</span>' +
       '<div class="scene-3d-btns">' +
       '<button type="button" class="viz-btn" id="net-failover" aria-pressed="false">Cut Fiber</button>' +
       '<button type="button" class="viz-btn" id="net-spin" aria-pressed="true">Pause</button>' +
@@ -138,7 +138,7 @@
       syncSpin();
       partBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.part === a.id)));
       specLine.innerHTML = `<strong>${a.name}:</strong> ${a.spec}`;
-      labelEl.textContent = a.id === 'overview' ? 'Drag to inspect · Network Topology' : a.name;
+      labelEl.textContent = a.id === 'overview' ? 'Drag to inspect: Network Topology' : a.name;
     }
 
     foBtn.addEventListener('click', () => { fiberDown = !fiberDown; syncFailover(); });

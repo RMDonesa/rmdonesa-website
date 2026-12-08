@@ -30,9 +30,11 @@
     if (/^(thanks|thank you|salamat|ty|thx)\b/.test(clean) && clean.split(' ').length <= 4) return { thanksReply: true };
 
     const words = clean.split(' ').filter((w) => w.length > 1);
+    const hasPricingIntent = /\b(magkano|how much|price|pricing|cost|rate|rates|presyo|paquote|quote|estimate|budget|bayad|minimum|moq)\b/.test(clean);
     let best = null, bestScore = 0;
     for (const topic of KB.topics) {
       let score = 0;
+      if (topic.id === 'pricing' && hasPricingIntent) score += 8;
       for (const kw of topic.keywords) {
         if (clean === kw) score += 10;
         else if (kw.includes(' ') && clean.includes(kw)) score += 7;
@@ -66,7 +68,7 @@
     '<header class="rm-chat-head">' +
       '<div class="rm-chat-id"><div class="rm-chat-avatar" aria-hidden="true">RM</div>' +
         '<div><div class="rm-chat-title">Rey\'s Workshop Desk</div>' +
-        '<div class="rm-chat-sub"><span class="rm-chat-dot" aria-hidden="true"></span><span>Instant FAQ · GenSan</span></div></div></div>' +
+        '<div class="rm-chat-sub"><span class="rm-chat-dot" aria-hidden="true"></span><span>Quick answers, GenSan</span></div></div></div>' +
       '<div class="rm-chat-head-actions">' +
         '<button type="button" class="rm-chat-icon-btn" id="rmChatReset" title="Start over" aria-label="Start over">' +
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>' +
@@ -180,7 +182,7 @@
         appendBotMsg(
           ["You're welcome! Whenever you're ready to share your setup or 3D file, just hit the quote form or message Rey directly."],
           [
-            { label: 'Request a Quote →', href: '/quote/?service=' + defaultServiceForPage(), primary: true },
+            { label: 'Request a quote', href: '/quote/?service=' + defaultServiceForPage(), primary: true },
             { label: 'Messenger', href: KB.messengerBase, external: true }
           ],
           ['services', 'contact']
@@ -194,11 +196,11 @@
       const msgHref = KB.messengerBase + '?text=' + encodeURIComponent('Hi Rey! Quick question from rmdonesa.com: ' + query);
       appendBotMsg(
         [
-          "Good question—that's a bit specific for my quick-answer sheet, and I'd rather not guess on specs or pricing.",
-          "You can send that exact question straight to Rey (it'll pre-fill for you), or tap one of the topics below:"
+          "Good question! That's a bit specific for my quick-answer sheet, and I'd rather not guess on specs or pricing.",
+          "Send that exact question straight to Rey (it will pre-fill on the quote form), or tap a topic below:"
         ],
         [
-          { label: 'Send to Rey (Quote Form) →', href: quoteHref, primary: true },
+          { label: 'Send to Rey', href: quoteHref, primary: true },
           { label: 'Ask on Messenger', href: msgHref, external: true }
         ],
         ['services', 'pricing', 'location', 'contact']
@@ -226,4 +228,8 @@
   panel.querySelector('#rmChatReset').addEventListener('click', () => { greet(); inputEl.focus(); });
   formEl.addEventListener('submit', (e) => { e.preventDefault(); const v = inputEl.value; inputEl.value = ''; handleFreeText(v); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('is-open')) closePanel(); });
+  document.addEventListener('click', (e) => {
+    if (!panel.classList.contains('is-open')) return;
+    if (!panel.contains(e.target) && !launcher.contains(e.target)) closePanel();
+  });
 })();

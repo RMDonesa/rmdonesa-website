@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="/automation/viz.css">
   <script src="/assets/portfolio/motion.js" defer></script>
   <script src="/assets/portfolio/rack-viewer.js" defer></script>
-  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css">
+  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/portfolio/chat-widget.css"></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -80,7 +80,7 @@
   <p>A 5U modular rack, 3D printed in PETG. It packages a MikroTik router, a managed Gigabit switch, an Orange Pi, a relay board and a power supply, with the ports brought out to small screw-on faceplates at the front. The MikroTik, Orange Pi, relays and power supply sit inside the frame, behind those plates.</p>
   <p>The frame is the <a href="https://makerworld.com/en/models/1464819-lab-rax-10-server-rack-bolted-version-5u" target="_blank" rel="noopener">Lab Rax 10" server rack (bolted version, 5U)</a>, an open design on MakerWorld. The trays inside, like the switch tray and the terminal block tray, are my own designs made to fit it. You can turn them around in 3D on the <a href="/builds/petg-enclosures/">PETG enclosure log</a>.</p>
   <div class="rack-photo" id="rack-3d-host" data-three-url="/automation/js/three/three.module.min.js" data-model-url="/assets/portfolio/rack-3d.js">
-    <img src="/assets/portfolio/rack-5u.jpg" width="786" height="1000" alt="Black 3D-printed 5U rack with numbered modular faceplates, RJ45 and USB ports, DC barrel leads, a terminal block along the bottom and a white spiral fan grille on top">
+    <img src="/assets/portfolio/rack-5u.jpg" width="786" height="1000" fetchpriority="high" decoding="async" alt="Black 3D-printed 5U rack with numbered modular faceplates, RJ45 and USB ports, DC barrel leads, a terminal block along the bottom and a white spiral fan grille on top">
   </div>
   <p class="rack-hint">Drag the model to turn it, press Explode to pull the assemblies apart (the internal modules show then), or click a part to see its name.</p>
 

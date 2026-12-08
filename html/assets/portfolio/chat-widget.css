@@ -5,10 +5,14 @@
   border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.45);
   background: var(--surface-elevated, #141e30); color: var(--text, #f1f5f9);
   font-family: var(--font-body, system-ui, sans-serif); font-size: 0.9rem; font-weight: 600; cursor: pointer;
-  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.14);
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.55);
   transition: transform 0.2s var(--ease-out, ease), border-color 0.2s ease, background-color 0.2s ease;
 }
 .rm-chat-launcher:hover { transform: translateY(-2px); border-color: var(--accent, #38bdf8); background: #18263d; }
+.rm-chat-launcher:active { transform: translateY(0); }
+.rm-chat-launcher:focus-visible, .rm-chat-icon-btn:focus-visible, .rm-chip:focus-visible, .rm-cta-link:focus-visible, .rm-chat-send:focus-visible {
+  outline: 2px solid var(--accent, #38bdf8); outline-offset: 2px;
+}
 .rm-chat-launcher[aria-expanded="true"] { opacity: 0; pointer-events: none; transform: scale(0.92); }
 .rm-chat-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok, #4ade80); box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2); flex-shrink: 0; }
 .rm-chat-icon { width: 18px; height: 18px; color: var(--accent, #38bdf8); flex-shrink: 0; }
@@ -91,7 +95,7 @@
   color: var(--text, #f1f5f9); font-family: inherit; font-size: 0.9rem;
 }
 .rm-chat-input::placeholder { color: var(--text-muted, #94a3b8); }
-.rm-chat-input:focus { outline: none; border-color: var(--accent, #38bdf8); }
+.rm-chat-input:focus { outline: none; border-color: var(--accent, #38bdf8); box-shadow: 0 0 0 3px var(--accent-soft, rgba(56, 189, 248, 0.14)); }
 .rm-chat-send {
   min-width: 44px; min-height: 44px; padding: 0 0.85rem; border-radius: 10px; border: none;
   background: var(--accent, #38bdf8); color: var(--accent-ink, #04101d);
@@ -99,6 +103,10 @@
 }
 .rm-chat-send:hover { background: var(--accent-hover, #7dd3fc); }
 
+@media (pointer: coarse), (max-width: 480px) {
+  .rm-chat-icon-btn { width: 44px; height: 44px; }
+  .rm-chip, .rm-cta-link { min-height: 44px; }
+}
 @media (max-width: 480px) {
   .rm-chat-panel { right: 0.5rem; left: 0.5rem; bottom: max(0.5rem, env(safe-area-inset-bottom)); width: auto; height: min(78dvh, 540px); }
   .rm-chat-launcher { right: 0.85rem; bottom: max(0.85rem, env(safe-area-inset-bottom)); padding: 0.65rem 0.9rem; }

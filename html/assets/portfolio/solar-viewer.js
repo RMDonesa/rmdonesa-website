@@ -83,7 +83,7 @@
     const hud = document.createElement('div');
     hud.className = 'scene-3d-hud';
     hud.innerHTML =
-      '<span class="scene-3d-tag" id="sol-label">Drag to inspect · Solar Cooling Loop</span>' +
+      '<span class="scene-3d-tag" id="sol-label">Drag to inspect: Solar Cooling Loop</span>' +
       '<div class="scene-3d-btns">' +
       PRESETS.map((p) => `<button type="button" class="viz-btn sol-preset" data-preset="${p.id}" aria-pressed="${p.id === 'peak'}">${p.label}</button>`).join('') +
       '<button type="button" class="viz-btn" id="sol-auto" aria-pressed="true">Auto Fan: ON</button>' +
@@ -139,7 +139,7 @@
       tAz = a.az; tEl = a.el; tDist = a.dist;
       partBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.part === a.id)));
       specLine.innerHTML = `<strong>${a.name}:</strong> ${a.spec}`;
-      labelEl.textContent = a.id === 'overview' ? 'Drag to inspect · Solar Cooling Loop' : a.name;
+      labelEl.textContent = a.id === 'overview' ? 'Drag to inspect: Solar Cooling Loop' : a.name;
     }
 
     presetBtns.forEach((b) => b.addEventListener('click', () => {

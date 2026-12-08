@@ -43,7 +43,7 @@
   <script src="/assets/portfolio/motion.js" defer></script>
   <script src="/automation/js/thermal.js" defer></script>
   <script src="/assets/portfolio/solar-viewer.js" defer></script>
-  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css">
+  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/portfolio/chat-widget.css"></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -80,7 +80,7 @@
 
   <h2>What I built</h2>
   <p>A single self-hosted control panel running on an Orange Pi Zero 3. It reads the inverter and the battery, shows everything on one screen, and acts on its own: it switches on external cooling fans when the inverter runs hot, and escalates alerts if the temperature keeps rising.</p>
-  <figure class="photo-shot is-phone"><img src="/builds/orange-pi-home-server/img/dash-network.jpg" width="560" height="776" loading="lazy" alt="Self-hosted Orange Pi solar dashboard showing solar generation, 93 percent battery state of charge, house load, and grid status"><figcaption>The live solar and battery card on the self-hosted Orange Pi dashboard.</figcaption></figure>
+  <figure class="photo-shot is-phone"><img src="/builds/orange-pi-home-server/img/dash-network.jpg" width="560" height="776" loading="lazy" decoding="async" alt="Self-hosted Orange Pi solar dashboard showing solar generation, 93 percent battery state of charge, house load, and grid status"><figcaption>The live solar and battery card on the self-hosted Orange Pi dashboard.</figcaption></figure>
 
   <h2>How it works</h2>
   <h3>Telemetry</h3>

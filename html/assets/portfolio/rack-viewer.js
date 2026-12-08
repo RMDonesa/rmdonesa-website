@@ -78,7 +78,7 @@
     const hud = document.createElement('div');
     hud.className = 'rack-3d-hud';
     hud.innerHTML =
-      '<span class="rack-3d-tag" id="rack-part-label">Drag or use arrows · 5U Printed Rack</span>' +
+      '<span class="rack-3d-tag" id="rack-part-label">Drag or use arrows: 5U Printed Rack</span>' +
       '<div class="rack-3d-btns">' +
       '<button type="button" class="viz-btn" id="rack-photo-btn" aria-pressed="false">Photo</button>' +
       '<button type="button" class="viz-btn" id="rack-spin-btn" aria-pressed="true">Pause</button>' +
@@ -130,7 +130,7 @@
       const item = ANATOMY.find((a) => a.id === id) || ANATOMY[0];
       partBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.part === item.id)));
       specLine.innerHTML = `<strong>${item.name}:</strong> ${item.spec}`;
-      labelEl.textContent = item.id === 'overview' ? 'Drag or use arrows · 5U Printed Rack' : item.name;
+      labelEl.textContent = item.id === 'overview' ? 'Drag or use arrows: 5U Printed Rack' : item.name;
       if (autoMove) {
         if (showPhoto) showPhoto = false;
         targetAz = item.az;

@@ -40,7 +40,7 @@
   <link rel="stylesheet" href="/assets/portfolio/article.css?v=20261207c">
   <link rel="stylesheet" href="/automation/viz.css">
   <script src="/assets/portfolio/motion.js" defer></script>
-  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css">
+  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/portfolio/chat-widget.css"></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -75,34 +75,34 @@
   <p>An Orange Pi Zero 3 on Armbian runs one Flask app in Docker. The container uses host networking and can reach the GPIO pins, so the same app talks to the 8-channel relay board, Tuya devices on the LAN, the MikroTik router, the Unraid NAS and the printers. The dashboard installs on a phone as an app (PWA). It is reachable from outside through a Cloudflare Tunnel behind Google Sign-In with an allow-list, and no ports are opened on the router.</p>
   <p>The board draws only a few watts, so it stays on battery backup with the network gear. The code is public: <a href="https://github.com/RMDonesa/rm-opi-control-panel" target="_blank" rel="noopener">rm-opi-control-panel on GitHub</a>.</p>
 
-  <figure class="photo-shot"><img src="img/orange-pi-case.jpg" width="960" height="936" loading="lazy" alt="Orange Pi Zero 3 in a black textured printed case, with the Ethernet port, a USB port and the Wi-Fi antenna showing"><figcaption>The Orange Pi Zero 3 in one of my printed cases.</figcaption></figure>
+  <figure class="photo-shot"><img src="img/orange-pi-case.jpg" width="960" height="936" loading="lazy" decoding="async" alt="Orange Pi Zero 3 in a black textured printed case, with the Ethernet port, a USB port and the Wi-Fi antenna showing"><figcaption>The Orange Pi Zero 3 in one of my printed cases.</figcaption></figure>
 
   <h2>Job 1: A dashboard for every smart device</h2>
   <p><strong>Problem.</strong> Each smart plug, relay and speaker had its own app, and most of those apps go through a cloud server. When the internet drops, the switches stop working.</p>
   <p><strong>What it does.</strong> One page controls everything. Tuya plugs and switches are driven locally over the LAN with TinyTuya, so they keep working without internet. The relay board is switched straight from the GPIO pins. Family members get a simpler member view with only the devices they need, and admins see the rest.</p>
   <p><strong>A small detail that matters.</strong> The Nest Hub speaker sits on a Tuya plug. When someone says “Hey Google, play…” the dashboard sees Spotify start and turns the plug on. After a set number of idle minutes, it pauses Spotify and turns the plug off. It only switches off sessions it turned on itself, so a plug someone switched on by hand is left alone.</p>
 
-  <figure class="photo-shot is-phone"><img src="img/dash-devices.jpg" width="560" height="1059" loading="lazy" alt="Dashboard home screen on a phone with on and off buttons for alarms, lights and the gate, and a Spotify search box to play on the Nest Hub"><figcaption>The home screen on a phone: quick controls for lights, alarms and the gate, and Spotify on the Nest Hub.</figcaption></figure>
+  <figure class="photo-shot is-phone"><img src="img/dash-devices.jpg" width="560" height="1059" loading="lazy" decoding="async" alt="Dashboard home screen on a phone with on and off buttons for alarms, lights and the gate, and a Spotify search box to play on the Nest Hub"><figcaption>The home screen on a phone: quick controls for lights, alarms and the gate, and Spotify on the Nest Hub.</figcaption></figure>
 
   <h2>Job 2: An internet watchdog, no MikroTik needed</h2>
   <p><strong>Problem.</strong> Not every home or shop has a MikroTik router to run failover. A basic ISP modem cannot tell when the internet is down, or do anything about it.</p>
   <p><strong>What it does.</strong> Every 10 seconds the Orange Pi makes 5 small requests to a check URL. If 20% or more fail (each setting can be changed), it switches on the relays you pick. In practice that relay can power up a backup LTE modem or a warning light, so a home with only a plain modem still gets a basic failover trigger. The pass/fail count is saved and shown on the dashboard.</p>
   <p>Where there is a MikroTik, the same board also handles the router side: it enrolls IoT devices into the hotspot, generates the daily guest Wi-Fi codes and shows ISP status. For full multi-WAN failover, see the <a href="/builds/multi-wan-failover/">MikroTik build log</a>.</p>
 
-  <figure class="photo-shot is-phone"><img src="img/dash-network.jpg" width="560" height="776" loading="lazy" alt="Dashboard power and internet cards: solar, battery at 93 percent, house load and grid, then PLDT up and DITO and S2S down"><figcaption>Power and internet at a glance: which lines are up, and how much data is left on the backup SIM.</figcaption></figure>
+  <figure class="photo-shot is-phone"><img src="img/dash-network.jpg" width="560" height="776" loading="lazy" decoding="async" alt="Dashboard power and internet cards: solar, battery at 93 percent, house load and grid, then PLDT up and DITO and S2S down"><figcaption>Power and internet at a glance: which lines are up, and how much data is left on the backup SIM.</figcaption></figure>
 
   <h2>Job 3: A guard for the NAS during long outages</h2>
   <p><strong>Problem.</strong> The NAS runs on solar and a LiFePO4 battery. If the battery runs flat, the NAS loses power mid-write, and that is how disks and data get corrupted.</p>
   <p><strong>What it does.</strong> The Orange Pi already reads the battery for the solar dashboard. When voltage drops to 12.3 V or charge drops to 15%, it waits for a second reading to confirm, so one bad sample does not shut anything down. Then it connects to the NAS over SSH and shuts it down in order: flush writes, stop Docker, stop the array, power off. It fires once and waits to be re-armed.</p>
   <p>The same page has Wake-on-LAN to bring the NAS back, a status view of the disks, and Jellyfin Quick Connect so family members can sign in on the TV without typing a password.</p>
 
-  <figure class="photo-shot is-phone"><img src="img/dash-nas.jpg" width="560" height="942" loading="lazy" alt="Dashboard NAS screen showing the NAS online, service checks for Immich, Jellyfin, Nginx, SMB and Unraid, and a Wake-on-LAN power button"><figcaption>The NAS screen: status, which services are up, and a Wake-on-LAN button to bring it back.</figcaption></figure>
+  <figure class="photo-shot is-phone"><img src="img/dash-nas.jpg" width="560" height="942" loading="lazy" decoding="async" alt="Dashboard NAS screen showing the NAS online, service checks for Immich, Jellyfin, Nginx, SMB and Unraid, and a Wake-on-LAN power button"><figcaption>The NAS screen: status, which services are up, and a Wake-on-LAN button to bring it back.</figcaption></figure>
 
   <h2>Job 4: Printers that switch themselves off</h2>
   <p><strong>Problem.</strong> Long 3D prints finish in the middle of the night, and the printer then sits powered on until morning.</p>
   <p><strong>What it does.</strong> The Orange Pi watches the Elegoo and Snapmaker printers on the LAN. A rule only arms after it has seen a real print running. Once the print is done and the nozzle has cooled to 50°C, it waits 5 more minutes, then switches off the printer's Tuya plug. A printer that is idle, paused or just switched on is never cut off by surprise.</p>
 
-  <figure class="photo-shot is-phone"><img src="img/dash-printer.jpg" width="560" height="529" loading="lazy" alt="Dashboard printer screen with live telemetry for a Snapmaker U1 and buttons to switch its plug on and off"><figcaption>The printer screen: live telemetry and the plug switch behind the auto-off rule.</figcaption></figure>
+  <figure class="photo-shot is-phone"><img src="img/dash-printer.jpg" width="560" height="529" loading="lazy" decoding="async" alt="Dashboard printer screen with live telemetry for a Snapmaker U1 and buttons to switch its plug on and off"><figcaption>The printer screen: live telemetry and the plug switch behind the auto-off rule.</figcaption></figure>
 
   <h2>What I learned</h2>
   <ul>

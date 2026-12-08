@@ -65,13 +65,15 @@ export function createNetworkTopologyScene(THREE) {
   const hexFace = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.22, 0.03), mats.hexTeal);
   hexFace.position.set(0, 0, 0.405);
   hex.add(hexFace);
-  // 5 RJ45 ports on front teal faceplate + 5 top status LEDs
+  // 5 RJ45 ports on front teal faceplate + 5 top status LEDs (shared geometries)
+  const hexPortGeo = new THREE.BoxGeometry(0.11, 0.11, 0.04);
+  const hexLedGeo = new THREE.BoxGeometry(0.06, 0.018, 0.03);
   for (let i = 0; i < 5; i++) {
     const px = -0.14 + i * 0.15;
-    const p = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.11, 0.04), mats.portVoid);
+    const p = new THREE.Mesh(hexPortGeo, mats.portVoid);
     p.position.set(px, -0.01, 0.415);
     hex.add(p);
-    const led = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.018, 0.03), i === 0 ? mats.ledCyan.clone() : mats.ledGreen);
+    const led = new THREE.Mesh(hexLedGeo, i === 0 ? mats.ledCyan.clone() : mats.ledGreen);
     led.position.set(px, 0.145, -0.26);
     hex.add(led);
   }
@@ -89,12 +91,14 @@ export function createNetworkTopologyScene(THREE) {
   const shield = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.12, 0.03), mats.metal);
   shield.position.set(-0.04, 0, 0.385);
   coreSw.add(shield);
+  const swPortGeo = new THREE.BoxGeometry(0.1, 0.09, 0.04);
+  const swLedGeo = new THREE.BoxGeometry(0.025, 0.02, 0.02);
   for (let i = 0; i < 8; i++) {
     const px = -0.58 + i * 0.154;
-    const port = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.09, 0.04), mats.portVoid);
+    const port = new THREE.Mesh(swPortGeo, mats.portVoid);
     port.position.set(px, -0.005, 0.395);
     coreSw.add(port);
-    const led = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.02, 0.02), mats.ledGreen);
+    const led = new THREE.Mesh(swLedGeo, mats.ledGreen);
     led.position.set(px - 0.03, 0.048, 0.4);
     coreSw.add(led);
   }
