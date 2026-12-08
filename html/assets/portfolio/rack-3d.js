@@ -293,19 +293,19 @@ export function createFiveURackModel(THREE) {
   terminalStrip.name = 'dc-terminal-strip';
   terminalStrip.userData = { label: '12-Way DC Bus Terminal Block', explodeDir: new THREE.Vector3(0, -0.45, 0.82) };
 
-  const blockW = 1.06;
+  const blockW = 1.18;
   const blockH = 0.22;
   const blockD = 0.24;
   const block = new THREE.Mesh(new THREE.BoxGeometry(blockW, blockH, blockD), mats.nylonBlock);
   block.position.set(-0.22, -0.96, FRONT_Z + 0.07);
   terminalStrip.add(block);
 
-  // 10 terminal ribs + recessed brass screws
-  for (let i = 0; i < 10; i++) {
-    const tx = -0.68 + i * 0.102;
-    const rib = new THREE.Mesh(new THREE.BoxGeometry(0.022, blockH + 0.02, blockD + 0.01), mats.nylonBlock);
-    rib.position.set(tx + 0.05, -0.96, FRONT_Z + 0.07);
-    const termScrew = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.02, 10), mats.brass);
+  // 12 terminal chambers + divider ribs + recessed brass screws
+  for (let i = 0; i < 12; i++) {
+    const tx = -0.74 + i * 0.095;
+    const rib = new THREE.Mesh(new THREE.BoxGeometry(0.02, blockH + 0.02, blockD + 0.01), mats.nylonBlock);
+    rib.position.set(tx + 0.0475, -0.96, FRONT_Z + 0.07);
+    const termScrew = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 10), mats.brass);
     termScrew.rotation.x = Math.PI / 2;
     termScrew.position.set(tx, -0.96, FRONT_Z + 0.19);
     terminalStrip.add(rib, termScrew);

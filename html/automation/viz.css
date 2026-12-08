@@ -1,6 +1,9 @@
 /* Automation page: layout for the interactive diagrams (see js/*.js). */
 .hero-grid { display: grid; gap: 2rem; align-items: center; }
-@media (min-width: 900px) { .hero-grid { grid-template-columns: 1.25fr 1fr; } .hero-grid h1 { font-size: 2.15rem; } }
+@media (min-width: 900px) {
+  .hero.hero-grid { min-height: calc(100svh - 140px); align-content: center; grid-template-columns: 1.25fr 1fr; }
+  .hero-grid h1 { font-size: 2.15rem; }
+}
 .hero-map { margin: 0; }
 .map-link { cursor: pointer; }
 .map-link:hover rect, .map-link:focus-visible rect { stroke: var(--accent); fill: #13203a; }
@@ -63,28 +66,58 @@
 
 /* Interactive 3D 5U rack stage (desktop lazy-loaded over static fallback photo) */
 .rack-photo { position: relative; }
-.rack-photo.is-3d > img { opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+.rack-photo.is-3d > img { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.rack-photo.is-3d.show-photo > img { opacity: 1; pointer-events: auto; }
 .rack-3d-canvas {
   position: absolute; inset: 0 0 46px 0; cursor: grab; touch-action: none;
+  transition: opacity 0.25s ease;
   background:
     radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.09), transparent 68%),
     linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 24px 24px,
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 24px 24px,
     #070c15;
 }
+.rack-photo.show-photo .rack-3d-canvas { opacity: 0; pointer-events: none; }
 .rack-3d-canvas:active { cursor: grabbing; }
+.rack-3d-canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .rack-3d-canvas canvas { display: block; width: 100%; height: 100%; }
 .rack-3d-hud {
   position: absolute; inset: auto 0 0 0; height: 46px;
   display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
   padding: 0 0.65rem; background: rgba(9, 13, 22, 0.94); border-top: 1px solid var(--border-color);
+  z-index: 2;
 }
 .rack-3d-tag {
   font-family: var(--mono-font); font-size: 0.72rem; color: var(--text-muted);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.rack-3d-btns { display: flex; gap: 0.4rem; flex: none; }
-.rack-3d-btns .viz-btn { min-height: 30px; padding: 0.32rem 0.6rem; font-size: 0.72rem; }
+.rack-3d-btns { display: flex; gap: 0.35rem; flex: none; }
+.rack-3d-btns .viz-btn { min-height: 30px; padding: 0.3rem 0.55rem; font-size: 0.72rem; }
 .rack-3d-btns .viz-btn[aria-pressed="true"] {
   border-color: var(--accent); color: var(--accent); background: var(--accent-glow);
 }
+
+/* Hardware anatomy inspector strip below 3D rack stage */
+.rack-anatomy {
+  margin-top: 0.65rem; padding: 0.75rem 0.85rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+}
+.rack-anatomy-chips {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+}
+.rack-part-btn {
+  font: 600 0.72rem/1 var(--mono-font); color: var(--text-muted);
+  background: #0b111d; border: 1px solid var(--border-color); border-radius: 6px;
+  padding: 0.45rem 0.65rem; min-height: 34px; cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+.rack-part-btn:hover { border-color: var(--accent); color: #fff; }
+.rack-part-btn[aria-pressed="true"] {
+  border-color: var(--accent); color: var(--accent); background: var(--accent-glow);
+}
+.rack-part-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rack-spec-line {
+  margin-top: 0.6rem; padding-top: 0.55rem; border-top: 1px solid var(--border);
+  font-size: 0.84rem; color: var(--text-muted); line-height: 1.45;
+}
+.rack-spec-line strong { color: #fff; font-weight: 600; }

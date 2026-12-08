@@ -13,7 +13,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/index.php` | 419 | Rey Maurice Donesa | Automation &amp; 3D Printing GenSan |
 | `html/3d-printing/gallery.php` | 35 |  |
 | `html/3d-printing/index.html` | 959 | 3D Printing &amp; Prototyping GenSan | RM 3D |
-| `html/3d-printing/viz.css` | 61 |  |
+| `html/3d-printing/viz.css` | 64 |  |
 | `html/3d-printing/js/materials.js` | 93 |  |
 | `html/3d-printing/js/print-hero.js` | 83 |  |
 | `html/3d-printing/js/settings-explainer.js` | 88 |  |
@@ -59,17 +59,17 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/api/panel.php` | 736 | RM Remote |
 | `html/api/wifi_codes.php` | 111 | RM Wifi Codes |
 | `html/assets/portfolio/article.css` | 117 |  |
-| `html/assets/portfolio/motion.css` | 162 |  |
+| `html/assets/portfolio/motion.css` | 167 |  |
 | `html/assets/portfolio/motion.js` | 113 |  |
 | `html/assets/portfolio/rack-3d-internals.js` | 172 |  |
 | `html/assets/portfolio/rack-3d-parts.js` | 316 |  |
 | `html/assets/portfolio/rack-3d.js` | 372 |  |
-| `html/assets/portfolio/rack-viewer.js` | 236 |  |
+| `html/assets/portfolio/rack-viewer.js` | 278 |  |
 | `html/assets/portfolio/stl-viewer.js` | 140 |  |
-| `html/assets/portfolio/studio.css` | 243 |  |
+| `html/assets/portfolio/studio.css` | 247 |  |
 | `html/automation/index.html` | 1036 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
 | `html/automation/stack-modules.css` | 46 |  |
-| `html/automation/viz.css` | 91 |  |
+| `html/automation/viz.css` | 124 |  |
 | `html/automation/walkthrough.css` | 199 |  |
 | `html/automation/js/dc-ups.js` | 118 |  |
 | `html/automation/js/failover-sim.js` | 144 |  |
@@ -88,7 +88,8 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/builds/orange-pi-home-server/index.html` | 152 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan |
 | `html/builds/petg-enclosures/index.html` | 178 | Custom PETG Enclosures &amp; Rack Trays | GenSan Build Log |
 | `html/builds/solar-inverter-cooling-dashboard/index.html` | 151 | Solar Inverter Cooling Dashboard | GenSan Build Log |
-| `html/dns/index.html` | 300 | Network & DNS Cache Reset | RM Portal |
+| `html/dns/dns.js` | 161 |  |
+| `html/dns/index.html` | 192 | DNS &amp; Connection Cache Reset | Rey Maurice Donesa |
 | `html/quote/index.html` | 251 | Request a Quote | Rey Maurice Donesa — GenSan |
 | `html/quote/quote.js` | 81 |  |
 | `html/quote/submit.php` | 176 |  |
@@ -373,18 +374,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/builds/solar-inverter-cooling-dashboard/index.html (151 lines)
 
 
-## html/dns/index.html (300 lines)
-
-**Landmark comments**
-
-- 22 <!-- Header Section -->
-- 33 <!-- Client Diagnostics Badge Grid -->
-- 51 <!-- Live Reachability Probe -->
-- 85 <!-- Step 1: Terminal Flush Command Box -->
-- 100 <!-- Instruction List -->
-- 103 <!-- Terminal Command Display -->
-- 112 <!-- Step 2: Browser Memory / Socket Pool Flush -->
-- 130 <!-- Footer -->
+## html/dns/index.html (192 lines)
 
 
 ## html/quote/index.html (251 lines)
@@ -550,16 +540,18 @@ Feature-level map: `docs/CODEMAP.md`.
 - 357 `setExplode()`
 
 
-## html/assets/portfolio/rack-viewer.js (236 lines)
+## html/assets/portfolio/rack-viewer.js (278 lines)
 
 **Functions**
 
-- 18 `mountViewer()`
-- 95 `resize()`
-- 106 `updateCamera()`
-- 121 `pickPart()`
-- 177 `tick()`
-- 190 `start()`
+- 28 `mountViewer()`
+- 119 `syncControls()`
+- 129 `selectAnatomy()`
+- 147 `resize()`
+- 157 `updateCamera()`
+- 169 `pickPart()`
+- 226 `tick()`
+- 240 `start()`
 
 
 ## html/assets/portfolio/stl-viewer.js (140 lines)
@@ -659,6 +651,15 @@ Feature-level map: `docs/CODEMAP.md`.
 - 164 `applyScene()`
 - 199 `tick()`
 - 208 `start()`
+
+
+## html/dns/dns.js (161 lines)
+
+**Functions**
+
+- 7 `initDnsReset()`
+- 108 `testProbeTarget()`
+- 127 `runDnsProbes()`
 
 
 ## html/quote/quote.js (81 lines)

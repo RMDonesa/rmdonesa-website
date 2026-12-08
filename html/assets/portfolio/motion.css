@@ -74,9 +74,9 @@
   font: 600 0.8rem/1 var(--mono-font);
   color: var(--text-main); background: #111827;
   border: 1px solid var(--border-accent); border-radius: 6px;
-  padding: 0.55rem 0.8rem; cursor: pointer;
+  padding: 0.55rem 0.85rem; cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-  min-height: 36px;
+  min-height: 38px;
 }
 .viz-btn:hover { border-color: var(--accent); color: #fff; }
 .viz-btn:focus-visible, .viz-range:focus-visible, .seg button:focus-visible {
@@ -89,13 +89,18 @@
 .seg { display: inline-flex; border: 1px solid var(--border-accent); border-radius: 6px; overflow: hidden; }
 .seg button {
   font: 600 0.75rem/1 var(--mono-font); color: var(--text-muted);
-  background: transparent; border: 0; padding: 0.5rem 0.7rem; cursor: pointer; min-height: 34px;
+  background: transparent; border: 0; padding: 0.55rem 0.75rem; cursor: pointer; min-height: 38px;
 }
 .seg button + button { border-left: 1px solid var(--border-accent); }
 .seg button[aria-pressed="true"] { background: var(--accent-glow); color: var(--accent); }
 
 /* range slider */
-.viz-range { width: 100%; accent-color: var(--accent); margin: 0.4rem 0; height: 28px; }
+.viz-range { width: 100%; accent-color: var(--accent); margin: 0.4rem 0; height: 36px; cursor: pointer; }
+
+@media (max-width: 768px), (pointer: coarse) {
+  .viz-btn, .seg button { min-height: 44px; }
+  .viz-range { height: 44px; }
+}
 
 /* small readout chips inside diagrams */
 .readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.5rem; margin-top: 0.75rem; }

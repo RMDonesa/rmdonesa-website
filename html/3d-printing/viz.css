@@ -1,6 +1,9 @@
 /* 3D printing page: layout for the interactive visuals (see js/*.js). */
 .hero-grid { display: grid; gap: 2rem; align-items: center; }
-@media (min-width: 900px) { .hero-grid { grid-template-columns: 1.3fr 1fr; } .hero-grid h1 { font-size: 2.1rem; } }
+@media (min-width: 900px) {
+  .hero.hero-grid { min-height: calc(100svh - 140px); align-content: center; grid-template-columns: 1.3fr 1fr; }
+  .hero-grid h1 { font-size: 2.1rem; }
+}
 .print-hero { margin: 0; }
 
 /* materials */

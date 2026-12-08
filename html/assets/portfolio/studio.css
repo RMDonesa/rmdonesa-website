@@ -36,6 +36,9 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg);
   color: var(--text);
+  caret-color: var(--accent);
+  scrollbar-color: var(--border-strong) var(--bg);
+  scrollbar-width: thin;
   -webkit-tap-highlight-color: rgba(56, 189, 248, 0.2);
 }
 
@@ -47,6 +50,7 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   padding: 0;
+  text-underline-offset: 3px;
 }
 
 ::selection { background: rgba(56, 189, 248, 0.28); color: #fff; }

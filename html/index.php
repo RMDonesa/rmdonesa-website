@@ -264,7 +264,7 @@ $year = date("Y");
         <a href="/automation/">Automation</a>
         <a href="/3d-printing/">RM 3D</a>
         <a href="/builds/" class="hide-xs">Builds</a>
-        <a href="/quote/" class="nav-cta">Request a Quote</a>
+        <a href="/quote/" class="nav-cta">Quote</a>
       </nav>
     </div>
   </header>

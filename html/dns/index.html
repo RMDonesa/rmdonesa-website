@@ -1,300 +1,191 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Network & DNS Cache Reset | RM Portal</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DNS &amp; Connection Cache Reset | Rey Maurice Donesa</title>
+  <meta name="description" content="Quick OS and browser DNS cache flush tool with live reachability checks for Discord, Cloudflare 1.1.1.1, and Google 8.8.8.8.">
+  <meta name="theme-color" content="#090d16">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://rmdonesa.com/dns/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/portfolio/studio.css">
   <style>
-    pre::-webkit-scrollbar {
-      height: 6px;
+    .dns-wrap { max-width: 820px; margin: 0 auto; }
+    .dns-hero { margin-bottom: 2rem; }
+    .dns-hero h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); margin-bottom: 0.65rem; }
+    .dns-hero p { color: var(--text-muted); max-width: 60ch; font-size: 0.98rem; }
+    .dns-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .dns-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem; margin-bottom: 1.25rem;
     }
-    pre::-webkit-scrollbar-thumb {
-      background-color: #374151;
-      border-radius: 4px;
+    .dns-card.is-primary { border-color: rgba(56, 189, 248, 0.35); }
+    .dns-detect { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0; }
+    .dns-k { display: block; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+    .dns-v { font-family: var(--font-mono); font-size: 0.98rem; font-weight: 700; color: var(--accent); }
+    .dns-card-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .dns-card-head h2 { font-size: 1.12rem; color: #fff; display: inline-flex; align-items: center; gap: 0.55rem; }
+    .dns-step {
+      width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center;
+      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); flex: none;
+    }
+    .dns-sub { color: var(--text-muted); font-size: 0.88rem; margin-top: 0.25rem; }
+    .probe-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+    .probe-item {
+      background: #05080f; border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.8rem 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    }
+    .probe-name { display: block; font-size: 0.85rem; font-weight: 600; color: #fff; }
+    .probe-rtt { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .probe-led { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); flex: none; }
+    .probe-led.is-wait { background: #fbbf24; }
+    .probe-led.is-ok { background: var(--ok); }
+    .probe-led.is-fail { background: #f87171; }
+    .dns-steps {
+      list-style: decimal inside; background: #05080f; border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.9rem 1rem; margin-bottom: 1rem;
+      font-size: 0.88rem; color: #cbd5e1; display: grid; gap: 0.45rem;
+    }
+    .dns-steps kbd {
+      font-family: var(--font-mono); font-size: 0.8em; background: var(--surface-elevated);
+      border: 1px solid var(--border-strong); border-radius: 4px; padding: 0.1rem 0.4rem; color: #fff;
+    }
+    .dns-pre {
+      background: #05080f; border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.95rem 1rem; font-family: var(--font-mono); font-size: 0.82rem; color: #7dd3fc;
+      overflow-x: auto; white-space: pre-wrap; word-break: break-word; user-select: all; line-height: 1.55;
+    }
+    .dns-toast {
+      margin-top: 0.65rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--ok); min-height: 1.25em;
+    }
+    .dns-url-box {
+      display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+      margin-top: 0.85rem; background: #05080f; border: 1px solid var(--border); border-radius: 8px; padding: 0.65rem 0.85rem;
+    }
+    .dns-url-box[hidden] { display: none; }
+    .dns-url-box code { font-family: var(--font-mono); font-size: 0.82rem; color: #7dd3fc; flex: 1; word-break: break-all; user-select: all; }
+    .dns-card .btn { min-height: 44px; padding: 0.55rem 1rem; font-size: 0.86rem; }
+    @media (max-width: 640px) {
+      .dns-grid-2, .probe-grid { grid-template-columns: 1fr; }
+      .dns-card-head .btn, .dns-url-box .btn { width: 100%; }
     }
   </style>
+  <script src="/dns/dns.js" defer></script>
 </head>
-<body class="bg-gray-950 text-gray-200 font-sans min-h-screen p-4 sm:p-8 flex flex-col justify-between">
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <div class="max-w-3xl mx-auto w-full space-y-6">
-
-    <!-- Header Section -->
-    <div class="text-center space-y-2 border-b border-gray-800 pb-6">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-400 text-xs font-mono font-bold tracking-wide mb-1">
-        <span>🌐</span> RM DIAGNOSTICS
-      </div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">DNS & Connection Cache Reset</h1>
-      <p class="text-xs sm:text-sm text-gray-400 max-w-lg mx-auto">
-        Clear stale ISP sinkhole entries, reset socket memory pools, and restore access to blocked services.
-      </p>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="/" class="brand" translate="no">RM<span>.DONESA</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/automation/">Automation</a>
+        <a href="/3d-printing/">RM 3D</a>
+        <a href="/builds/" class="hide-xs">Builds</a>
+        <a href="/quote/" class="nav-cta">Quote</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- Client Diagnostics Badge Grid -->
-    <div class="grid grid-cols-2 gap-3 sm:gap-4">
-      <div class="bg-gray-900/80 p-4 rounded-xl border border-gray-800 flex items-center gap-3.5 shadow-sm">
-        <span class="text-3xl" id="client-os-icon">💻</span>
-        <div>
-          <span class="text-[10px] text-gray-500 uppercase font-bold tracking-widest block">Your System</span>
-          <span id="client-os-text" class="text-sm font-mono font-bold text-teal-300">Detecting...</span>
-        </div>
-      </div>
-      <div class="bg-gray-900/80 p-4 rounded-xl border border-gray-800 flex items-center gap-3.5 shadow-sm">
-        <span class="text-3xl" id="client-browser-icon">🌐</span>
-        <div>
-          <span class="text-[10px] text-gray-500 uppercase font-bold tracking-widest block">Active Browser</span>
-          <span id="client-browser-text" class="text-sm font-mono font-bold text-teal-300">Detecting...</span>
-        </div>
-      </div>
-    </div>
+  <main id="main" class="wrapper">
+    <div class="dns-wrap">
+      <section class="dns-hero">
+        <h1>DNS &amp; Connection Cache Reset</h1>
+        <p>Clear stale ISP sinkhole entries, reset browser socket pools, and verify live reachability from your device.</p>
+      </section>
 
-    <!-- Live Reachability Probe -->
-    <div class="bg-gray-900/80 p-5 rounded-2xl border border-gray-800 shadow-inner space-y-3">
-      <div class="flex justify-between items-center">
-        <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Connection Reachability</span>
-        <button onclick="runDnsProbes()" class="text-xs bg-teal-600 hover:bg-teal-500 text-white font-bold px-3 py-1.5 rounded-lg transition-all active:scale-95 flex items-center gap-1">
-          <span>🔄</span> Re-test
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        <div class="bg-gray-950 p-3 rounded-xl border border-gray-800/80 flex items-center justify-between">
+      <div class="dns-grid-2">
+        <div class="dns-card dns-detect">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </span>
           <div>
-            <span class="text-xs text-white font-bold block">Discord</span>
-            <span id="probe-discord-rtt" class="text-[11px] font-mono text-gray-400">Testing...</span>
+            <span class="dns-k">Detected System</span>
+            <span id="client-os-text" class="dns-v">Detecting...</span>
           </div>
-          <div id="probe-discord-led" class="w-3 h-3 rounded-full bg-gray-700"></div>
         </div>
-        <div class="bg-gray-950 p-3 rounded-xl border border-gray-800/80 flex items-center justify-between">
+        <div class="dns-card dns-detect">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </span>
           <div>
-            <span class="text-xs text-white font-bold block">Cloudflare (1.1.1.1)</span>
-            <span id="probe-cf-rtt" class="text-[11px] font-mono text-gray-400">Testing...</span>
+            <span class="dns-k">Active Browser</span>
+            <span id="client-browser-text" class="dns-v">Detecting...</span>
           </div>
-          <div id="probe-cf-led" class="w-3 h-3 rounded-full bg-gray-700"></div>
         </div>
-        <div class="bg-gray-950 p-3 rounded-xl border border-gray-800/80 flex items-center justify-between">
+      </div>
+
+      <section class="dns-card" aria-labelledby="probe-heading">
+        <div class="dns-card-head">
+          <h2 id="probe-heading">Connection Reachability</h2>
+          <button type="button" id="btn-retest" class="btn btn-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+            Re-test
+          </button>
+        </div>
+        <div class="probe-grid">
+          <div class="probe-item">
+            <div><span class="probe-name">Discord</span><span id="probe-discord-rtt" class="probe-rtt">Probing...</span></div>
+            <span id="probe-discord-led" class="probe-led" aria-hidden="true"></span>
+          </div>
+          <div class="probe-item">
+            <div><span class="probe-name">Cloudflare (1.1.1.1)</span><span id="probe-cf-rtt" class="probe-rtt">Probing...</span></div>
+            <span id="probe-cf-led" class="probe-led" aria-hidden="true"></span>
+          </div>
+          <div class="probe-item">
+            <div><span class="probe-name">Google (8.8.8.8)</span><span id="probe-google-rtt" class="probe-rtt">Probing...</span></div>
+            <span id="probe-google-led" class="probe-led" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="dns-card is-primary" aria-labelledby="step1-heading">
+        <div class="dns-card-head">
           <div>
-            <span class="text-xs text-white font-bold block">Google (8.8.8.8)</span>
-            <span id="probe-google-rtt" class="text-[11px] font-mono text-gray-400">Testing...</span>
+            <h2 id="step1-heading"><span class="dns-step">1</span> Flush System DNS Resolver</h2>
+            <p class="dns-sub">Run this command to clear stale or sinkholed records cached by your operating system.</p>
           </div>
-          <div id="probe-google-led" class="w-3 h-3 rounded-full bg-gray-700"></div>
+          <button type="button" id="btn-copy-dns" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Command
+          </button>
         </div>
-      </div>
-    </div>
+        <ol id="os-steps-list" class="dns-steps"></ol>
+        <pre id="os-flush-command" class="dns-pre">Loading command...</pre>
+        <p id="copy-toast" class="dns-toast" role="status" aria-live="polite"></p>
+      </section>
 
-    <!-- Step 1: Terminal Flush Command Box -->
-    <div class="bg-gray-900/80 p-5 sm:p-6 rounded-2xl border border-teal-500/30 shadow-xl space-y-4">
-      <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
-        <div>
-          <h2 class="text-base font-bold text-white flex items-center gap-2">
-            <span class="bg-teal-500/20 text-teal-400 w-5 h-5 rounded-full flex items-center justify-center text-xs font-mono font-bold">1</span>
-            Flush System DNS Resolver
-          </h2>
-          <p class="text-xs text-gray-400 mt-0.5">Run this command to clear poisoned/sinkholed records held by your operating system.</p>
+      <section class="dns-card" aria-labelledby="step2-heading">
+        <div class="dns-card-head">
+          <h2 id="step2-heading"><span class="dns-step">2</span> Reset Browser Socket Pools</h2>
         </div>
-        <button onclick="copyDnsCmd()" id="btn-copy-dns" class="bg-teal-600 hover:bg-teal-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs tracking-wider transition-all active:scale-95 shadow-md flex items-center justify-center gap-1.5 shrink-0">
-          <span>📋</span> Copy Command
-        </button>
-      </div>
+        <p id="browser-instructions-text" class="dns-sub"></p>
+        <div id="browser-url-box" class="dns-url-box" hidden>
+          <code id="browser-internal-url"></code>
+          <button type="button" id="btn-copy-url" class="btn btn-outline">Copy URL</button>
+        </div>
+      </section>
+    </div>
+  </main>
 
-      <!-- Instruction List -->
-      <ol id="os-steps-list" class="list-decimal list-inside text-xs text-gray-300 space-y-1.5 bg-gray-950/70 p-3.5 rounded-xl border border-gray-800/80 leading-relaxed"></ol>
-
-      <!-- Terminal Command Display -->
-      <div class="relative">
-        <pre id="os-flush-command" class="bg-gray-950 text-teal-300 font-mono text-xs p-4 rounded-xl border border-gray-800 overflow-x-auto select-all whitespace-pre-wrap leading-relaxed">Loading command...</pre>
-      </div>
-      <div id="copy-toast" class="hidden text-green-400 font-bold text-xs text-center animate-pulse">
-        ✅ Command copied to clipboard!
+  <footer>
+    <div class="wrap footer-inner">
+      <p>&copy; 2026 Rey Maurice Donesa · General Santos City, Philippines. Network Utilities.</p>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/automation/">Automation</a>
+        <a href="/3d-printing/">RM 3D</a>
+        <a href="/builds/">Builds</a>
+        <a href="/quote/">Quote</a>
       </div>
     </div>
-
-    <!-- Step 2: Browser Memory / Socket Pool Flush -->
-    <div id="browser-flush-section" class="bg-gray-900/80 p-5 sm:p-6 rounded-2xl border border-gray-800 space-y-3">
-      <h2 class="text-base font-bold text-white flex items-center gap-2">
-        <span class="bg-amber-500/20 text-amber-400 w-5 h-5 rounded-full flex items-center justify-center text-xs font-mono font-bold">2</span>
-        Reset Browser Socket Pools
-      </h2>
-      <p id="browser-instructions-text" class="text-xs text-gray-300 leading-relaxed"></p>
-
-      <div id="browser-url-box" class="hidden flex items-center gap-2 bg-gray-950 p-3 rounded-xl border border-gray-800">
-        <code id="browser-internal-url" class="font-mono text-teal-300 text-xs flex-1 select-all break-all"></code>
-        <button onclick="copyBrowserUrl()" class="bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs px-3 py-1.5 rounded-lg border border-gray-700 transition-all shrink-0">
-          Copy URL
-        </button>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Footer -->
-  <div class="mt-8 text-center text-xs text-gray-600 font-mono">
-    rmdonesa.com • Network Utilities
-  </div>
-
-  <script>
-    let activeInternalUrl = "";
-
-    function initDnsReset() {
-      const ua = navigator.userAgent;
-      let os = "Desktop";
-      let osIcon = "💻";
-      let browser = "Unknown";
-      let browserIcon = "🌐";
-      let cmd = "";
-      let steps = [];
-      let browserNote = "";
-      activeInternalUrl = "";
-
-      const isMac = /Macintosh|Mac OS X/i.test(ua);
-      const isWin = /Windows/i.test(ua);
-      const isLinux = /Linux/i.test(ua) && !/Android/i.test(ua);
-      const isAndroid = /Android/i.test(ua);
-      const isIOS = /iPhone|iPad|iPod/i.test(ua);
-
-      const isEdge = /Edg\//i.test(ua);
-      const isChrome = /Chrome\//i.test(ua) && !isEdge;
-      const isFirefox = /Firefox\//i.test(ua);
-      const isSafari = /Safari\//i.test(ua) && !isChrome && !isEdge;
-
-      // Platform Detection & OS Scripts
-      if (isMac) {
-        os = "macOS";
-        osIcon = "🍎";
-        steps = [
-          "Press <kbd class='bg-gray-800 px-1.5 py-0.5 rounded text-gray-200 border border-gray-700 font-mono'>Cmd + Space</kbd>, type <strong>Terminal</strong>, and press <strong>Enter</strong>.",
-          "Click the <strong>Copy Command</strong> button above.",
-          "Paste it into the Terminal (<kbd class='bg-gray-800 px-1.5 py-0.5 rounded text-gray-200 border border-gray-700 font-mono'>Cmd + V</kbd>), press <strong>Enter</strong>, and enter your Mac password if prompted."
-        ];
-        if (isEdge) {
-          cmd = 'sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder; killall "Microsoft Edge" 2>/dev/null; sleep 1; open -a "Microsoft Edge"';
-        } else if (isChrome) {
-          cmd = 'sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder; killall "Google Chrome" 2>/dev/null; sleep 1; open -a "Google Chrome"';
-        } else {
-          cmd = "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder";
-        }
-      } else if (isWin) {
-        os = "Windows";
-        osIcon = "🪟";
-        steps = [
-          "Press <kbd class='bg-gray-800 px-1.5 py-0.5 rounded text-gray-200 border border-gray-700 font-mono'>Win + R</kbd>, type <strong>cmd</strong>, and press <kbd class='bg-gray-800 px-1.5 py-0.5 rounded text-gray-200 border border-gray-700 font-mono'>Ctrl + Shift + Enter</kbd> (Run as Admin).",
-          "Click the <strong>Copy Command</strong> button above.",
-          "Right-click inside the Command Prompt to paste, then press <strong>Enter</strong>."
-        ];
-        if (isEdge) {
-          cmd = 'ipconfig /flushdns && taskkill /F /IM msedge.exe /T 2>nul & timeout /t 1 /nobreak >nul & start msedge';
-        } else if (isChrome) {
-          cmd = 'ipconfig /flushdns && taskkill /F /IM chrome.exe /T 2>nul & timeout /t 1 /nobreak >nul & start chrome';
-        } else {
-          cmd = "ipconfig /flushdns";
-        }
-      } else if (isLinux) {
-        os = "Linux";
-        osIcon = "🐧";
-        steps = [
-          "Open your Terminal (<kbd class='bg-gray-800 px-1.5 py-0.5 rounded text-gray-200 border border-gray-700 font-mono'>Ctrl + Alt + T</kbd>).",
-          "Copy and paste the command below, then press <strong>Enter</strong>."
-        ];
-        cmd = "sudo resolvectl flush-caches || sudo systemd-resolve --flush-caches";
-      } else if (isAndroid || isIOS) {
-        os = isAndroid ? "Android" : "iOS";
-        osIcon = "📱";
-        steps = [
-          "Swipe down your notifications / Control Center.",
-          "Toggle <strong>Airplane Mode ON</strong> for 5 seconds, then turn it <strong>OFF</strong>.",
-          "Force-quit your browser and Discord app from the app switcher, then relaunch."
-        ];
-        cmd = "# Mobile devices do not support terminal scripts directly.\n# Toggling Airplane Mode forces a fresh DHCP lease and resets DNS tables.";
-      }
-
-      // Browser Detection & In-Memory Instructions
-      if (isEdge) {
-        browser = "Microsoft Edge";
-        browserIcon = "🌊";
-        activeInternalUrl = "edge://net-internals/#sockets";
-        browserNote = "Edge keeps active socket pools and DNS caches in memory even after an OS flush. Open the URL below in a new tab, then click <strong>'Flush socket pools'</strong> and <strong>'Clear host cache'</strong>.";
-      } else if (isChrome) {
-        browser = "Google Chrome";
-        browserIcon = "🟡";
-        activeInternalUrl = "chrome://net-internals/#sockets";
-        browserNote = "Chrome maintains independent socket pools and DNS caches in memory. Open the URL below in a new tab, then click <strong>'Flush socket pools'</strong> and <strong>'Clear host cache'</strong>.";
-      } else if (isFirefox) {
-        browser = "Mozilla Firefox";
-        browserIcon = "🦊";
-        browserNote = "Firefox manages an independent internal cache that automatically expires every 60 seconds. A full browser restart (Quit and reopen) clears it immediately.";
-      } else if (isSafari) {
-        browser = "Apple Safari";
-        browserIcon = "🧭";
-        browserNote = "Safari passes all lookups directly to macOS's native system resolver (<code class='font-mono text-teal-400'>mDNSResponder</code>). Running the command in Step 1 clears Safari automatically.";
-      }
-
-      // Render to DOM
-      document.getElementById('client-os-icon').innerText = osIcon;
-      document.getElementById('client-os-text').innerText = os;
-      document.getElementById('client-browser-icon').innerText = browserIcon;
-      document.getElementById('client-browser-text').innerText = browser;
-      document.getElementById('os-flush-command').innerText = cmd;
-
-      const stepsList = document.getElementById('os-steps-list');
-      stepsList.innerHTML = steps.map(s => `<li>${s}</li>`).join('');
-
-      const browserNoteEl = document.getElementById('browser-instructions-text');
-      const browserUrlBox = document.getElementById('browser-url-box');
-      const browserInternalUrlEl = document.getElementById('browser-internal-url');
-
-      browserNoteEl.innerHTML = browserNote;
-      if (activeInternalUrl) {
-        browserUrlBox.classList.remove('hidden');
-        browserInternalUrlEl.innerText = activeInternalUrl;
-      } else {
-        browserUrlBox.classList.add('hidden');
-      }
-
-      runDnsProbes();
-    }
-
-    function copyDnsCmd() {
-      const text = document.getElementById('os-flush-command').innerText;
-      navigator.clipboard.writeText(text).then(() => {
-        const toast = document.getElementById('copy-toast');
-        toast.classList.remove('hidden');
-        setTimeout(() => toast.classList.add('hidden'), 2500);
-      });
-    }
-
-    function copyBrowserUrl() {
-      if (!activeInternalUrl) return;
-      navigator.clipboard.writeText(activeInternalUrl).then(() => {
-        alert("Copied " + activeInternalUrl + " to clipboard. Paste it into your address bar!");
-      });
-    }
-
-    function testProbeTarget(url, ledId, rttId) {
-      const led = document.getElementById(ledId);
-      const rtt = document.getElementById(rttId);
-      rtt.innerText = "Probing...";
-      led.className = "w-3 h-3 rounded-full bg-yellow-500 animate-ping";
-
-      const start = performance.now();
-      fetch(url, { mode: 'no-cors', cache: 'no-store' })
-        .then(() => {
-          const elapsed = Math.round(performance.now() - start);
-          rtt.innerText = `${elapsed} ms (OK)`;
-          led.className = "w-3 h-3 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]";
-        })
-        .catch(() => {
-          rtt.innerText = "Sinkholed / Blocked";
-          led.className = "w-3 h-3 rounded-full bg-red-600 animate-pulse";
-        });
-    }
-
-    function runDnsProbes() {
-      testProbeTarget('https://discord.com/favicon.ico?' + Date.now(), 'probe-discord-led', 'probe-discord-rtt');
-      testProbeTarget('https://1.1.1.1/cdn-cgi/trace?' + Date.now(), 'probe-cf-led', 'probe-cf-rtt');
-      testProbeTarget('https://www.google.com/favicon.ico?' + Date.now(), 'probe-google-led', 'probe-google-rtt');
-    }
-
-    document.addEventListener("DOMContentLoaded", initDnsReset);
-  </script>
+  </footer>
 </body>
 </html>
