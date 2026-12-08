@@ -39,7 +39,9 @@
   <link rel="stylesheet" href="/assets/portfolio/studio.css">
   <link rel="stylesheet" href="/assets/portfolio/motion.css">
   <link rel="stylesheet" href="/assets/portfolio/article.css">
+  <link rel="stylesheet" href="/assets/portfolio/scene-3d.css">
   <script src="/assets/portfolio/motion.js" defer></script>
+  <script src="/assets/portfolio/net-viewer.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -82,6 +84,17 @@
     <li><strong>Firewall hardening</strong> and clean address lists, without breaking the services you actually use.</li>
     <li><strong>1-click router dashboards.</strong> Reboots, ISP switching and lease clearing as buttons on a web page, plus scheduled off-site config backups.</li>
   </ul>
+
+  <h2>Interactive 3D network layout</h2>
+  <p>Explore how traffic flows from the WAN fiber and zero-idle backup modem through the MikroTik hEX and Ruijie 8-port switch out to the Ruijie BE5100 Wi-Fi 7 AP, Orange Pi controller, UGREEN NAS DXP2800, and downstream switches. Click <strong>Cut Fiber</strong> to watch failover in action.</p>
+  <div class="scene-3d-wrap">
+    <div class="scene-3d-host" id="net-3d-host">
+      <div class="scene-3d-fallback">
+        <strong>Network Layout (WAN → MikroTik hEX → Ruijie RG-ES208GC → BE5100 AP / Orange Pi / NAS DXP2800)</strong>
+        Primary fiber and zero-idle backup terminate at the MikroTik hEX, feeding an 8-port managed switch that branches to the Ruijie BE5100 Pro Wi-Fi 7 AP, Orange Pi Zero 3, UGREEN NASync DXP2800, and downstream switches.
+      </div>
+    </div>
+  </div>
 
   <h2>Built for local ISPs</h2>
   <p>My own rack runs PLDT fiber as the main line with DITO and Converge as backups, so failover between local providers is something I test every day, not a lab exercise. Any backup with its own modem or router can be wired in the same way, whether LTE, 5G or a second fiber line.</p>

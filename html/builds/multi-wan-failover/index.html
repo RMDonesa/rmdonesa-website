@@ -39,8 +39,10 @@
   <link rel="stylesheet" href="/assets/portfolio/motion.css">
   <link rel="stylesheet" href="/assets/portfolio/article.css">
   <link rel="stylesheet" href="/automation/viz.css">
+  <link rel="stylesheet" href="/assets/portfolio/scene-3d.css">
   <script src="/assets/portfolio/motion.js" defer></script>
   <script src="/automation/js/failover-sim.js" defer></script>
+  <script src="/assets/portfolio/net-viewer.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -105,6 +107,17 @@
     <li>A failed main line is detected in under 15 seconds.</li>
     <li>Backup data is metered and protected automatically until the fiber returns.</li>
   </ul>
+
+  <h2>Interactive 3D network layout</h2>
+  <p>Inspect the real hardware chain — WAN fiber and backup modem into the MikroTik hEX, through the Ruijie 8-port switch out to the Ruijie BE5100 Pro AP, Orange Pi Zero 3, and UGREEN NAS DXP2800. Use <strong>Cut Fiber</strong> to trigger the backup route.</p>
+  <div class="scene-3d-wrap">
+    <div class="scene-3d-host" id="net-3d-host">
+      <div class="scene-3d-fallback">
+        <strong>Network Layout (WAN → MikroTik hEX → Ruijie RG-ES208GC → BE5100 AP / Orange Pi / NAS DXP2800)</strong>
+        Primary fiber and zero-idle backup feed the MikroTik hEX and managed switch, branching to the Ruijie BE5100 Pro AP, Orange Pi Zero 3, UGREEN NASync DXP2800, and edge switches.
+      </div>
+    </div>
+  </div>
 
   <h2>Try the simulation</h2>
   <p>Cut the fiber and watch the router bring the backup up.</p>

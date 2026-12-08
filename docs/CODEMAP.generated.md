@@ -61,10 +61,15 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/assets/portfolio/article.css` | 117 |  |
 | `html/assets/portfolio/motion.css` | 167 |  |
 | `html/assets/portfolio/motion.js` | 113 |  |
+| `html/assets/portfolio/net-3d.js` | 247 |  |
+| `html/assets/portfolio/net-viewer.js` | 218 |  |
 | `html/assets/portfolio/rack-3d-internals.js` | 172 |  |
 | `html/assets/portfolio/rack-3d-parts.js` | 316 |  |
 | `html/assets/portfolio/rack-3d.js` | 372 |  |
 | `html/assets/portfolio/rack-viewer.js` | 278 |  |
+| `html/assets/portfolio/scene-3d.css` | 79 |  |
+| `html/assets/portfolio/solar-3d.js` | 262 |  |
+| `html/assets/portfolio/solar-viewer.js` | 212 |  |
 | `html/assets/portfolio/stl-viewer.js` | 140 |  |
 | `html/assets/portfolio/studio.css` | 247 |  |
 | `html/automation/index.html` | 1036 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
@@ -84,10 +89,10 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/builds/3d-printed-5u-rack/index.html` | 141 | 3D-Printed 5U Modular Network Rack | GenSan Build Log |
 | `html/builds/dc-ups-network-rack/index.html` | 146 | 24V LiFePO4 Direct-DC UPS for a Network Rack | Build Log |
 | `html/builds/earthquake-siren-alerts/index.html` | 139 | Earthquake Siren &amp; Voice Alert System | GenSan Build Log |
-| `html/builds/multi-wan-failover/index.html` | 152 | Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log |
+| `html/builds/multi-wan-failover/index.html` | 165 | Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log |
 | `html/builds/orange-pi-home-server/index.html` | 152 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan |
 | `html/builds/petg-enclosures/index.html` | 178 | Custom PETG Enclosures &amp; Rack Trays | GenSan Build Log |
-| `html/builds/solar-inverter-cooling-dashboard/index.html` | 151 | Solar Inverter Cooling Dashboard | GenSan Build Log |
+| `html/builds/solar-inverter-cooling-dashboard/index.html` | 164 | Solar Inverter Cooling Dashboard | GenSan Build Log |
 | `html/dns/dns.js` | 161 |  |
 | `html/dns/index.html` | 192 | DNS &amp; Connection Cache Reset | Rey Maurice Donesa |
 | `html/quote/index.html` | 251 | Request a Quote | Rey Maurice Donesa — GenSan |
@@ -110,8 +115,8 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/redtop/viewer/vouchers.php` | 19 |  |
 | `html/services/index.html` | 110 | Services: Solar, MikroTik, IoT &amp; 3D Printing | Rey Dones |
 | `html/services/iot-automation/index.html` | 146 | Offline-First IoT &amp; Home Automation in GenSan | Rey Done |
-| `html/services/mikrotik-network/index.html` | 143 | MikroTik Network Setup &amp; Hotspots in GenSan | Rey Donesa |
-| `html/services/solar-automation/index.html` | 146 | Solar Automation &amp; Monitoring in GenSan | Rey Donesa |
+| `html/services/mikrotik-network/index.html` | 156 | MikroTik Network Setup &amp; Hotspots in GenSan | Rey Donesa |
+| `html/services/solar-automation/index.html` | 159 | Solar Automation &amp; Monitoring in GenSan | Rey Donesa |
 | `lib/env.php` | 27 |  |
 | `lib/voucher_auth.php` | 77 |  |
 | `movies/OthersMain.html` | 25 | RM Anime Stream |
@@ -362,7 +367,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/builds/earthquake-siren-alerts/index.html (139 lines)
 
 
-## html/builds/multi-wan-failover/index.html (152 lines)
+## html/builds/multi-wan-failover/index.html (165 lines)
 
 
 ## html/builds/orange-pi-home-server/index.html (152 lines)
@@ -371,7 +376,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/builds/petg-enclosures/index.html (178 lines)
 
 
-## html/builds/solar-inverter-cooling-dashboard/index.html (151 lines)
+## html/builds/solar-inverter-cooling-dashboard/index.html (164 lines)
 
 
 ## html/dns/index.html (192 lines)
@@ -441,10 +446,10 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/services/iot-automation/index.html (146 lines)
 
 
-## html/services/mikrotik-network/index.html (143 lines)
+## html/services/mikrotik-network/index.html (156 lines)
 
 
-## html/services/solar-automation/index.html (146 lines)
+## html/services/solar-automation/index.html (159 lines)
 
 
 ## movies/anime.html (67 lines)
@@ -518,6 +523,27 @@ Feature-level map: `docs/CODEMAP.md`.
 - 109 `init()`
 
 
+## html/assets/portfolio/net-3d.js (247 lines)
+
+**Functions**
+
+- 197 `makeLink()`
+- 219 `update()`
+
+
+## html/assets/portfolio/net-viewer.js (218 lines)
+
+**Functions**
+
+- 27 `mountViewer()`
+- 118 `syncFailover()`
+- 128 `syncSpin()`
+- 133 `selectPart()`
+- 169 `resize()`
+- 179 `tick()`
+- 199 `start()`
+
+
 ## html/assets/portfolio/rack-3d-internals.js (172 lines)
 
 **Functions**
@@ -552,6 +578,25 @@ Feature-level map: `docs/CODEMAP.md`.
 - 169 `pickPart()`
 - 226 `tick()`
 - 240 `start()`
+
+
+## html/assets/portfolio/solar-3d.js (262 lines)
+
+**Functions**
+
+- 219 `update()`
+
+
+## html/assets/portfolio/solar-viewer.js (212 lines)
+
+**Functions**
+
+- 31 `mountViewer()`
+- 122 `syncState()`
+- 137 `selectPart()`
+- 170 `resize()`
+- 180 `tick()`
+- 194 `start()`
 
 
 ## html/assets/portfolio/stl-viewer.js (140 lines)

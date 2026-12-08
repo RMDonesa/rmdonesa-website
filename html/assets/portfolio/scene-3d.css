@@ -1,0 +1,78 @@
+/* Shared styles for interactive Three.js system scenes (Solar Cooling & Network Topology).
+   Desktop (>=768px, no reduced motion) mounts WebGL; mobile/reduced-motion keeps clean fallback. */
+.scene-3d-wrap { margin: 1.35rem 0 1.65rem; }
+.scene-3d-host {
+  position: relative; overflow: hidden;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.08), transparent 68%),
+    linear-gradient(var(--grid-line, rgba(148, 163, 184, 0.07)) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid-line, rgba(148, 163, 184, 0.07)) 1px, transparent 1px) 0 0 / 24px 24px,
+    #070c15;
+}
+.scene-3d-fallback {
+  padding: 1.25rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.55;
+}
+.scene-3d-fallback strong { color: #fff; display: block; margin-bottom: 0.35rem; font-family: var(--font-display); }
+.scene-3d-host.is-3d { aspect-ratio: 16 / 10; }
+.scene-3d-host.is-3d .scene-3d-fallback { display: none; }
+.scene-3d-canvas {
+  position: absolute; inset: 0 0 48px 0; cursor: grab; touch-action: none;
+}
+.scene-3d-canvas:active { cursor: grabbing; }
+.scene-3d-canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.scene-3d-canvas canvas { display: block; width: 100%; height: 100%; }
+
+.scene-3d-badge {
+  position: absolute; top: 0.7rem; left: 0.75rem; z-index: 2; pointer-events: none;
+  display: flex; flex-wrap: wrap; gap: 0.45rem;
+}
+.scene-pill {
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 0.28rem 0.6rem; border-radius: 6px;
+  background: rgba(9, 13, 22, 0.86); border: 1px solid var(--border-strong); color: #e2e8f0;
+}
+.scene-pill.ok { border-color: rgba(74, 222, 128, 0.5); color: var(--ok, #4ade80); }
+.scene-pill.warn { border-color: rgba(251, 191, 36, 0.55); color: var(--warn, #fbbf24); }
+.scene-pill.fault { border-color: rgba(248, 113, 113, 0.55); color: var(--fault, #f87171); }
+
+.scene-3d-hud {
+  position: absolute; inset: auto 0 0 0; height: 48px; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  padding: 0 0.7rem; background: rgba(9, 13, 22, 0.94); border-top: 1px solid var(--border);
+}
+.scene-3d-tag {
+  font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.scene-3d-btns { display: flex; gap: 0.35rem; flex: none; align-items: center; }
+.scene-3d-btns .viz-btn { min-height: 32px; padding: 0.32rem 0.6rem; font-size: 0.72rem; }
+.scene-3d-btns .viz-btn[aria-pressed="true"] {
+  border-color: var(--accent); color: var(--accent); background: var(--accent-soft);
+}
+.scene-3d-btns .viz-btn.is-fault {
+  border-color: rgba(248, 113, 113, 0.6); color: #f87171; background: rgba(248, 113, 113, 0.12);
+}
+
+.scene-anatomy {
+  margin-top: 0.65rem; padding: 0.75rem 0.85rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+}
+.scene-anatomy-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.scene-part-btn {
+  font: 600 0.72rem/1 var(--font-mono); color: var(--text-muted);
+  background: #0b111d; border: 1px solid var(--border); border-radius: 6px;
+  padding: 0.45rem 0.65rem; min-height: 34px; cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+.scene-part-btn:hover { border-color: var(--accent); color: #fff; }
+.scene-part-btn[aria-pressed="true"] {
+  border-color: var(--accent); color: var(--accent); background: var(--accent-soft);
+}
+.scene-part-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.scene-spec-line {
+  margin-top: 0.6rem; padding-top: 0.55rem; border-top: 1px solid var(--border);
+  font-size: 0.84rem; color: var(--text-muted); line-height: 1.45;
+}
+.scene-spec-line strong { color: #fff; font-weight: 600; }

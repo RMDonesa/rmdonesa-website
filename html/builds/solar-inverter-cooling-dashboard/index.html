@@ -39,8 +39,10 @@
   <link rel="stylesheet" href="/assets/portfolio/motion.css">
   <link rel="stylesheet" href="/assets/portfolio/article.css">
   <link rel="stylesheet" href="/automation/viz.css">
+  <link rel="stylesheet" href="/assets/portfolio/scene-3d.css">
   <script src="/assets/portfolio/motion.js" defer></script>
   <script src="/automation/js/thermal.js" defer></script>
+  <script src="/assets/portfolio/solar-viewer.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -104,6 +106,17 @@
     <li>No cloud lag on fan triggers: the command goes straight over the LAN.</li>
     <li>One screen instead of three apps, and alerts that escalate on their own.</li>
   </ul>
+
+  <h2>Interactive 3D cooling loop</h2>
+  <p>Rotate the scene, switch sun load presets, or toggle Auto Fan off and on to see the inverter heatsink, LAN trigger, and exhaust fan react in real time.</p>
+  <div class="scene-3d-wrap">
+    <div class="scene-3d-host" id="solar-3d-host">
+      <div class="scene-3d-fallback">
+        <strong>Solar Cooling Loop (PV → Inverter → Orange Pi → Exhaust Fan)</strong>
+        PV strings feed the GoodWe hybrid inverter; the Orange Pi Zero 3 polls core temperature over LAN and triggers external cooling fans at 50°C (off at 40°C).
+      </div>
+    </div>
+  </div>
 
   <h2>Try the simulation</h2>
   <p>Switch the fan logic off and on to compare the inverter temperature over one sunny day.</p>

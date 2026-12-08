@@ -39,7 +39,9 @@
   <link rel="stylesheet" href="/assets/portfolio/studio.css">
   <link rel="stylesheet" href="/assets/portfolio/motion.css">
   <link rel="stylesheet" href="/assets/portfolio/article.css">
+  <link rel="stylesheet" href="/assets/portfolio/scene-3d.css">
   <script src="/assets/portfolio/motion.js" defer></script>
+  <script src="/assets/portfolio/solar-viewer.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -82,6 +84,17 @@
     <li><strong>Battery-aware rules</strong>: charge windows and cutoffs by voltage or state of charge, so a relay-controlled charger stops at the level you set.</li>
     <li><strong>Direct-DC backup for network gear</strong>: a LiFePO4 battery on the same DC bus as the mains supply, so routers and the dashboard host never reboot on a power blink.</li>
   </ul>
+
+  <h2>Interactive 3D cooling loop</h2>
+  <p>Inspect how the solar array, hybrid inverter, Orange Pi controller, and external exhaust fan interact. Switch between Morning, Midday, and Peak Sun, or toggle Auto Fan to see the 50°C LAN cooling response.</p>
+  <div class="scene-3d-wrap">
+    <div class="scene-3d-host" id="solar-3d-host">
+      <div class="scene-3d-fallback">
+        <strong>Solar Cooling Loop (PV → Inverter → Orange Pi → Exhaust Fan)</strong>
+        PV strings feed the hybrid inverter; the Orange Pi Zero 3 polls core temperature over LAN every 300s and switches the external exhaust fan on at 50°C (holding until 40°C), dropping peak core temperature by ~15°C.
+      </div>
+    </div>
+  </div>
 
   <h2>Offline first, on purpose</h2>
   <p>Relays, fans, sirens and battery readings from an ESP32 all run on your local network. When the internet drops, they keep working, because nothing waits for a cloud server to answer. Readings that only exist in a vendor's cloud app pause until the connection is back. Where an inverter or battery can be read on the LAN, I read it there instead.</p>
