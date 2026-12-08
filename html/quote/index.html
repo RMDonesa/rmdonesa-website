@@ -94,6 +94,23 @@
       border-color: rgba(56, 189, 248, 0.35);
       color: var(--text);
     }
+    .contact-hint {
+      margin: -0.35rem 0 0;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+    .messenger-handoff {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+    .messenger-handoff .btn {
+      min-height: 44px;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.05rem;
+    }
     .alt-contact {
       margin-top: 2rem;
       padding-top: 1.5rem;
@@ -106,7 +123,7 @@
     @media (max-width: 640px) {
       .quote-card { padding: 1.35rem; }
       .form-row { grid-template-columns: 1fr; }
-      .form-actions .btn { width: 100%; }
+      .form-actions .btn, .messenger-handoff .btn { width: 100%; }
     }
   </style>
   <script type="application/ld+json">
@@ -187,19 +204,8 @@
             <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" placeholder="Juan Dela Cruz">
           </div>
           <div class="field">
-            <label for="phone">Mobile / Phone number<span class="req" aria-hidden="true">*</span></label>
-            <input type="tel" id="phone" name="phone" required maxlength="40" autocomplete="tel" placeholder="09XX XXX XXXX">
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="field">
-            <label for="email">Email <span class="hint">(optional)</span></label>
-            <input type="email" id="email" name="email" maxlength="120" autocomplete="email" placeholder="you@example.com">
-          </div>
-          <div class="field">
-            <label for="contact_pref">Preferred way to reply</label>
-            <select id="contact_pref" name="contact_pref">
+            <label for="contact_pref">Preferred way to reply<span class="req" aria-hidden="true">*</span></label>
+            <select id="contact_pref" name="contact_pref" required>
               <option value="SMS / Call">SMS / Call</option>
               <option value="Email">Email</option>
               <option value="Messenger">Facebook Messenger</option>
@@ -207,6 +213,19 @@
             </select>
           </div>
         </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="phone">Mobile / Phone number<span id="phoneReq" class="req" aria-hidden="true">*</span> <span id="phoneOpt" class="hint" hidden>(optional)</span></label>
+            <input type="tel" id="phone" name="phone" required maxlength="40" autocomplete="tel" placeholder="09XX XXX XXXX">
+          </div>
+          <div class="field">
+            <label for="email">Email<span id="emailReq" class="req" aria-hidden="true" hidden>*</span> <span id="emailOpt" class="hint">(optional)</span></label>
+            <input type="email" id="email" name="email" maxlength="120" autocomplete="email" placeholder="you@example.com">
+          </div>
+        </div>
+
+        <p id="contactHint" class="contact-hint" aria-live="polite" hidden></p>
 
         <div class="field">
           <label for="details">Project details<span class="req" aria-hidden="true">*</span></label>
