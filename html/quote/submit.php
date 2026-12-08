@@ -67,19 +67,36 @@ if (!isset($serviceMap[$serviceKey])) {
     $serviceKey = 'other';
 }
 
+$allowedPrefs = ['SMS / Call', 'Email', 'Messenger', 'Viber / WhatsApp'];
 $name = clean_str($input['name'] ?? '', 100);
 $phone = clean_str($input['phone'] ?? '', 40);
 $email = clean_str($input['email'] ?? '', 120);
 $contactPref = clean_str($input['contact_pref'] ?? 'SMS / Call', 40);
+if (!in_array($contactPref, $allowedPrefs, true)) {
+    $contactPref = 'SMS / Call';
+}
 $location = clean_str($input['location'] ?? '', 120);
 $details = clean_str($input['details'] ?? '', 3000);
 $sourcePage = clean_str($input['source_page'] ?? '', 250);
 
-if ($name === '' || $phone === '' || $location === '' || $details === '') {
-    respond(400, ['ok' => false, 'error' => 'Please fill in your name, phone number, location, and project details.']);
+if ($name === '' || $location === '' || $details === '') {
+    respond(400, ['ok' => false, 'error' => 'Please fill in your name, location, and project details.']);
 }
-if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    respond(400, ['ok' => false, 'error' => 'Please enter a valid email address, or leave it blank.']);
+if ($contactPref === 'Email') {
+    if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        respond(400, ['ok' => false, 'error' => 'Please enter a valid email address so I can reply by email.']);
+    }
+} elseif ($contactPref === 'Messenger') {
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        respond(400, ['ok' => false, 'error' => 'Please enter a valid email address, or leave it blank.']);
+    }
+} else {
+    if ($phone === '') {
+        respond(400, ['ok' => false, 'error' => 'Please enter your mobile / phone number so I can reply via ' . $contactPref . '.']);
+    }
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        respond(400, ['ok' => false, 'error' => 'Please enter a valid email address, or leave it blank.']);
+    }
 }
 
 // Canonical Cloudflare Turnstile siteverify (fail closed).
@@ -168,8 +185,12 @@ if ($webhookUrl !== '') {
     curl_close($wh);
 }
 
+$okMessage = $contactPref === 'Messenger'
+    ? 'Thanks, ' . $name . '! Quote #' . $record['id'] . ' is saved. Tap below to open Messenger and send it directly.'
+    : 'Thanks, ' . $name . '! Your quote request is in. I will reach out via ' . $contactPref . ' soon.';
+
 respond(200, [
     'ok' => true,
     'id' => $record['id'],
-    'message' => 'Thanks, ' . $name . '! Your quote request is in. I will reach out via ' . $contactPref . ' soon.',
+    'message' => $okMessage,
 ]);
