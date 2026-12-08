@@ -252,6 +252,7 @@ $year = date("Y");
       .studio-card:hover, .hero-media:hover img { transform: none; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -414,5 +415,7 @@ $year = date("Y");
       </div>
     </div>
   </footer>
+  <script src="/assets/portfolio/chat-kb.js" defer></script>
+  <script src="/assets/portfolio/chat-widget.js" defer></script>
 </body>
 </html>
