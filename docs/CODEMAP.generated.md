@@ -12,7 +12,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/404.html` | 47 | Page not found | Rey Maurice Donesa |
 | `html/index.php` | 419 | Rey Maurice Donesa | Automation &amp; 3D Printing GenSan |
 | `html/3d-printing/gallery.php` | 35 |  |
-| `html/3d-printing/index.html` | 959 | 3D Printing &amp; Prototyping GenSan | RM 3D |
+| `html/3d-printing/index.html` | 953 | 3D Printing &amp; Prototyping GenSan | RM 3D |
 | `html/3d-printing/viz.css` | 64 |  |
 | `html/3d-printing/js/materials.js` | 93 |  |
 | `html/3d-printing/js/print-hero.js` | 83 |  |
@@ -87,12 +87,12 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/automation/js/walkthrough.js` | 250 |  |
 | `html/builds/index.html` | 110 | Build Logs: Network, Solar &amp; IoT Projects | Rey Donesa |
 | `html/builds/3d-printed-5u-rack/index.html` | 141 | 3D-Printed 5U Modular Network Rack | GenSan Build Log |
-| `html/builds/dc-ups-network-rack/index.html` | 146 | 24V LiFePO4 Direct-DC UPS for a Network Rack | Build Log |
+| `html/builds/dc-ups-network-rack/index.html` | 147 | 24V LiFePO4 Direct-DC UPS for a Network Rack | Build Log |
 | `html/builds/earthquake-siren-alerts/index.html` | 139 | Earthquake Siren &amp; Voice Alert System | GenSan Build Log |
 | `html/builds/multi-wan-failover/index.html` | 165 | Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log |
 | `html/builds/orange-pi-home-server/index.html` | 152 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan |
 | `html/builds/petg-enclosures/index.html` | 178 | Custom PETG Enclosures &amp; Rack Trays | GenSan Build Log |
-| `html/builds/solar-inverter-cooling-dashboard/index.html` | 164 | Solar Inverter Cooling Dashboard | GenSan Build Log |
+| `html/builds/solar-inverter-cooling-dashboard/index.html` | 165 | Solar Inverter Cooling Dashboard | GenSan Build Log |
 | `html/dns/dns.js` | 161 |  |
 | `html/dns/index.html` | 192 | DNS &amp; Connection Cache Reset | Rey Maurice Donesa |
 | `html/quote/index.html` | 251 | Request a Quote | Rey Maurice Donesa — GenSan |
@@ -194,7 +194,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/404.html (47 lines)
 
 
-## html/3d-printing/index.html (959 lines)
+## html/3d-printing/index.html (953 lines)
 
 **Landmark comments**
 
@@ -361,7 +361,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/builds/3d-printed-5u-rack/index.html (141 lines)
 
 
-## html/builds/dc-ups-network-rack/index.html (146 lines)
+## html/builds/dc-ups-network-rack/index.html (147 lines)
 
 
 ## html/builds/earthquake-siren-alerts/index.html (139 lines)
@@ -376,7 +376,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/builds/petg-enclosures/index.html (178 lines)
 
 
-## html/builds/solar-inverter-cooling-dashboard/index.html (164 lines)
+## html/builds/solar-inverter-cooling-dashboard/index.html (165 lines)
 
 
 ## html/dns/index.html (192 lines)

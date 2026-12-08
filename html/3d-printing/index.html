@@ -859,30 +859,24 @@
         wrapper.className = 'video-wrapper';
         wrapper.setAttribute('aria-label', `Play ${v.title}`);
 
-        // Probe maxresdefault -> hqdefault; drop unavailable videos (YouTube 120x90 grey placeholder)
+        // Use hqdefault directly (200 for all videos; avoids 404 console noise on videos without maxresdefault)
         const thumb = document.createElement('img');
-        thumb.width = 640;
+        thumb.width = 480;
         thumb.height = 360;
         thumb.loading = 'lazy';
         thumb.alt = v.title;
-        let triedHq = false;
 
         const handleUnavailable = () => {
-          if (!triedHq) {
-            triedHq = true;
-            thumb.src = `https://img.youtube.com/vi/${v.id}/hqdefault.jpg`;
-          } else {
-            card.remove();
-            visibleCount = Math.max(0, visibleCount - 1);
-            updateVideoStatus();
-          }
+          card.remove();
+          visibleCount = Math.max(0, visibleCount - 1);
+          updateVideoStatus();
         };
 
         thumb.onload = () => {
           if (thumb.naturalWidth <= 120) handleUnavailable();
         };
         thumb.onerror = handleUnavailable;
-        thumb.src = `https://img.youtube.com/vi/${v.id}/maxresdefault.jpg`;
+        thumb.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
 
         const playBtn = document.createElement('span');
         playBtn.className = 'play-btn-circle';
