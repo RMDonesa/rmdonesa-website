@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Rey Maurice Donesa, ECE</title>
+  <meta name="description" content="Printable portfolio of Rey Maurice Donesa, Licensed Electronics Engineer (ECE): network, solar and IoT builds in General Santos City.">
+  <!-- Source for /portfolio/rmdonesa-portfolio.pdf (scripts/build-portfolio-pdf.sh). The PDF is the public file. -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://rmdonesa.com/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    :root {
+      --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --soft: #f1f5f9;
+      --accent: #0369a1; --accent-soft: #e0f2fe;
+      --sans: "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    @page { size: A4; margin: 14mm 14mm 12mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--sans); color: var(--ink); background: #fff; font-size: 10pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet { max-width: 182mm; margin: 0 auto; padding: 8mm 0; }
+    @media print { .sheet { padding: 0; } }
+    a { color: var(--accent); text-decoration: none; }
+    h1 { font-size: 22pt; letter-spacing: -0.02em; line-height: 1.1; }
+    h2 { font-size: 11pt; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin: 6mm 0 3mm; }
+    h3 { font-size: 11pt; line-height: 1.25; margin-bottom: 1mm; }
+    p { color: var(--muted); }
+
+    .top { display: flex; justify-content: space-between; gap: 6mm; border-bottom: 2px solid var(--ink); padding-bottom: 4mm; }
+    .role { font-size: 11pt; font-weight: 600; margin-top: 1.5mm; }
+    .contact { text-align: right; font-size: 9pt; line-height: 1.6; white-space: nowrap; }
+    .contact strong { color: var(--ink); }
+    .intro { margin-top: 4mm; font-size: 10.5pt; color: var(--ink); }
+
+    .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5mm; }
+    .svc { background: var(--soft); border-radius: 2mm; padding: 3mm 3.5mm; }
+    .svc h3 { font-size: 10pt; }
+    .svc p { font-size: 9pt; }
+
+    .proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
+    .stat { border: 1px solid var(--line); border-radius: 2mm; padding: 3mm; }
+    .stat strong { display: block; font-family: var(--mono); font-size: 16pt; color: var(--accent); line-height: 1.1; }
+    .stat span { font-size: 8.5pt; color: var(--muted); }
+    .note { font-size: 8.5pt; margin-top: 2mm; }
+
+    .builds { display: grid; gap: 3mm; }
+    .build { display: grid; grid-template-columns: 38mm 1fr; gap: 4mm; border: 1px solid var(--line); border-radius: 2mm; padding: 3mm; break-inside: avoid; }
+    .build img { width: 38mm; height: 30mm; object-fit: cover; border-radius: 1.5mm; background: var(--soft); }
+    .build .noimg { width: 38mm; height: 30mm; border-radius: 1.5mm; background: var(--accent-soft); display: grid; place-items: center; font-family: var(--mono); font-size: 14pt; font-weight: 700; color: var(--accent); }
+    .build p { font-size: 9pt; }
+    .build .res { color: var(--ink); margin-top: 1mm; }
+    .build .res b { color: var(--accent); }
+    .tags { font-family: var(--mono); font-size: 7.5pt; color: var(--muted); margin-top: 1mm; }
+
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; counter-reset: s; }
+    .step { border-top: 2px solid var(--accent); padding-top: 2mm; font-size: 9pt; color: var(--muted); }
+    .step b { display: block; color: var(--ink); font-size: 9.5pt; }
+    .stack { font-size: 9pt; color: var(--muted); }
+    .foot { margin-top: 6mm; padding-top: 3mm; border-top: 2px solid var(--ink); display: flex; justify-content: space-between; gap: 4mm; font-size: 9pt; }
+    .foot strong { font-size: 10.5pt; }
+    .page-break { break-before: page; }
+  </style>
+</head>
+<body>
+<main class="sheet">
+  <header class="top">
+    <div>
+      <h1>Rey Maurice Donesa</h1>
+      <p class="role">Licensed Electronics Engineer (ECE) · Network, Solar &amp; IoT Systems</p>
+    </div>
+    <p class="contact">
+      <strong>rmdonesa.com</strong><br>
+      rmdonesa@gmail.com<br>
+      Quotes: rmdonesa.com/quote<br>
+      General Santos City, Philippines
+    </p>
+  </header>
+
+  <p class="intro">I build network, solar and IoT systems that watch themselves and handle the routine problems on their own: moving to a backup line, cooling a hot inverter, switching off what was left on. The numbers below are measured on my own builds.</p>
+
+  <h2>What I do</h2>
+  <div class="services">
+    <div class="svc"><h3>MikroTik networks</h3><p>Routers, hotspots and vouchers, CAKE traffic shaping, and multi-WAN failover across PLDT, Converge and DITO.</p></div>
+    <div class="svc"><h3>Solar monitoring and control</h3><p>A local dashboard for the inverter and LiFePO4 battery, with fans and alerts that act on their own.</p></div>
+    <div class="svc"><h3>Offline-first IoT controls</h3><p>Orange Pi and ESP32 controllers, LAN relays and local Tuya plugs that keep working without the internet.</p></div>
+    <div class="svc"><h3>RM 3D: PETG enclosures</h3><p>Cases, rack trays and holders printed to fit the actual board, on enclosed CoreXY printers.</p></div>
+  </div>
+
+  <h2>Measured on my own builds</h2>
+  <div class="proof">
+    <div class="stat"><strong>&lt;1 ms</strong><span>switch to battery in a power cut</span></div>
+    <div class="stat"><strong>10+ h</strong><span>rack runtime on battery</span></div>
+    <div class="stat"><strong>&lt;15 s</strong><span>to catch a dead fiber line</span></div>
+    <div class="stat"><strong>15°C</strong><span>lower peak inverter temperature</span></div>
+  </div>
+  <p class="note">Results on your site will depend on the environment, the load and the setup. I measure first and quote for your situation.</p>
+
+  <h2>Selected builds</h2>
+  <div class="builds">
+    <article class="build">
+      <img src="/builds/dc-ups-network-rack/img/dash-relays.jpg" alt="Relay and power dashboard for the DC UPS rack">
+      <div>
+        <h3>Direct-DC battery backup for a network rack</h3>
+        <p>A 24 V 100 Ah LiFePO4 pack shares the DC bus with the mains supply through ideal diodes. No relay clicks over and there is no inverter in the path.</p>
+        <p class="res"><b>Result:</b> sub-millisecond transfer, 10+ hours of runtime, zero reboots during GenSan brownouts.</p>
+        <p class="tags">LiFePO4 · ideal diodes · 24 V DC bus · ESP32 telemetry</p>
+      </div>
+    </article>
+    <article class="build">
+      <img src="/automation/img/hw-mikrotik-hex.jpg" alt="MikroTik hEX router">
+      <div>
+        <h3>Zero-idle multi-WAN failover</h3>
+        <p>PLDT fiber is the main line. The MikroTik powers on a DITO or Converge backup modem only when the fiber fails, then moves traffic and hotspot guests over.</p>
+        <p class="res"><b>Result:</b> a dead line is caught in under 15 seconds, and the backup modems draw zero power while the fiber is up.</p>
+        <p class="tags">MikroTik RouterOS · LAN relays · hotspot</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="builds page-break">
+    <article class="build">
+      <img src="/builds/orange-pi-home-server/img/dash-network.jpg" alt="Self-hosted dashboard showing solar and battery data">
+      <div>
+        <h3>Solar dashboard that cools the inverter on its own</h3>
+        <p>One local panel for a GoodWe hybrid inverter and LiFePO4 battery on an Orange Pi. It turns on external fans at 50°C and escalates alerts if the heat keeps rising.</p>
+        <p class="res"><b>Result:</b> peak inverter core temperature down by 15°C. Fan commands go over the LAN, with no cloud lag.</p>
+        <p class="tags">GoodWe · Orange Pi Zero 3 · Flask · Docker</p>
+      </div>
+    </article>
+    <article class="build">
+      <img src="/builds/orange-pi-home-server/img/orange-pi-case.jpg" alt="Orange Pi Zero 3 in a 3D-printed case">
+      <div>
+        <h3>One Orange Pi, four jobs</h3>
+        <p>A palm-sized server runs the smart-device dashboard, an internet watchdog, a low-battery guard for the NAS and auto-off for the 3D printers.</p>
+        <p class="res"><b>Result:</b> internet checked every 10 s, clean NAS shutdown at 12.3 V or 15%, and 0 ports opened on the router.</p>
+        <p class="tags">Armbian · Flask · Tuya local · GPIO relays</p>
+      </div>
+    </article>
+    <article class="build">
+      <div class="noimg">&lt;2 s</div>
+      <div>
+        <h3>Earthquake siren and voice announcer</h3>
+        <p>An Android phone catches emergency broadcasts and sends a webhook over the LAN. The Orange Pi sounds a siren and reads the alert aloud.</p>
+        <p class="res"><b>Result:</b> under 2 seconds from broadcast to siren, with an offline voice fallback and quiet nights.</p>
+        <p class="tags">Android gateway · LAN webhook · text-to-speech</p>
+      </div>
+    </article>
+    <article class="build">
+      <img src="/assets/portfolio/rack-5u.jpg" alt="3D-printed 5U network rack">
+      <div>
+        <h3>3D-printed 5U rack and PETG enclosures</h3>
+        <p>Router, switch, Orange Pi, relays and DC power in one printed PETG frame, with my own trays and screw-on front plates. Board cases are modelled around the actual hardware.</p>
+        <p class="res"><b>Result:</b> the network comes off the wall into one unit you can lift, with a 12-way DC terminal block instead of a pile of adapters.</p>
+        <p class="tags">PETG (75°C) · CoreXY · custom 1U trays</p>
+      </div>
+    </article>
+  </div>
+
+  <h2>How a job runs</h2>
+  <div class="steps">
+    <div class="step"><b>1. Tell me the problem</b>Send photos, your current setup and what keeps failing.</div>
+    <div class="step"><b>2. Site look and quote</b>On-site in GenSan, Polomolok and Koronadal, or remote.</div>
+    <div class="step"><b>3. Build and bench-test</b>Hardware is assembled and tested before it goes in.</div>
+    <div class="step"><b>4. Handover</b>I walk you through the dashboard and stay reachable after.</div>
+  </div>
+
+  <h2>Tools I work with</h2>
+  <p class="stack">MikroTik RouterOS · Orange Pi and ESP32 · Python, Flask and Docker · Tuya local control · GoodWe inverters · LiFePO4 battery systems · Unraid NAS · n8n automation · PETG, PLA and TPU on CoreXY printers</p>
+
+  <footer class="foot">
+    <div><strong>Request a quote: rmdonesa.com/quote</strong><br>Free quotes, no minimum. Full build logs at rmdonesa.com/builds</div>
+    <div style="text-align:right">rmdonesa@gmail.com<br>facebook.com/RMDigitalGSC</div>
+  </footer>
+</main>
+</body>
+</html>
