@@ -1,6 +1,6 @@
 ---
 name: deploy-site
-description: Deploy this repo to rmdonesa.com on the Unraid NAS. Use when the user types /deploy-site or asks to deploy/publish site changes. Pulls main into the live site folder; no container restart needed.
+description: Deploy this repo to rmdonesa.com on the Unraid NAS. Use when the user types /deploy-site or asks to deploy/publish site changes. Pulls main into the live site folder and purges Cloudflare's cache; no container restart needed.
 disable-model-invocation: true
 ---
 
@@ -19,12 +19,18 @@ The NAS pulls through the read-only deploy key: remote `github-rmdonesa:RMDonesa
 5. Ask the user to confirm. Say so explicitly if the diff touches RouterOS code (`RMP/voucher/*`, `RMP/submit.php`, `*.rsc`): it controls real routers.
 6. Deploy: `ssh nas "W=...; $G pull --ff-only origin main && chown -R nobody:users $W && chmod 640 $W/.env"`.
    No restart: nginx/PHP-FPM read files live. Only if a site config under `appdata/nginx/nginx/site-confs/` changed: `docker exec nginx nginx -t && docker exec nginx nginx -s reload`.
+   Then purge Cloudflare, which caches HTML too (a deploy looks like it did nothing until this runs).
+   Use the `cf` CLI from a folder outside the repo (the local `.env` symlink makes `cf` fail in the repo):
+   `cd "$TMPDIR" && cf cache purge -z rmdonesa.com -f --body '{"hosts":["rmdonesa.com","movies.rmdonesa.com"]}'`.
+   A rollback (step 8) needs the same purge.
 7. Check (report briefly):
    - `curl -s -o /dev/null -w '%{http_code}'` → 200 for `https://rmdonesa.com/` and `https://movies.rmdonesa.com/`.
+   - Cache: `curl -sI https://rmdonesa.com/ | grep -i cf-cache-status` is `MISS` or `DYNAMIC`, not `HIT`, and a changed page's new
+     text shows in a plain fetch (no `?v=` cache-buster: that skips Cloudflare's cache and hides a stale copy).
    - 404 for `https://rmdonesa.com/redtop/viewer/auth.json`, `https://movies.rmdonesa.com/master_keys.json`.
    - If PHP changed: a wrong-password POST to `https://rmdonesa.com/redtop/viewer/auth.php` returns `{"success":false}`, not an error.
    - `ssh nas "tail -n 5 /mnt/cache_drive/appdata/nginx/log/nginx/error.log"` has nothing new.
-8. Rollback if broken: `ssh nas "W=...; $G reset -q --hard HEAD@{1} && chown -R nobody:users $W"`, then tell the user.
+8. Rollback if broken: `ssh nas "W=...; $G reset -q --hard HEAD@{1} && chown -R nobody:users $W"`, purge Cloudflare as in step 6, then tell the user.
    `reset --hard` only touches tracked files; runtime data and media are gitignored and stay.
    Full backup from setup: `/mnt/cache_drive/backups/rmdonesa_web-20261203.tar.gz`.
 
