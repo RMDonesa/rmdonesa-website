@@ -85,7 +85,7 @@ window.RM_CHAT_KB = {
       keywords: ['solar', 'inverter', 'goodwe', 'lifepo4', 'battery', 'bms', 'cooling', 'fan', 'fans', 'heat', 'temperature', 'ups', 'brownout', 'outage', 'power', 'direct dc', 'dc ups', 'blackout', 'init'],
       answer: [
         "If your inverter runs hot in GenSan weather or you want clean telemetry without cloud lock-in, here's what Rey builds:",
-        "<ul><li><strong>Auto Inverter Cooling:</strong> Polls inverter temps (like GoodWe) on an Orange Pi and turns fans on at 50°C, cutting peak core temps by about 15°C on his own bench.</li><li><strong>Battery-Aware Rules:</strong> Safe NAS or server shutdowns when battery voltage or SOC drops, plus Pushover or voice alerts.</li><li><strong>Direct-DC LiFePO4 UPS:</strong> 24V bus with ideal diodes (&lt;1ms transfer, 10+ hrs rack runtime) so routers stay online through brownouts.</li></ul>"
+        "<ul><li><strong>Auto Inverter Cooling:</strong> Polls inverter temps (like GoodWe) on an Orange Pi and turns fans on at 55°C, cutting peak core temps by about 15°C on his own bench.</li><li><strong>Battery-Aware Rules:</strong> Safe NAS or server shutdowns when battery voltage or SOC drops, plus Pushover or voice alerts.</li><li><strong>Direct-DC LiFePO4 UPS:</strong> 24V bus with ideal diodes (&lt;1ms transfer, 10+ hrs rack runtime) so routers stay online through brownouts.</li></ul>"
       ],
       links: [
         { label: 'Solar automation details', href: '/services/solar-automation/' },

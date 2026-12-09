@@ -576,7 +576,7 @@
           </div>
           <div class="case-step">
             <span class="case-step-label">What I Built</span>
-            <p>A self-hosted control panel querying the inverter API every 300s and commanding local Wi-Fi relays over LAN to run external cooling fans at 50°C with a 10-minute hold down to 40°C.</p>
+            <p>A self-hosted control panel querying the inverter API every 300s and commanding local Wi-Fi relays over LAN to run external cooling fans at 55°C with a 10-minute hold down to 50°C.</p>
           </div>
           <div class="case-step">
             <span class="case-step-label">Result</span>
@@ -594,7 +594,7 @@
           <ul>
             <li>Background thread communicates via <code>DirectSEMS</code> every 300 seconds, capturing PV string voltages (PV1/PV2), battery charge/discharge rates, SOH, and core temperatures.</li>
             <li>Calculates dynamic battery time-to-depletion (down to 21% safety reserve) and time-to-full-charge, rendering 24-hour historical curves via Chart.js.</li>
-            <li><strong>Automated Active Inverter Cooling:</strong> Monitor polls inverter core temperature; upon hitting &ge; 50°C, it triggers a Tuya smart plug over LAN to energize cooling fans, maintaining a 10-minute hold and shutting down at &le; 40°C.</li>
+            <li><strong>Automated Active Inverter Cooling:</strong> Monitor polls inverter core temperature; upon hitting &ge; 55°C, it triggers a Tuya smart plug over LAN to energize cooling fans, maintaining a 10-minute hold and shutting down at &le; 50°C.</li>
             <li><strong>Two-Tier Escalation:</strong> Warning alerts dispatch at 55°C (Inverter) and 45°C (BMS). Critical alarms (sirens + Pushover priority dispatch) trigger at 65°C and 52°C.</li>
             <li>Orange Pi CPU thermal bounds are regulated via Hardware Relay 7 driving a dedicated SBC cooling fan.</li>
           </ul>

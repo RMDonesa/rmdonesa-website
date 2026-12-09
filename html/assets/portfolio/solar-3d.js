@@ -232,8 +232,8 @@ export function createSolarCoolingScene(THREE) {
     mats.heatsink.emissiveIntensity = heat * 1.15;
 
     // Inverter status LED color
-    if (tempC >= 55) invLed.material.emissive.setHex(0xf87171);
-    else if (tempC >= 48) invLed.material.emissive.setHex(0xfbbf24);
+    if (tempC >= 60) invLed.material.emissive.setHex(0xf87171);
+    else if (tempC >= 53) invLed.material.emissive.setHex(0xfbbf24);
     else invLed.material.emissive.setHex(0x4ade80);
 
     // Smooth fan spin + airflow streaks

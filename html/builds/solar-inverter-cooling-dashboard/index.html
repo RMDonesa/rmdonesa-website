@@ -32,7 +32,7 @@
   {"@context": "https://schema.org", "@graph": [
     {"@type": "WebPage", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#webpage", "url": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/", "name": "Solar Inverter Cooling Dashboard | GenSan Build Log", "description": "Build log: a self-hosted GenSan dashboard reads a GoodWe inverter and LiFePO4 battery and runs cooling fans over LAN. Peak core temp fell 15°C.", "inLanguage": "en-PH", "isPartOf": {"@id": "https://rmdonesa.com/#website"}, "about": {"@id": "https://rmdonesa.com/#person"}, "breadcrumb": {"@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#breadcrumb"}},
     {"@type": "BreadcrumbList", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rmdonesa.com/"}, {"@type": "ListItem", "position": 2, "name": "Builds", "item": "https://rmdonesa.com/builds/"}, {"@type": "ListItem", "position": 3, "name": "Solar cooling dashboard", "item": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/"}]},
-    {"@type": "TechArticle", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#article", "headline": "Self-hosted solar dashboard with automatic inverter cooling", "description": "Build log: a self-hosted GenSan dashboard reads a GoodWe inverter and LiFePO4 battery and runs cooling fans over LAN. Peak core temp fell 15°C.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en-PH", "author": {"@id": "https://rmdonesa.com/#person"}, "publisher": {"@id": "https://rmdonesa.com/#studio"}, "mainEntityOfPage": {"@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#webpage"}, "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg", "about": ["Solar inverter monitoring", "GoodWe", "Orange Pi", "Home automation"], "locationCreated": {"@type": "Place", "name": "General Santos City, Philippines"}}
+    {"@type": "TechArticle", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#article", "headline": "Self-hosted solar dashboard with automatic inverter cooling", "description": "Build log: a self-hosted GenSan dashboard reads a GoodWe inverter and LiFePO4 battery and runs cooling fans over LAN. Peak core temp fell 15°C.", "datePublished": "2026-12-07", "dateModified": "2026-12-09", "inLanguage": "en-PH", "author": {"@id": "https://rmdonesa.com/#person"}, "publisher": {"@id": "https://rmdonesa.com/#studio"}, "mainEntityOfPage": {"@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#webpage"}, "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg", "about": ["Solar inverter monitoring", "GoodWe", "Orange Pi", "Home automation"], "locationCreated": {"@type": "Place", "name": "General Santos City, Philippines"}}
   ]}
   </script>
   <link rel="stylesheet" href="/assets/portfolio/studio.css">
@@ -91,9 +91,9 @@
   </ul>
   <h3>Automatic cooling with hysteresis</h3>
   <ul>
-    <li>At 50°C or higher, the panel switches a Tuya smart plug over the LAN to start external cooling fans.</li>
-    <li>The fans hold for at least 10 minutes and stop only once the inverter is back at 40°C or lower.</li>
-    <li>The gap between 50°C and 40°C, plus the minimum run time, stops the fans from flicking on and off every few seconds around one threshold.</li>
+    <li>At 55°C or higher, the panel switches a Tuya smart plug over the LAN to start external cooling fans.</li>
+    <li>The fans hold for at least 10 minutes and stop only once the inverter is back at 50°C or lower.</li>
+    <li>The gap between 55°C and 50°C, plus the minimum run time, stops the fans from flicking on and off every few seconds around one threshold.</li>
   </ul>
   <h3>Two-tier alerts</h3>
   <ul>
@@ -116,7 +116,7 @@
     <div class="scene-3d-host" id="solar-3d-host">
       <div class="scene-3d-fallback">
         <strong>Solar Cooling Loop (PV → Inverter → Orange Pi → Exhaust Fan)</strong>
-        PV strings feed the GoodWe hybrid inverter; the Orange Pi Zero 3 polls core temperature over LAN and triggers external cooling fans at 50°C (off at 40°C).
+        PV strings feed the GoodWe hybrid inverter; the Orange Pi Zero 3 polls core temperature over LAN and triggers external cooling fans at 55°C (off at 50°C).
       </div>
     </div>
   </div>

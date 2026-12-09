@@ -80,19 +80,19 @@
   <ul>
     <li><strong>One local dashboard</strong> for the inverter, battery and loads: PV string voltages, charge and discharge rates, state of charge and health, core temperatures, and 24-hour history charts.</li>
     <li><strong>Battery runtime estimates</strong>: time until the battery reaches the reserve you choose, and time to full charge.</li>
-    <li><strong>Automatic inverter cooling</strong>: a relay switches external fans on at a set temperature and holds them until it drops. On my own system the fans start at 50°C and stop at 40°C, with a 10-minute minimum run.</li>
+    <li><strong>Automatic inverter cooling</strong>: a relay switches external fans on at a set temperature and holds them until it drops. On my own system the fans start at 55°C and stop at 50°C, with a 10-minute minimum run.</li>
     <li><strong>Two-tier alerts</strong> for inverter and battery temperature: a warning first, then a siren and a priority push notification if it keeps climbing.</li>
     <li><strong>Battery-aware rules</strong>: charge windows and cutoffs by voltage or state of charge, so a relay-controlled charger stops at the level you set.</li>
     <li><strong>Direct-DC backup for network gear</strong>: a LiFePO4 battery on the same DC bus as the mains supply, so routers and the dashboard host never reboot on a power blink.</li>
   </ul>
 
   <h2>Interactive 3D cooling loop</h2>
-  <p>Inspect how the solar array, hybrid inverter, Orange Pi controller, and external exhaust fan interact. Switch between Morning, Midday, and Peak Sun, or toggle Auto Fan to see the 50°C LAN cooling response.</p>
+  <p>Inspect how the solar array, hybrid inverter, Orange Pi controller, and external exhaust fan interact. Switch between Morning, Midday, and Peak Sun, or toggle Auto Fan to see the 55°C LAN cooling response.</p>
   <div class="scene-3d-wrap">
     <div class="scene-3d-host" id="solar-3d-host">
       <div class="scene-3d-fallback">
         <strong>Solar Cooling Loop (PV → Inverter → Orange Pi → Exhaust Fan)</strong>
-        PV strings feed the hybrid inverter; the Orange Pi Zero 3 polls core temperature over LAN every 300s and switches the external exhaust fan on at 50°C (holding until 40°C), dropping peak core temperature by ~15°C.
+        PV strings feed the hybrid inverter; the Orange Pi Zero 3 polls core temperature over LAN every 300s and switches the external exhaust fan on at 55°C (holding until 50°C), dropping peak core temperature by ~15°C.
       </div>
     </div>
   </div>
@@ -121,7 +121,7 @@
   <div class="faq-block"><h3 class="faq-q">Where do you work and how much does it cost?</h3><div class="faq-a">I am based in General Santos City. I install on-site in GenSan, Polomolok, Koronadal and across Region XII (SOCCSKSARGEN), and do remote work anywhere. Pricing is quote-only: <a href="https://www.facebook.com/messages/t/1223528970839245" target="_blank" rel="noopener">message me</a> with photos and what you want it to do.</div></div>
   <h2>Builds and related services</h2>
   <div class="related">
-    <a href="/builds/solar-inverter-cooling-dashboard/"><span class="r-title">Solar dashboard with automatic inverter cooling</span><span class="r-sub">One local panel for inverter and battery, fans on at 50°C, peak core temperature down 15°C.</span></a>
+    <a href="/builds/solar-inverter-cooling-dashboard/"><span class="r-title">Solar dashboard with automatic inverter cooling</span><span class="r-sub">One local panel for inverter and battery, fans on at 55°C, peak core temperature down 15°C.</span></a>
     <a href="/builds/dc-ups-network-rack/"><span class="r-title">Direct-DC LiFePO4 backup for a network rack</span><span class="r-sub">Ideal diodes, a 24 V bus and ESP32 battery telemetry: no reboots during brownouts.</span></a>
     <a href="/services/iot-automation/"><span class="r-title">Service: Offline-first IoT automation</span><span class="r-sub">Local relays, ESP32 and Orange Pi controllers, CCTV-linked controls.</span></a>
     <a href="/automation/"><span class="r-title">All automation work</span><span class="r-sub">Interactive demos, the 3D-printed rack and the full FAQ.</span></a>

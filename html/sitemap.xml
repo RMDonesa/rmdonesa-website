@@ -3,13 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rmdonesa.com/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://rmdonesa.com/assets/og/home.jpg</image:loc></image:image>
     <image:image><image:loc>https://rmdonesa.com/assets/portfolio/rack-5u.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://rmdonesa.com/automation/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://rmdonesa.com/assets/og/automation.jpg</image:loc></image:image>
     <image:image><image:loc>https://rmdonesa.com/assets/portfolio/rack-5u.jpg</image:loc></image:image>
     <image:image><image:loc>https://rmdonesa.com/automation/img/hw-mikrotik-hex.jpg</image:loc></image:image>
@@ -33,7 +33,7 @@
   </url>
   <url>
     <loc>https://rmdonesa.com/services/solar-automation/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://rmdonesa.com/services/mikrotik-network/</loc>
@@ -45,27 +45,27 @@
   </url>
   <url>
     <loc>https://rmdonesa.com/builds/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://rmdonesa.com/builds/multi-wan-failover/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://rmdonesa.com/builds/dc-ups-network-rack/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://rmdonesa.com/builds/earthquake-siren-alerts/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://rmdonesa.com/builds/orange-pi-home-server/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://rmdonesa.com/builds/orange-pi-home-server/img/orange-pi-case.jpg</image:loc></image:image>
     <image:image><image:loc>https://rmdonesa.com/builds/orange-pi-home-server/img/dash-devices.jpg</image:loc></image:image>
     <image:image><image:loc>https://rmdonesa.com/builds/orange-pi-home-server/img/dash-network.jpg</image:loc></image:image>

@@ -24,7 +24,7 @@
   ];
 
   const RELAYS = [
-    { ch: 'CH1', name: 'Inverter Fan', detail: '50°C on / 40°C off' },
+    { ch: 'CH1', name: 'Inverter Fan', detail: '55°C on / 50°C off' },
     { ch: 'CH2', name: 'Backup Modem', detail: 'Zero-idle DITO 5G' },
     { ch: 'CH3', name: 'Gate Solenoid', detail: '12V DC latch' },
     { ch: 'CH4', name: 'Emergency Siren', detail: 'Armed 24/7 LAN' },
@@ -54,7 +54,7 @@
       '<line x1="4" x2="256" y1="16" y2="16" stroke="var(--fault)" stroke-dasharray="3 3" opacity="0.6"/>' +
       '<line x1="4" x2="256" y1="30" y2="30" stroke="var(--accent)" stroke-dasharray="3 3" opacity="0.5"/>' +
       '<text x="254" y="13" text-anchor="end" fill="var(--fault)" font-size="8" font-family="var(--mono-font)">65°C crit</text>' +
-      '<text x="254" y="27" text-anchor="end" fill="var(--accent)" font-size="8" font-family="var(--mono-font)">50°C fan</text>' +
+      '<text x="254" y="27" text-anchor="end" fill="var(--accent)" font-size="8" font-family="var(--mono-font)">55°C fan</text>' +
       '<path d="' + curve + '" fill="none" stroke="' + (state.fanLogic ? 'var(--accent)' : 'var(--fault)') + '" stroke-width="2.2" stroke-linecap="round"/>' +
       '</svg>' +
       '<div class="wtp-actions">' +
