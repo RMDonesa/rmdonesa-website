@@ -288,7 +288,7 @@ $year = date("Y");
         <div>
           <h1>Network, Solar &amp; IoT Systems That Watch Themselves and Act on Their Own</h1>
           <p class="hero-lead">
-            Your network, solar and smart devices should tell you what's going on and handle the routine problems by themselves: moving to a backup line, cooling a hot inverter, switching off what was left on. I'm <strong>Rey</strong>, a Licensed Electronics Engineer (ECE), and every setup I offer is already running at my place in GenSan before I install it for you.
+            Your network, solar and smart devices should tell you what's going on and handle the routine problems by themselves: moving to a backup line, cooling a hot inverter, switching off what was left on. I'm <strong>Rey</strong>, a Licensed Electronics Engineer (ECE) based in General Santos City.
           </p>
           <div class="cta-row">
             <a href="/quote/" class="btn btn-primary">
