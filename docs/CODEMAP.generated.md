@@ -72,6 +72,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/assets/portfolio/rack-viewer.js` | 278 |  |
 | `html/assets/portfolio/scene-3d.css` | 82 |  |
 | `html/assets/portfolio/solar-3d.js` | 269 |  |
+| `html/assets/portfolio/solar-replay.js` | 132 |  |
 | `html/assets/portfolio/solar-viewer.js` | 212 |  |
 | `html/assets/portfolio/stl-viewer.js` | 140 |  |
 | `html/assets/portfolio/studio.css` | 247 |  |
@@ -95,7 +96,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/builds/multi-wan-failover/index.html` | 168 | Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log |
 | `html/builds/orange-pi-home-server/index.html` | 163 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan |
 | `html/builds/petg-enclosures/index.html` | 181 | Custom PETG Enclosures &amp; Rack Trays | GenSan Build Log |
-| `html/builds/solar-inverter-cooling-dashboard/index.html` | 169 | Solar Inverter Cooling Dashboard | GenSan Build Log |
+| `html/builds/solar-inverter-cooling-dashboard/index.html` | 174 | Solar Inverter Cooling Dashboard | GenSan Build Log |
 | `html/dns/dns.js` | 161 |  |
 | `html/dns/index.html` | 192 | DNS &amp; Connection Cache Reset | Rey Maurice Donesa |
 | `html/portfolio/index.html` | 178 | Portfolio | Rey Maurice Donesa, ECE |
@@ -380,7 +381,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/builds/petg-enclosures/index.html (181 lines)
 
 
-## html/builds/solar-inverter-cooling-dashboard/index.html (169 lines)
+## html/builds/solar-inverter-cooling-dashboard/index.html (174 lines)
 
 
 ## html/dns/index.html (192 lines)
@@ -617,6 +618,26 @@ Feature-level map: `docs/CODEMAP.md`.
 **Functions**
 
 - 226 `update()`
+
+
+## html/assets/portfolio/solar-replay.js (132 lines)
+
+**Functions**
+
+- 15 `kw()`
+- 16 `fmtDate()`
+- 18 `showLoading()`
+- 19 `showError()`
+- 26 `prepare()`
+- 47 `build()`
+- 51 `x()`
+- 52 `yw()`
+- 53 `ys()`
+- 54 `path()`
+- 92 `render()`
+- 107 `stop()`
+- 108 `play()`
+- 123 `load()`
 
 
 ## html/assets/portfolio/solar-viewer.js (212 lines)
