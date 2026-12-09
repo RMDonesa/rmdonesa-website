@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Stamp shared assets with a content hash (?v=xxxxxxxx) on every page that loads them,
+# so browsers fetch the new file right after a deploy instead of a cached copy (4 h).
+# Usage: scripts/stamp-assets.sh          rewrite the tags
+#        scripts/stamp-assets.sh --check  exit 1 if any tag is out of date (no changes)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# Files under html/ to stamp. Add a path here when another shared asset needs it.
+ASSETS=(
+  assets/portfolio/chat-kb.js
+  assets/portfolio/chat-widget.js
+  assets/portfolio/chat-widget.css
+)
+
+check=0
+[[ "${1:-}" == "--check" ]] && check=1
+stale=0
+
+for asset in "${ASSETS[@]}"; do
+  hash=$(shasum -a 256 "html/$asset" | cut -c1-8)
+  name=$(basename "$asset")
+  # Pages that reference the asset (with or without an existing ?v= tag).
+  pages=$(grep -rlF "$asset" html --include='*.html' --include='*.php' || true)
+  for page in $pages; do
+    if grep -F "$asset" "$page" | grep -vqF "$asset?v=$hash\""; then
+      stale=1
+      if (( check )); then
+        echo "stale: $page ($name)"
+      else
+        NAME="$name" HASH="$hash" perl -pi -e \
+          's/\Q$ENV{NAME}\E(\?v=[0-9a-f]*)?"/$ENV{NAME}?v=$ENV{HASH}"/g' "$page"
+        echo "stamped: $page ($name ?v=$hash)"
+      fi
+    fi
+  done
+done
+
+if (( check && stale )); then
+  echo "Run scripts/stamp-assets.sh and commit the result." >&2
+  exit 1
+fi
+(( check )) && echo "All asset tags are current."
+exit 0
