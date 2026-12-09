@@ -91,9 +91,9 @@
   </ul>
   <h3>Automatic cooling with hysteresis</h3>
   <ul>
-    <li>At 50°C or higher, the panel switches a Tuya smart plug over the LAN to start external cooling fans.</li>
-    <li>The fans hold for at least 10 minutes and stop only once the inverter is back at 40°C or lower.</li>
-    <li>The gap between 50°C and 40°C, plus the minimum run time, stops the fans from flicking on and off every few seconds around one threshold.</li>
+    <li>At 55°C or higher, the panel switches a Tuya smart plug over the LAN to start external cooling fans.</li>
+    <li>The fans hold for at least 10 minutes and stop only once the inverter is back at 50°C or lower.</li>
+    <li>The gap between 55°C and 50°C, plus the minimum run time, stops the fans from flicking on and off every few seconds around one threshold.</li>
   </ul>
   <h3>Two-tier alerts</h3>
   <ul>
@@ -116,7 +116,7 @@
     <div class="scene-3d-host" id="solar-3d-host">
       <div class="scene-3d-fallback">
         <strong>Solar Cooling Loop (PV → Inverter → Orange Pi → Exhaust Fan)</strong>
-        PV strings feed the GoodWe hybrid inverter; the Orange Pi Zero 3 polls core temperature over LAN and triggers external cooling fans at 50°C (off at 40°C).
+        PV strings feed the GoodWe hybrid inverter; the Orange Pi Zero 3 polls core temperature over LAN and triggers external cooling fans at 55°C (off at 50°C).
       </div>
     </div>
   </div>

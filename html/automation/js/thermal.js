@@ -1,5 +1,5 @@
 /* Inverter cooling chart: one sunny day, with and without the fan logic.
-   Thresholds (on 50°C, off 40°C, 10-min hold, warn 55°C, critical 65°C) match the controller.
+   Fan thresholds (on 55°C, off 50°C, 10-min hold) match the controller; warn 60°C and critical 65°C are reference lines.
    The temperature curve itself is modelled, and the note under the chart says so.
    Mount: <div class="viz" id="thermal-viz"></div> */
 (function () {
@@ -8,7 +8,7 @@
   if (!root || !window.PF) return;
   var PF = window.PF;
 
-  var START = 6 * 60, END = 18 * 60, ON = 50, OFF = 40, HOLD = 10, WARN = 55, CRIT = 65;
+  var START = 6 * 60, END = 18 * 60, ON = 55, OFF = 50, HOLD = 10, WARN = 60, CRIT = 65;
   // wider canvas on desktop so labels stay a readable size
   var VW = root.clientWidth > 620 ? 600 : 330;
   var X0 = 34, X1 = VW - 8, Y0 = 12, Y1 = 172, TMIN = 25, TMAX = 70;
@@ -66,10 +66,10 @@
     '<div class="viz-head"><span class="viz-label">Inverter core temp · one sunny day</span>' +
     '<div class="seg" role="group" aria-label="Fan logic">' +
     '<button aria-pressed="true" data-fan="1">Fan logic on</button><button aria-pressed="false" data-fan="0">Off</button></div></div>' +
-    '<svg viewBox="0 0 ' + VW + ' 194" role="img" aria-label="Chart of inverter temperature from 6am to 6pm. With the fan logic the peak stays near 50°C; without it the peak reaches the 65°C critical line.">' +
+    '<svg viewBox="0 0 ' + VW + ' 194" role="img" aria-label="Chart of inverter temperature from 6am to 6pm. With the fan logic the peak stays near 55°C; without it the peak reaches the 65°C critical line.">' +
     '<g id="th-bands">' + bands(withFan) + '</g>' +
-    hline(CRIT, 'critical 65°', 'var(--fault)') + hline(WARN, 'warn 55°', 'var(--warn)') +
-    hline(ON, 'fan on 50°', 'var(--accent)', true) + hline(OFF, 'fan off 40°', '#64748b', true) +
+    hline(CRIT, 'critical 65°', 'var(--fault)') + hline(WARN, 'warn 60°', 'var(--warn)') +
+    hline(ON, 'fan on 55°', 'var(--accent)', true) + hline(OFF, 'fan off 50°', '#64748b', true) +
     ticks +
     '<path id="th-nofan" d="' + line(noFan) + '" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/>' +
     '<path id="th-fan" d="' + line(withFan) + '" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>' +

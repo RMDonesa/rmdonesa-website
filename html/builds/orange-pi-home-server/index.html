@@ -93,14 +93,14 @@
 
   <h2>Job 3: A guard for the NAS during long outages</h2>
   <p><strong>Problem.</strong> The NAS runs on solar and a LiFePO4 battery. If the battery runs flat, the NAS loses power mid-write, and that is how disks and data get corrupted.</p>
-  <p><strong>What it does.</strong> The Orange Pi already reads the battery for the solar dashboard. When voltage drops to 12.3 V or charge drops to 15%, it waits for a second reading to confirm, so one bad sample does not shut anything down. Then it connects to the NAS over SSH and shuts it down in order: flush writes, stop Docker, stop the array, power off. It fires once and waits to be re-armed.</p>
+  <p><strong>What it does.</strong> The Orange Pi already reads the battery for the solar dashboard. When the battery charge drops to 15%, it waits for a second reading to confirm, so one bad sample does not shut anything down. Then it connects to the NAS over SSH and shuts it down in order: flush writes, stop Docker, stop the array, power off. It fires once and waits to be re-armed.</p>
   <p>The same page has Wake-on-LAN to bring the NAS back, a status view of the disks, and Jellyfin Quick Connect so family members can sign in on the TV without typing a password.</p>
 
   <figure class="photo-shot is-phone"><img src="img/dash-nas.jpg" width="560" height="942" loading="lazy" decoding="async" alt="Dashboard NAS screen showing the NAS online, service checks for Immich, Jellyfin, Nginx, SMB and Unraid, and a Wake-on-LAN power button"><figcaption>The NAS screen: status, which services are up, and a Wake-on-LAN button to bring it back.</figcaption></figure>
 
   <h2>Job 4: Printers that switch themselves off</h2>
   <p><strong>Problem.</strong> Long 3D prints finish in the middle of the night, and the printer then sits powered on until morning.</p>
-  <p><strong>What it does.</strong> The Orange Pi watches the Elegoo and Snapmaker printers on the LAN. A rule only arms after it has seen a real print running. Once the print is done and the nozzle has cooled to 50°C, it waits 5 more minutes, then switches off the printer's Tuya plug. A printer that is idle, paused or just switched on is never cut off by surprise.</p>
+  <p><strong>What it does.</strong> The Orange Pi watches the Elegoo and Snapmaker printers on the LAN. A rule only arms after it has seen a real print running. Once the print is done and the nozzle has cooled to 45°C, it waits 2 more hours, which leaves time to take the print off, then switches off the printer's Tuya plug. A printer that is idle, paused or just switched on is never cut off by surprise.</p>
 
   <figure class="photo-shot is-phone"><img src="img/dash-printer.jpg" width="560" height="529" loading="lazy" decoding="async" alt="Dashboard printer screen with live telemetry for a Snapmaker U1 and buttons to switch its plug on and off"><figcaption>The printer screen: live telemetry and the plug switch behind the auto-off rule.</figcaption></figure>
 
@@ -108,8 +108,8 @@
   <ul>
     <li>Four jobs on one board that fits in your palm, with 0 ports opened on the router.</li>
     <li>The internet is checked every 10 seconds, and the backup relays turn on without the MikroTik's help.</li>
-    <li>The NAS shuts down cleanly at 12.3 V or 15% charge, and only after a second reading agrees.</li>
-    <li>Printers switch off 5 minutes after the nozzle cools to 50°C, so nothing sits powered on overnight.</li>
+    <li>The NAS shuts down cleanly at 15% charge, and only after a second reading agrees.</li>
+    <li>Printers switch off 2 hours after the nozzle cools to 45°C, so nothing sits powered on until morning.</li>
   </ul>
 
   <h2>What I learned</h2>
@@ -124,7 +124,7 @@
   <h2>Related</h2>
   <div class="related">
     <a href="/services/iot-automation/"><span class="r-title">Service: Offline-first IoT automation</span><span class="r-sub">Local relays, ESP32 and Orange Pi controllers, CCTV-linked controls.</span></a>
-    <a href="/builds/solar-inverter-cooling-dashboard/"><span class="r-title">Solar dashboard with automatic inverter cooling</span><span class="r-sub">The solar side of the same Orange Pi: inverter and battery data, fans on at 50°C.</span></a>
+    <a href="/builds/solar-inverter-cooling-dashboard/"><span class="r-title">Solar dashboard with automatic inverter cooling</span><span class="r-sub">The solar side of the same Orange Pi: inverter and battery data, fans on at 55°C.</span></a>
     <a href="/builds/earthquake-siren-alerts/"><span class="r-title">Earthquake siren and voice announcer</span><span class="r-sub">Emergency alerts to a siren and a spoken announcement in under 2 seconds.</span></a>
   </div>
 </div>
