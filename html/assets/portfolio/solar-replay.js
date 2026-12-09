@@ -1,5 +1,5 @@
 /* Solar day replay: one real day of 5-minute readings from my GoodWe system (Orange Pi log).
-   Data: /assets/portfolio/data/solar-day.json (exported from solar_data.csv, nothing else).
+   Data: /assets/portfolio/solar-day.json (exported from solar_data.csv, nothing else).
    Fan state and alerts are worked out in the browser from those readings with the live rules:
    fan on at 55°C, off at 50°C, 10-minute minimum run. Alert thresholds are simplified.
    Mount: <div class="viz" id="solar-replay"></div>  (needs motion.css; PF from motion.js is optional) */
@@ -7,7 +7,7 @@
   'use strict';
   var root = document.getElementById('solar-replay');
   if (!root) return;
-  var SRC = '/assets/portfolio/data/solar-day.json';
+  var SRC = '/assets/portfolio/solar-day.json';
   var FAN_ON = 55, FAN_OFF = 50, HOLD = 10, HI_DISCHARGE = -2000, PEAK_SUN = 7000;
   var reduced = !!(window.PF && window.PF.reduced);
   var $ = function (id) { return document.getElementById(id); };
