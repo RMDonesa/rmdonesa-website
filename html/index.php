@@ -288,7 +288,7 @@ $year = date("Y");
         <div>
           <h1>Network, Solar &amp; IoT Systems That Watch Themselves and Act on Their Own</h1>
           <p class="hero-lead">
-            Your network, solar and smart devices should tell you what's going on and handle the routine problems by themselves: moving to a backup line, cooling a hot inverter, switching off what was left on. I'm <strong>Rey</strong>, a Licensed Electronics Engineer (ECE) based in General Santos City.
+            Your network, solar and smart devices should tell you what's going on and handle the routine problems by themselves: moving to a backup line, cooling a hot inverter, switching off what was left on.
           </p>
           <div class="cta-row">
             <a href="/quote/" class="btn btn-primary">
@@ -407,7 +407,7 @@ $year = date("Y");
         <div class="contact-panel">
           <div class="contact-copy">
             <h2>Ready for a Quote or Site Look in GenSan?</h2>
-            <p>Send details of your rack, router setup, solar system, or an STL link. Quotes are free and I reply directly via your preferred channel.</p>
+            <p>I'm Rey, a Licensed Electronics Engineer (ECE) based in General Santos City. Send details of your rack, router setup, solar system, or an STL link. Quotes are free and I reply directly via your preferred channel.</p>
           </div>
           <div class="contact-actions">
             <a href="/quote/" class="btn btn-primary">
