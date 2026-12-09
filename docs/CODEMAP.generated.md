@@ -10,7 +10,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | --- | --- | --- |
 | `index.html` | 35 | Welcome to our server |
 | `html/404.html` | 47 | Page not found | Rey Maurice Donesa |
-| `html/index.php` | 422 | Rey Maurice Donesa | Automation &amp; 3D Printing GenSan |
+| `html/index.php` | 451 | Rey Maurice Donesa | Automation &amp; 3D Printing GenSan |
 | `html/3d-printing/gallery.php` | 35 |  |
 | `html/3d-printing/index.html` | 956 | 3D Printing &amp; Prototyping GenSan | RM 3D |
 | `html/3d-printing/viz.css` | 64 |  |
@@ -59,19 +59,19 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/api/panel.php` | 736 | RM Remote |
 | `html/api/wifi_codes.php` | 111 | RM Wifi Codes |
 | `html/assets/portfolio/article.css` | 117 |  |
-| `html/assets/portfolio/chat-kb.js` | 219 |  |
-| `html/assets/portfolio/chat-widget.css` | 109 |  |
-| `html/assets/portfolio/chat-widget.js` | 230 |  |
+| `html/assets/portfolio/chat-kb.js` | 217 |  |
+| `html/assets/portfolio/chat-widget.css` | 117 |  |
+| `html/assets/portfolio/chat-widget.js` | 236 |  |
 | `html/assets/portfolio/motion.css` | 167 |  |
 | `html/assets/portfolio/motion.js` | 113 |  |
-| `html/assets/portfolio/net-3d.js` | 247 |  |
+| `html/assets/portfolio/net-3d.js` | 251 |  |
 | `html/assets/portfolio/net-viewer.js` | 218 |  |
 | `html/assets/portfolio/rack-3d-internals.js` | 172 |  |
 | `html/assets/portfolio/rack-3d-parts.js` | 316 |  |
 | `html/assets/portfolio/rack-3d.js` | 372 |  |
 | `html/assets/portfolio/rack-viewer.js` | 278 |  |
-| `html/assets/portfolio/scene-3d.css` | 79 |  |
-| `html/assets/portfolio/solar-3d.js` | 262 |  |
+| `html/assets/portfolio/scene-3d.css` | 82 |  |
+| `html/assets/portfolio/solar-3d.js` | 269 |  |
 | `html/assets/portfolio/solar-viewer.js` | 212 |  |
 | `html/assets/portfolio/stl-viewer.js` | 140 |  |
 | `html/assets/portfolio/studio.css` | 247 |  |
@@ -93,12 +93,13 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/builds/dc-ups-network-rack/index.html` | 150 | 24V LiFePO4 Direct-DC UPS for a Network Rack | Build Log |
 | `html/builds/earthquake-siren-alerts/index.html` | 142 | Earthquake Siren &amp; Voice Alert System | GenSan Build Log |
 | `html/builds/multi-wan-failover/index.html` | 168 | Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log |
-| `html/builds/orange-pi-home-server/index.html` | 155 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan |
+| `html/builds/orange-pi-home-server/index.html` | 163 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan |
 | `html/builds/petg-enclosures/index.html` | 181 | Custom PETG Enclosures &amp; Rack Trays | GenSan Build Log |
-| `html/builds/solar-inverter-cooling-dashboard/index.html` | 168 | Solar Inverter Cooling Dashboard | GenSan Build Log |
+| `html/builds/solar-inverter-cooling-dashboard/index.html` | 169 | Solar Inverter Cooling Dashboard | GenSan Build Log |
 | `html/dns/dns.js` | 161 |  |
 | `html/dns/index.html` | 192 | DNS &amp; Connection Cache Reset | Rey Maurice Donesa |
-| `html/quote/index.html` | 273 | Request a Quote | Rey Maurice Donesa — GenSan |
+| `html/portfolio/index.html` | 178 | Portfolio | Rey Maurice Donesa, ECE |
+| `html/quote/index.html` | 274 | Request a Quote | Rey Maurice Donesa, GenSan |
 | `html/quote/quote.js` | 210 |  |
 | `html/quote/submit.php` | 197 |  |
 | `html/redtop/auth-gate.js` | 49 |  |
@@ -373,19 +374,26 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/builds/multi-wan-failover/index.html (168 lines)
 
 
-## html/builds/orange-pi-home-server/index.html (155 lines)
+## html/builds/orange-pi-home-server/index.html (163 lines)
 
 
 ## html/builds/petg-enclosures/index.html (181 lines)
 
 
-## html/builds/solar-inverter-cooling-dashboard/index.html (168 lines)
+## html/builds/solar-inverter-cooling-dashboard/index.html (169 lines)
 
 
 ## html/dns/index.html (192 lines)
 
 
-## html/quote/index.html (273 lines)
+## html/portfolio/index.html (178 lines)
+
+**Landmark comments**
+
+- 8 <!-- Source for /portfolio/rmdonesa-portfolio.pdf (scripts/build-portfolio- -->
+
+
+## html/quote/index.html (274 lines)
 
 
 ## html/redtop/generator/index.html (599 lines)
@@ -509,25 +517,25 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/RMP/lazy/config.js (17 lines)
 
 
-## html/assets/portfolio/chat-kb.js (219 lines)
+## html/assets/portfolio/chat-kb.js (217 lines)
 
 
-## html/assets/portfolio/chat-widget.js (230 lines)
+## html/assets/portfolio/chat-widget.js (236 lines)
 
 **Functions**
 
 - 9 `detectPageContext()`
 - 17 `defaultServiceForPage()`
 - 26 `matchTopic()`
-- 88 `scrollBottom()`
-- 90 `appendUserMsg()`
-- 101 `appendBotMsg()`
-- 145 `respondWithPace()`
-- 156 `greet()`
-- 163 `handleTopicClick()`
-- 168 `handleFreeText()`
-- 209 `openPanel()`
-- 217 `closePanel()`
+- 90 `scrollBottom()`
+- 92 `appendUserMsg()`
+- 103 `appendBotMsg()`
+- 147 `respondWithPace()`
+- 158 `greet()`
+- 165 `handleTopicClick()`
+- 170 `handleFreeText()`
+- 211 `openPanel()`
+- 219 `closePanel()`
 
 
 ## html/assets/portfolio/motion.js (113 lines)
@@ -547,12 +555,12 @@ Feature-level map: `docs/CODEMAP.md`.
 - 109 `init()`
 
 
-## html/assets/portfolio/net-3d.js (247 lines)
+## html/assets/portfolio/net-3d.js (251 lines)
 
 **Functions**
 
-- 197 `makeLink()`
-- 219 `update()`
+- 201 `makeLink()`
+- 223 `update()`
 
 
 ## html/assets/portfolio/net-viewer.js (218 lines)
@@ -604,11 +612,11 @@ Feature-level map: `docs/CODEMAP.md`.
 - 240 `start()`
 
 
-## html/assets/portfolio/solar-3d.js (262 lines)
+## html/assets/portfolio/solar-3d.js (269 lines)
 
 **Functions**
 
-- 219 `update()`
+- 226 `update()`
 
 
 ## html/assets/portfolio/solar-viewer.js (212 lines)

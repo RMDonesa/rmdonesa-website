@@ -224,6 +224,17 @@ $year = date("Y");
     .studio-go svg { width: 16px; height: 16px; transition: transform 0.2s var(--ease-out); }
     .studio-card:hover .studio-go svg { transform: translateX(4px); }
 
+    .hero-meta a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .proof { padding: 3rem 0; border-bottom: 1px solid var(--border); }
+    .proof-title { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.25rem; }
+    .proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .proof-item { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem 1.2rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: border-color 0.2s ease; }
+    .proof-item:hover { border-color: var(--accent); }
+    .proof-item strong { font-family: var(--font-mono); font-size: 1.75rem; font-weight: 700; color: #fff; line-height: 1.1; }
+    .proof-item span { font-size: 0.88rem; color: var(--text-muted); }
+    .proof-note { margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); }
+    .proof-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
     .contact-strip { padding: 4rem 0; margin-bottom: 0; }
     .contact-panel {
       background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
@@ -240,6 +251,7 @@ $year = date("Y");
       .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
       .hero-media { aspect-ratio: 4 / 3.4; }
       .studio-grid { grid-template-columns: 1fr; }
+      .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .workshops { padding: 3rem 0; }
       .contact-strip { padding: 2.75rem 0; }
       .contact-panel { padding: 1.5rem; }
@@ -274,9 +286,9 @@ $year = date("Y");
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <h1>Network, IoT &amp; Solar Automation. Custom 3D Printing in General Santos City.</h1>
+          <h1>Network, Solar &amp; IoT Systems That Stay Up Through Brownouts in General Santos City</h1>
           <p class="hero-lead">
-            Built and bench-tested on live hardware by <strong>Rey</strong>, a Licensed Electronics Engineer (ECE). I set up MikroTik networks, zero-drop failover and solar monitoring, and I print tough PETG parts on a CoreXY printer for boarding houses, cafes, solar setups and homes around GenSan.
+            I'm <strong>Rey</strong>, a Licensed Electronics Engineer (ECE). I do the whole job myself, from the wiring and hardware to the MikroTik setup, the code and the dashboard on your phone, for boarding houses, cafes, solar setups and homes around GenSan. The builds below run 24/7 at my own place, and I print the PETG cases and racks they sit in.
           </p>
           <div class="cta-row">
             <a href="/quote/" class="btn btn-primary">
@@ -292,6 +304,7 @@ $year = date("Y");
             <span><i class="dot-live" aria-hidden="true"></i> General Santos City &amp; Region XII</span>
             <span>On-site &amp; Remote</span>
             <span>Quote-Only · No Minimum</span>
+            <a href="/portfolio/rmdonesa-portfolio.pdf" download>Portfolio (PDF)</a>
           </div>
         </div>
 
@@ -304,6 +317,19 @@ $year = date("Y");
             alt="Custom 3D-printed 5U modular network rack with matte black faceplates, top cooling fan grille, Ethernet and USB I/O slots, switch ports, and DC power distribution"
           >
         </div>
+      </div>
+    </section>
+
+    <section class="proof" aria-labelledby="proof-title">
+      <div class="wrap">
+        <h2 id="proof-title" class="proof-title">Measured on my own builds</h2>
+        <div class="proof-grid">
+          <a class="proof-item" href="/builds/dc-ups-network-rack/"><strong>&lt;1 ms</strong><span>switch to battery in a power cut, with zero reboots</span></a>
+          <a class="proof-item" href="/builds/multi-wan-failover/"><strong>&lt;15 s</strong><span>to catch a dead fiber line and move to backup</span></a>
+          <a class="proof-item" href="/builds/solar-inverter-cooling-dashboard/"><strong>15°C</strong><span>lower peak inverter temperature with LAN-triggered fans</span></a>
+          <a class="proof-item" href="/builds/earthquake-siren-alerts/"><strong>&lt;2 s</strong><span>from emergency broadcast to siren</span></a>
+        </div>
+        <p class="proof-note">Your numbers will depend on your site, load and setup. <a href="/builds/">Read the build logs</a> to see how each one was measured.</p>
       </div>
     </section>
 
@@ -387,6 +413,9 @@ $year = date("Y");
             <a href="/quote/" class="btn btn-primary">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               Request a Quote
+            </a>
+            <a href="/portfolio/rmdonesa-portfolio.pdf" class="btn btn-outline" download>
+              Download Portfolio (PDF)
             </a>
             <a href="mailto:rmdonesa@gmail.com" class="btn btn-outline">
               rmdonesa@gmail.com
