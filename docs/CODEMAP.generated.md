@@ -10,7 +10,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | --- | --- | --- |
 | `index.html` | 35 | Welcome to our server |
 | `html/404.html` | 47 | Page not found | Rey Maurice Donesa |
-| `html/index.php` | 451 | Rey Maurice Donesa | Automation &amp; 3D Printing GenSan |
+| `html/index.php` | 426 | Rey Maurice Donesa | Automation &amp; 3D Printing GenSan |
 | `html/3d-printing/gallery.php` | 35 |  |
 | `html/3d-printing/index.html` | 956 | 3D Printing &amp; Prototyping GenSan | RM 3D |
 | `html/3d-printing/viz.css` | 64 |  |
@@ -59,7 +59,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/api/panel.php` | 736 | RM Remote |
 | `html/api/wifi_codes.php` | 111 | RM Wifi Codes |
 | `html/assets/portfolio/article.css` | 117 |  |
-| `html/assets/portfolio/chat-kb.js` | 217 |  |
+| `html/assets/portfolio/chat-kb.js` | 218 |  |
 | `html/assets/portfolio/chat-widget.css` | 117 |  |
 | `html/assets/portfolio/chat-widget.js` | 236 |  |
 | `html/assets/portfolio/motion.css` | 167 |  |
@@ -518,7 +518,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/RMP/lazy/config.js (17 lines)
 
 
-## html/assets/portfolio/chat-kb.js (217 lines)
+## html/assets/portfolio/chat-kb.js (218 lines)
 
 
 ## html/assets/portfolio/chat-widget.js (236 lines)
