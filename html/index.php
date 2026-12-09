@@ -286,9 +286,9 @@ $year = date("Y");
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <h1>Network, Solar &amp; IoT Systems That Stay Up Through Brownouts in General Santos City</h1>
+          <h1>Network, Solar &amp; IoT Systems That Watch Themselves and Act on Their Own</h1>
           <p class="hero-lead">
-            I'm <strong>Rey</strong>, a Licensed Electronics Engineer (ECE). I do the whole job myself, from the wiring and hardware to the MikroTik setup, the code and the dashboard on your phone, for boarding houses, cafes, solar setups and homes around GenSan. The builds below run 24/7 at my own place, and I print the PETG cases and racks they sit in.
+            Your network, solar and smart devices should tell you what's going on and handle the routine problems by themselves: moving to a backup line, cooling a hot inverter, switching off what was left on. I'm <strong>Rey</strong>, a Licensed Electronics Engineer (ECE), and every setup I offer is already running at my place in GenSan before I install it for you.
           </p>
           <div class="cta-row">
             <a href="/quote/" class="btn btn-primary">
