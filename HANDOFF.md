@@ -1,35 +1,22 @@
 # HANDOFF
 
-- **Date:** 2026-12-07
-- **Current branch:** `chore/handoff-rack` (from `main` @ `30b6821`; only this file changed)
-- **Last AI used:** Claude Code desktop, Claude Sonnet 5.5
-
-## Completed & verified
-- PR #19 merged + deployed (NAS HEAD `30b6821`): `/builds/3d-printed-5u-rack/` (reuses `rack-viewer.js`), linked from `/builds/`, `/automation/`, sitemap, llms.txt, code map.
-  - playwright-cli msedge 390 and 1440: no overflow; 3D drag/Explode/Reset OK; 0 Three.js requests at 390 and reduced motion; links 200; JSON-LD and sitemap parse.
-  - Live: pages 200, protected files 404, no new nginx errors. Only console error is the blocked Cloudflare Insights beacon (local network).
-- IndexNow accepted (HTTP 200) for the new page, `/builds/`, `/automation/`.
-
-## Files modified
-- None on this branch except HANDOFF.md (site work is on `main`). `chore/handoff-seo` is superseded.
-
-## Not verified / risks
-- User to proofread the rack, other build-log and service-page wording.
-- Rack model draws 10 terminals but labels/page say "12-Way" (`rack-3d.js` ~line 303). Confirm the real count.
-- `/builds/` intro says every log runs 24/7 with numbers; unconfirmed for the rack. No print time, filament or dimensions given.
-- Desktop shows only the 3D model, never the real rack photo. Viewer has no keyboard rotate or spin pause. Header was 1px wider than 375px (not rechecked).
-
-## Open items
-- User: Search Console: resubmit sitemap, request indexing for `/services/*` and `/builds/*`.
-- GitHub: "Maintained by ... rmdonesa.com" footer in repo READMEs; new public repos only if the user wants them.
-- Build logs still unwritten: Orange Pi self-hosted stack, PETG enclosures.
-- Impeccable setup findings (`/impeccable doctor`): not run.
-
-## Current bug / blocker
-- `/3d-printing/gallery/` and `/timelapse/` were 404 at the public edge but 200 at origin (not rechecked).
-
-## Exact next step
-- Re-check those two URLs with curl, public vs origin (`127.0.0.1:8085` with Host header on the NAS); ask before changing NPM or Cloudflare.
-
-## Suggested model for next step
-- Opus 5.5 (edge/proxy debugging).
+- **Date:** 2026-12-09
+- **Current branch:** `chore/handoff-2026-12-09` (from `main` @ `c95072c`; only this file changed)
+- **Last AI used:** Claude Code desktop, Claude Opus 5.5
+- **Completed & verified:**
+  - **PR #31 (live):** homepage hero now "Network, Solar & IoT Systems That Watch Themselves and Act on Their Own"; proof strip (<1 ms, <15 s, 15°C, <2 s) linking to build logs; license line moved to the bottom quote section; Orange Pi log got a Results section; 2-page PDF at `/portfolio/rmdonesa-portfolio.pdf` (source `html/portfolio/index.html`, rebuild with `scripts/build-portfolio-pdf.sh`). Checked at 1440px and 375px.
+  - **PR #32 (live):** site matches live Orange Pi config: inverter fans on 55°C / off 50°C, NAS guard 15% SOC only, printer auto-off 2 h after nozzle ≤45°C. Thermal chart and 3D solar scene updated. Sitemap `lastmod` + `dateModified` bumped to 2026-12-09 for 9 pages.
+  - **PR #33 + #34 (live):** real-day solar replay (`assets/portfolio/solar-replay.js`, data `assets/portfolio/solar-day.json`, 25 Oct 2026, 286 readings) on the solar build log. Verified on the live site: data loads, events show.
+  - IndexNow accepted all changed URLs; owner requested Google indexing for the homepage.
+- **Files modified:** only `HANDOFF.md` on this branch (all site work is merged to `main` and deployed).
+- **Unpushed local branches (keep):**
+  - `draft/smart-garden-build`: `docs/plans/smart-garden-irrigation.md` + noindex draft `html/builds/smart-garden-irrigation/`. Publish only after real measurements.
+  - `docs/research-irrigation-inverters`: `docs/research/irrigation-benchmarks.md`, `docs/research/inverter-apis-ph.md` (owner notes, not site content).
+- **Not verified / risks:**
+  - Inverter API notes are from docs and community code, not tested on hardware.
+  - Orange Pi: dashboard container has 109 restarts; error log churns ~1 MB/1.5 h (printer status polling).
+  - `.gitignore` has a bare `data/` rule: any folder named `data/` is never committed.
+  - NAS git needs `git -c safe.directory=<repo>` (files owned by `nobody`).
+- **Current bug / blocker:** MikroTik daily backups in the Orange Pi `flask/mikrotik/` folder stopped on 2026-11-08 (owner will check).
+- **Exact next step:** Owner asks ChatGPT for a fresh site review in a few days; meanwhile check why the Orange Pi MikroTik backups stopped on 2026-11-08 (read-only first).
+- **Suggested model for next step:** Sonnet 5.5 (backup check is routine); Opus 5.5 if it needs RouterOS script changes (ask the owner first).

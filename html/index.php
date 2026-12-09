@@ -235,16 +235,11 @@ $year = date("Y");
     .proof-note { margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); }
     .proof-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
-    .contact-strip { padding: 4rem 0; margin-bottom: 0; }
-    .contact-panel {
-      background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
-      padding: 2.25rem; display: flex; align-items: center; justify-content: space-between;
-      gap: 2rem; flex-wrap: wrap;
-    }
-    .contact-copy { max-width: 54ch; }
-    .contact-copy h2 { font-size: 1.55rem; font-weight: 700; color: #fff; margin-bottom: 0.45rem; }
-    .contact-copy p { color: var(--text-muted); font-size: 0.95rem; }
-    .contact-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .closing { padding: 3.5rem 0 4rem; border-top: 1px solid var(--border); text-align: center; }
+    .closing-line { font-size: 1.15rem; color: var(--text-muted); }
+    .closing-line a { color: var(--accent); font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
+    .closing-line a span { display: inline-block; transition: transform 0.2s var(--ease-out); }
+    .closing-line a:hover span { transform: translateX(4px); }
 
     @media (max-width: 860px) {
       .hero { padding: 2.5rem 0 3rem; }
@@ -253,11 +248,9 @@ $year = date("Y");
       .studio-grid { grid-template-columns: 1fr; }
       .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .workshops { padding: 3rem 0; }
-      .contact-strip { padding: 2.75rem 0; }
-      .contact-panel { padding: 1.5rem; }
+      .closing { padding: 2.5rem 0 3rem; }
     }
     @media (max-width: 560px) {
-      .contact-actions .btn { width: 100%; }
       .studio-card { padding: 1.45rem; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -302,6 +295,7 @@ $year = date("Y");
           </div>
           <div class="hero-meta">
             <span><i class="dot-live" aria-hidden="true"></i> General Santos City &amp; Region XII</span>
+            <span>Licensed ECE</span>
             <span>On-site &amp; Remote</span>
             <span>Quote-Only · No Minimum</span>
             <a href="/portfolio/rmdonesa-portfolio.pdf" download>Portfolio (PDF)</a>
@@ -402,26 +396,9 @@ $year = date("Y");
       </div>
     </section>
 
-    <section class="contact-strip">
+    <section class="closing" aria-label="Get in touch">
       <div class="wrap">
-        <div class="contact-panel">
-          <div class="contact-copy">
-            <h2>Ready for a Quote or Site Look in GenSan?</h2>
-            <p>I'm Rey, a Licensed Electronics Engineer (ECE) based in General Santos City. Send details of your rack, router setup, solar system, or an STL link. Quotes are free and I reply directly via your preferred channel.</p>
-          </div>
-          <div class="contact-actions">
-            <a href="/quote/" class="btn btn-primary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              Request a Quote
-            </a>
-            <a href="/portfolio/rmdonesa-portfolio.pdf" class="btn btn-outline" download>
-              Download Portfolio (PDF)
-            </a>
-            <a href="mailto:rmdonesa@gmail.com" class="btn btn-outline">
-              rmdonesa@gmail.com
-            </a>
-          </div>
-        </div>
+        <p class="closing-line">Have a setup in mind? <a href="/quote/">Request a free quote <span aria-hidden="true">&rarr;</span></a></p>
       </div>
     </section>
   </main>
@@ -438,6 +415,7 @@ $year = date("Y");
         <a href="/builds/">Builds</a>
         <a href="/3d-printing/">RM 3D</a>
         <a href="/quote/">Quote</a>
+        <a href="/portfolio/">Portfolio</a>
         <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">Facebook</a>
         <a href="https://github.com/RMDonesa" target="_blank" rel="me noopener">GitHub</a>
         <a href="/llms.txt">llms.txt</a>
