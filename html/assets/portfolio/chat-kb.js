@@ -193,6 +193,7 @@ window.RM_CHAT_KB = {
       ],
       links: [
         { label: 'Read build logs', href: '/builds/' },
+        { label: 'Portfolio (PDF)', href: '/portfolio/rmdonesa-portfolio.pdf' },
         { label: 'GitHub', href: 'https://github.com/RMDonesa', external: true }
       ],
       followups: ['services', 'contact', 'pricing']

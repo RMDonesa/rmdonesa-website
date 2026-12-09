@@ -224,7 +224,6 @@ $year = date("Y");
     .studio-go svg { width: 16px; height: 16px; transition: transform 0.2s var(--ease-out); }
     .studio-card:hover .studio-go svg { transform: translateX(4px); }
 
-    .hero-meta a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
     .proof { padding: 3rem 0; border-bottom: 1px solid var(--border); }
     .proof-title { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.25rem; }
     .proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
@@ -298,7 +297,6 @@ $year = date("Y");
             <span>Licensed ECE</span>
             <span>On-site &amp; Remote</span>
             <span>Quote-Only · No Minimum</span>
-            <a href="/portfolio/rmdonesa-portfolio.pdf" download>Portfolio (PDF)</a>
           </div>
         </div>
 
@@ -415,7 +413,6 @@ $year = date("Y");
         <a href="/builds/">Builds</a>
         <a href="/3d-printing/">RM 3D</a>
         <a href="/quote/">Quote</a>
-        <a href="/portfolio/">Portfolio</a>
         <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">Facebook</a>
         <a href="https://github.com/RMDonesa" target="_blank" rel="me noopener">GitHub</a>
         <a href="/llms.txt">llms.txt</a>
