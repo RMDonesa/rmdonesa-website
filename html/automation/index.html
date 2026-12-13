@@ -585,6 +585,7 @@
         </div>
         <div class="viz" id="thermal-viz"></div>
         <p class="build-aside">Why I built it: three apps to check one inverter, and none of them could switch on a fan. The panel reads the inverter directly and acts on its own.</p>
+        <p class="build-aside">New: panel health, cleaning advice and brownout alerts. <a href="/builds/solar-inverter-cooling-dashboard/#try-it" style="color:var(--accent);">Try the Solar tab with sample data &rarr;</a></p>
         <p class="build-aside"><a href="/builds/solar-inverter-cooling-dashboard/" style="color:var(--accent);">Read the full build log &rarr;</a></p>
       </div>
       <details>
@@ -592,7 +593,7 @@
         <div class="details-body">
           <p><strong>Systems Integration &amp; Logic:</strong></p>
           <ul>
-            <li>Background thread communicates via <code>DirectSEMS</code> every 300 seconds, capturing PV string voltages (PV1/PV2), battery charge/discharge rates, SOH, and core temperatures.</li>
+            <li>The inverter is read over the LAN every 60 seconds for alarms and daily records, with the GoodWe cloud as fallback. The dashboard and fan rule update every 300 seconds, capturing PV string voltages (PV1/PV2), battery charge/discharge rates, SOH, and core temperatures.</li>
             <li>Calculates dynamic battery time-to-depletion (down to 21% safety reserve) and time-to-full-charge, rendering 24-hour historical curves via Chart.js.</li>
             <li><strong>Automated Active Inverter Cooling:</strong> Monitor polls inverter core temperature; upon hitting &ge; 55°C, it triggers a Tuya smart plug over LAN to energize cooling fans, maintaining a 10-minute hold and shutting down at &le; 50°C.</li>
             <li><strong>Two-Tier Escalation:</strong> Warning alerts dispatch at 55°C (Inverter) and 45°C (BMS). Critical alarms (sirens + Pushover priority dispatch) trigger at 65°C and 52°C.</li>
@@ -1033,7 +1034,7 @@
   </div>
 </footer>
 
-  <script src="/assets/portfolio/chat-kb.js?v=48f620e9" defer></script>
+  <script src="/assets/portfolio/chat-kb.js?v=52e15a4f" defer></script>
   <script src="/assets/portfolio/chat-widget.js?v=01eaffc2" defer></script>
 </body>
 </html>

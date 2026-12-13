@@ -59,7 +59,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/api/panel.php` | 736 | RM Remote |
 | `html/api/wifi_codes.php` | 111 | RM Wifi Codes |
 | `html/assets/portfolio/article.css` | 117 |  |
-| `html/assets/portfolio/chat-kb.js` | 218 |  |
+| `html/assets/portfolio/chat-kb.js` | 233 |  |
 | `html/assets/portfolio/chat-widget.css` | 117 |  |
 | `html/assets/portfolio/chat-widget.js` | 236 |  |
 | `html/assets/portfolio/motion.css` | 167 |  |
@@ -72,11 +72,16 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/assets/portfolio/rack-viewer.js` | 278 |  |
 | `html/assets/portfolio/scene-3d.css` | 82 |  |
 | `html/assets/portfolio/solar-3d.js` | 269 |  |
+| `html/assets/portfolio/solar-demo-alerts.js` | 81 |  |
+| `html/assets/portfolio/solar-demo-charts.js` | 83 |  |
+| `html/assets/portfolio/solar-demo-model.js` | 153 |  |
+| `html/assets/portfolio/solar-demo.css` | 85 |  |
+| `html/assets/portfolio/solar-demo.js` | 185 |  |
 | `html/assets/portfolio/solar-replay.js` | 132 |  |
 | `html/assets/portfolio/solar-viewer.js` | 212 |  |
 | `html/assets/portfolio/stl-viewer.js` | 140 |  |
 | `html/assets/portfolio/studio.css` | 247 |  |
-| `html/automation/index.html` | 1039 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
+| `html/automation/index.html` | 1040 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
 | `html/automation/stack-modules.css` | 46 |  |
 | `html/automation/viz.css` | 124 |  |
 | `html/automation/walkthrough.css` | 199 |  |
@@ -96,7 +101,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/builds/multi-wan-failover/index.html` | 168 | Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log |
 | `html/builds/orange-pi-home-server/index.html` | 163 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan |
 | `html/builds/petg-enclosures/index.html` | 181 | Custom PETG Enclosures &amp; Rack Trays | GenSan Build Log |
-| `html/builds/solar-inverter-cooling-dashboard/index.html` | 174 | Solar Inverter Cooling Dashboard | GenSan Build Log |
+| `html/builds/solar-inverter-cooling-dashboard/index.html` | 195 | Solar Inverter Cooling Dashboard | GenSan Build Log |
 | `html/dns/dns.js` | 161 |  |
 | `html/dns/index.html` | 192 | DNS &amp; Connection Cache Reset | Rey Maurice Donesa |
 | `html/portfolio/index.html` | 178 | Portfolio | Rey Maurice Donesa, ECE |
@@ -121,7 +126,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/services/index.html` | 113 | Services: Solar, MikroTik, IoT &amp; 3D Printing | Rey Dones |
 | `html/services/iot-automation/index.html` | 149 | Offline-First IoT &amp; Home Automation in GenSan | Rey Done |
 | `html/services/mikrotik-network/index.html` | 159 | MikroTik Network Setup &amp; Hotspots in GenSan | Rey Donesa |
-| `html/services/solar-automation/index.html` | 162 | Solar Automation &amp; Monitoring in GenSan | Rey Donesa |
+| `html/services/solar-automation/index.html` | 164 | Solar Automation &amp; Monitoring in GenSan | Rey Donesa |
 | `lib/env.php` | 27 |  |
 | `lib/voucher_auth.php` | 77 |  |
 | `movies/OthersMain.html` | 25 | RM Anime Stream |
@@ -137,6 +142,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `movies/movie/js/tmdb-guard.js` | 74 |  |
 | `movies/movie/js/2026/app_updated5.js` | 1257 |  |
 | `movies/player/index.html` | 124 | Playing Media - RM Movies |
+| `tests/solar-demo-model.test.js` | 68 |  |
 
 
 ## html/api/panel.php (736 lines)
@@ -336,7 +342,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/api/index.html (111 lines)
 
 
-## html/automation/index.html (1039 lines)
+## html/automation/index.html (1040 lines)
 
 **Landmark comments**
 
@@ -350,14 +356,14 @@ Feature-level map: `docs/CODEMAP.md`.
 - 485 <!-- Proven Builds with Measured Metrics -->
 - 492 <!-- Demonstration 1 -->
 - 553 <!-- Demonstration 2 -->
-- 605 <!-- Demonstration 3 -->
-- 663 <!-- Demonstration 4 -->
-- 715 <!-- Turnkey Hardware Section -->
-- 722 <!-- Interactive 3D Room-to-Phone Walkthrough (desktop) + Static Story Fall -->
-- 921 <!-- How a job usually goes -->
-- 947 <!-- Grounding FAQ -->
-- 980 <!-- Contact Callout -->
-- 981 <!-- Local Service Coverage & 3D Additive Workshop -->
+- 606 <!-- Demonstration 3 -->
+- 664 <!-- Demonstration 4 -->
+- 716 <!-- Turnkey Hardware Section -->
+- 723 <!-- Interactive 3D Room-to-Phone Walkthrough (desktop) + Static Story Fall -->
+- 922 <!-- How a job usually goes -->
+- 948 <!-- Grounding FAQ -->
+- 981 <!-- Contact Callout -->
+- 982 <!-- Local Service Coverage & 3D Additive Workshop -->
 
 
 ## html/builds/index.html (113 lines)
@@ -381,7 +387,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/builds/petg-enclosures/index.html (181 lines)
 
 
-## html/builds/solar-inverter-cooling-dashboard/index.html (174 lines)
+## html/builds/solar-inverter-cooling-dashboard/index.html (195 lines)
 
 
 ## html/dns/index.html (192 lines)
@@ -461,7 +467,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/services/mikrotik-network/index.html (159 lines)
 
 
-## html/services/solar-automation/index.html (162 lines)
+## html/services/solar-automation/index.html (164 lines)
 
 
 ## movies/anime.html (67 lines)
@@ -518,7 +524,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/RMP/lazy/config.js (17 lines)
 
 
-## html/assets/portfolio/chat-kb.js (218 lines)
+## html/assets/portfolio/chat-kb.js (233 lines)
 
 
 ## html/assets/portfolio/chat-widget.js (236 lines)
@@ -618,6 +624,69 @@ Feature-level map: `docs/CODEMAP.md`.
 **Functions**
 
 - 226 `update()`
+
+
+## html/assets/portfolio/solar-demo-alerts.js (81 lines)
+
+**Functions**
+
+- 12 `el()`
+- 18 `alarm()`
+- 30 `renderAlarms()`
+- 41 `renderPreview()`
+
+
+## html/assets/portfolio/solar-demo-charts.js (83 lines)
+
+**Functions**
+
+- 8 `node()`
+- 14 `agoText()`
+- 18 `x()`
+- 19 `y()`
+- 53 `show()`
+- 64 `hide()`
+
+
+## html/assets/portfolio/solar-demo-model.js (153 lines)
+
+**Functions**
+
+- 27 `random()`
+- 36 `makeDay()`
+- 56 `create()`
+- 64 `percentile()`
+- 68 `clearBetween()`
+- 72 `afterCleaning()`
+- 78 `baseline()`
+- 86 `effects()`
+- 95 `median()`
+- 96 `stringCheck()`
+- 104 `pc()`
+- 106 `health()`
+- 136 `logCleaning()`
+- 137 `addDay()`
+- 140 `trend()`
+
+
+## html/assets/portfolio/solar-demo.js (185 lines)
+
+**Functions**
+
+- 45 `el()`
+- 51 `fill()`
+- 52 `kw()`
+- 53 `ago()`
+- 55 `choices()`
+- 62 `press()`
+- 67 `renderLive()`
+- 89 `renderHealth()`
+- 118 `weekly()`
+- 126 `facts()`
+- 128 `renderCharts()`
+- 141 `render()`
+- 142 `stop()`
+- 144 `choose()`
 
 
 ## html/assets/portfolio/solar-replay.js (132 lines)
@@ -924,4 +993,12 @@ Feature-level map: `docs/CODEMAP.md`.
 - 1233 `updateSnowflakes()`
 
 **Warning, defined more than once (the last one wins):** `fetchPage`, `ShowModal`, `ShowSeriesModal`
+
+
+## tests/solar-demo-model.test.js (68 lines)
+
+**Functions**
+
+- 6 `check()`
+- 18 `avg()`
 

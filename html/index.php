@@ -419,7 +419,7 @@ $year = date("Y");
       </div>
     </div>
   </footer>
-  <script src="/assets/portfolio/chat-kb.js?v=48f620e9" defer></script>
+  <script src="/assets/portfolio/chat-kb.js?v=52e15a4f" defer></script>
   <script src="/assets/portfolio/chat-widget.js?v=01eaffc2" defer></script>
 </body>
 </html>

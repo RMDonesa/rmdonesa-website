@@ -11,6 +11,11 @@ ASSETS=(
   assets/portfolio/chat-kb.js
   assets/portfolio/chat-widget.js
   assets/portfolio/chat-widget.css
+  assets/portfolio/solar-demo-model.js
+  assets/portfolio/solar-demo-charts.js
+  assets/portfolio/solar-demo-alerts.js
+  assets/portfolio/solar-demo.js
+  assets/portfolio/solar-demo.css
 )
 
 check=0

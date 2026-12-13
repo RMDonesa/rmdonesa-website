@@ -82,6 +82,8 @@
     <li><strong>Battery runtime estimates</strong>: time until the battery reaches the reserve you choose, and time to full charge.</li>
     <li><strong>Automatic inverter cooling</strong>: a relay switches external fans on at a set temperature and holds them until it drops. On my own system the fans start at 55°C and stop at 50°C, with a 10-minute minimum run.</li>
     <li><strong>Two-tier alerts</strong> for inverter and battery temperature: a warning first, then a siren and a priority push notification if it keeps climbing.</li>
+    <li><strong>Panel health and cleaning advice</strong>: tells you when dirt is costing you output, ignores cloudy days, and points to the wiring when one string drops. <a href="/builds/solar-inverter-cooling-dashboard/#try-it">Try it with sample data</a>.</li>
+    <li><strong>Brownout and inverter fault alerts</strong> in plain words, sent to the notification app you choose, such as Telegram, Pushover, Discord or email, or spoken on a speaker at home.</li>
     <li><strong>Battery-aware rules</strong>: charge windows and cutoffs by voltage or state of charge, so a relay-controlled charger stops at the level you set.</li>
     <li><strong>Direct-DC backup for network gear</strong>: a LiFePO4 battery on the same DC bus as the mains supply, so routers and the dashboard host never reboot on a power blink.</li>
   </ul>
@@ -155,7 +157,7 @@
   </div>
 </footer>
 
-  <script src="/assets/portfolio/chat-kb.js?v=48f620e9" defer></script>
+  <script src="/assets/portfolio/chat-kb.js?v=52e15a4f" defer></script>
   <script src="/assets/portfolio/chat-widget.js?v=01eaffc2" defer></script>
 </body>
 </html>

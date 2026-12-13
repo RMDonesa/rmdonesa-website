@@ -85,13 +85,28 @@ window.RM_CHAT_KB = {
       keywords: ['solar', 'inverter', 'goodwe', 'lifepo4', 'battery', 'bms', 'cooling', 'fan', 'fans', 'heat', 'temperature', 'ups', 'brownout', 'outage', 'power', 'direct dc', 'dc ups', 'blackout', 'init'],
       answer: [
         "If your inverter runs hot in GenSan weather or you want clean telemetry without cloud lock-in, here's what Rey builds:",
-        "<ul><li><strong>Auto Inverter Cooling:</strong> Polls inverter temps (like GoodWe) on an Orange Pi and turns fans on at 55°C, cutting peak core temps by about 15°C on his own bench.</li><li><strong>Battery-Aware Rules:</strong> Safe NAS or server shutdowns when battery voltage or SOC drops, plus Pushover or voice alerts.</li><li><strong>Direct-DC LiFePO4 UPS:</strong> 24V bus with ideal diodes (&lt;1ms transfer, 10+ hrs rack runtime) so routers stay online through brownouts.</li></ul>"
+        "<ul><li><strong>Auto Inverter Cooling:</strong> Polls inverter temps (like GoodWe) on an Orange Pi and turns fans on at 55°C, cutting peak core temps by about 15°C on his own bench.</li><li><strong>Battery-Aware Rules:</strong> Safe NAS or server shutdowns when battery voltage or SOC drops, plus brownout and fault alerts to the app you choose (Telegram, Pushover and others) or a speaker.</li><li><strong>Direct-DC LiFePO4 UPS:</strong> 24V bus with ideal diodes (&lt;1ms transfer, 10+ hrs rack runtime) so routers stay online through brownouts.</li></ul>"
       ],
       links: [
         { label: 'Solar automation details', href: '/services/solar-automation/' },
         { label: 'Get a solar quote', href: '/quote/?service=solar', primary: true }
       ],
-      followups: ['hardware', 'pricing', 'iot']
+      followups: ['panel-cleaning', 'hardware', 'pricing']
+    },
+    {
+      id: 'panel-cleaning',
+      label: 'Do my panels need cleaning?',
+      service: 'solar',
+      keywords: ['clean', 'cleaning', 'dirty', 'dust', 'dusty', 'dirt', 'wash', 'panel', 'panels', 'panel health', 'solar panel', 'solar panels', 'low output', 'string', 'mppt'],
+      answer: [
+        "Dirt lowers output slowly, so it is easy to miss. Rey's dashboard compares clear-sky output with what your panels made when they were clean, and suggests cleaning at 10% below that.",
+        "It ignores cloudy days, points to the wiring when only one string drops, and shows how much output came back after each cleaning. You can try it with sample data."
+      ],
+      links: [
+        { label: 'Try the Solar tab', href: '/builds/solar-inverter-cooling-dashboard/#try-it' },
+        { label: 'Get a solar quote', href: '/quote/?service=solar', primary: true }
+      ],
+      followups: ['solar', 'pricing', 'hardware']
     },
     {
       id: 'mikrotik',

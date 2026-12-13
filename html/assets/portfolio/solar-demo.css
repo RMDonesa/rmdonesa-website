@@ -1,0 +1,84 @@
+/* Solar tab demo (solar-demo.js). Loaded after motion.css and article.css. */
+#try-it { scroll-margin-top: 5.25rem; }
+#solar-demo { font-size: 0.9rem; line-height: 1.5; }
+#solar-demo > section { border-top: 1px solid var(--border); margin: 1.25rem 0 0; padding: 1.1rem 0 0; }
+#solar-demo h3 { font-size: 1.05rem; margin: 0; }
+#solar-demo h4 { font-size: 0.85rem; color: var(--text); margin: 1.1rem 0 0.4rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; }
+#solar-demo p, #solar-demo li, #solar-demo dl { margin: 0; }
+#solar-demo [hidden] { display: none; }
+#solar-demo [data-level="ok"] { --c: var(--ok); }
+#solar-demo [data-level="watch"] { --c: var(--warn); }
+#solar-demo [data-level="act"] { --c: var(--fault); }
+.sd-sample { font: 600 0.75rem/1 var(--font-mono); color: var(--warn); border: 1px solid currentColor; border-radius: 999px; padding: 0.35rem 0.65rem; }
+#solar-demo .sd-note { color: var(--text-muted); font-size: 0.85rem; margin: 0.5rem 0; max-width: 68ch; }
+#solar-demo .sd-note:empty { display: none; }
+
+.sd-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sd-chip, .sd-app {
+  min-height: 44px; padding: 0 0.85rem; display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;
+  font: 600 0.82rem/1 var(--font-body); color: var(--text-muted); background: var(--surface);
+  border: 1px solid var(--border-strong); border-radius: 6px;
+}
+.sd-chip:hover, .sd-app:hover { border-color: var(--accent); color: var(--text); }
+.sd-chip[aria-pressed="true"], .sd-app:has(input:checked) { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.sd-chip:focus-visible, .sd-app:focus-within, .sd-plot:focus-visible, .sd-past summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sd-app input { accent-color: var(--accent); width: 18px; height: 18px; }
+
+/* power line: solar, battery, house, grid */
+#solar-demo .sd-line { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#solar-demo .sd-line li { position: relative; padding-top: 1.4rem; }
+#solar-demo .sd-line li[data-level="solar"] { --c: #facc15; }
+#solar-demo .sd-line li[data-level="house"] { --c: var(--text); }
+.sd-line li::after { content: ""; position: absolute; top: 5px; left: 0; right: 0; height: 2px; background: var(--border-strong); }
+.sd-line li:last-child::after { display: none; }
+.sd-line li::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.sd-line span, .sd-line small { display: block; color: var(--text-muted); font-size: 0.8rem; }
+.sd-line b { display: block; font: 700 1.25rem/1.3 var(--font-mono); color: var(--text); white-space: nowrap; }
+
+.sd-status { display: flex; align-items: center; gap: 1.1rem; margin: 0.8rem 0 1.1rem; }
+.sd-pct { flex: none; }
+.sd-pct b { display: block; font: 700 2.6rem/1 var(--font-display); color: var(--text); font-variant-numeric: tabular-nums; }
+.sd-pct span { font-size: 0.78rem; color: var(--text-muted); }
+.sd-badge { font-weight: 600; color: var(--text); }
+.sd-badge::before, .sd-cats dt::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 0.5rem; border-radius: 50%; background: var(--c, var(--text-muted)); }
+.sd-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem 1.5rem; }
+.sd-cats dt { display: flex; align-items: center; font-weight: 600; font-size: 0.87rem; color: var(--text); }
+.sd-cats dt span { margin-left: auto; font-weight: 400; font-size: 0.78rem; color: var(--text-muted); }
+.sd-cats dd { margin: 0 0 0 18px; font-size: 0.82rem; color: var(--text-muted); }
+
+.sd-balance { margin: 1.2rem 0; font-size: 0.82rem; }
+.sd-balance > p:first-child { display: flex; justify-content: space-between; }
+.sd-bar { position: relative; height: 10px; margin-top: 0.4rem; border-radius: 5px; background: var(--accent); }
+.sd-bar i { position: absolute; inset: 0 auto 0 0; background: #facc15; border-radius: 5px 0 0 5px; border-right: 2px solid var(--panel); transition: width 0.4s var(--ease-out); }
+.sd-bar b { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); }
+
+.sd-key { font-weight: 400; font-size: 0.78rem; color: var(--text-muted); }
+.sd-key i { display: inline-block; width: 16px; border-top: 2px solid #facc15; vertical-align: middle; margin: 0 0.35rem 0 0.8rem; }
+.sd-key i:first-child { margin-left: 0; }
+.sd-key .is-exp { border-top: 2px dashed var(--text-muted); }
+.sd-key .is-ref { border-top: 2px dashed var(--fault); }
+.sd-key .is-clean { width: 2px; height: 12px; border: 0; background: var(--ok); }
+.sd-plot { position: relative; border-radius: 4px; touch-action: pan-y; min-height: 168px; }
+.sd-tip { position: absolute; top: 6px; pointer-events: none; display: grid; padding: 0.45rem 0.6rem; font-size: 0.78rem; color: #cbd5e1; background: var(--surface-elevated); border: 1px solid var(--border-strong); border-radius: 6px; white-space: nowrap; }
+
+.sd-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+#solar-demo .sd-row h4 { margin: 0; }
+.sd-state { font-size: 0.82rem; color: var(--c, var(--text-muted)); font-weight: 600; }
+#solar-demo .sd-list { list-style: none; margin: 0.4rem 0 0.7rem; padding: 0; }
+#solar-demo .sd-list li { position: relative; display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; padding: 0.6rem 0 0.6rem 20px; border-bottom: 1px solid var(--border); font-size: 0.83rem; color: var(--text-muted); }
+.sd-list li::before { content: ""; position: absolute; left: 0; top: 1rem; width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--text-muted)); }
+.sd-past { margin-top: 0.4rem; }
+.sd-past summary { min-height: 44px; padding-top: 0.7rem; cursor: pointer; font-size: 0.85rem; color: var(--text-muted); }
+.sd-apps { border: 0; margin: 0.6rem 0; }
+.sd-apps legend { font-weight: 600; font-size: 0.87rem; margin-bottom: 0.5rem; }
+.sd-preview { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; margin: 0.7rem 0; }
+.sd-msg { background: var(--surface-elevated); border-radius: 10px; padding: 0.7rem 0.85rem; font-size: 0.83rem; color: #cbd5e1; }
+.sd-msg-app { display: block; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.15rem; }
+.sd-msg strong { display: block; }
+
+@media (max-width: 560px) {
+  #solar-demo .sd-line { grid-template-columns: 1fr 1fr; row-gap: 1rem; }
+  .sd-line li:nth-child(2)::after { display: none; }
+  .sd-status { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .sd-bar i { transition: none; } }
