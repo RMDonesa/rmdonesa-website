@@ -25,7 +25,7 @@ Read this first in every session, instead of scanning the code. For exact lines,
 | DNS cache reset tool | `html/dns/index.html` | none | inline | — |
 | Redtop vouchers: generator ⚠ | `html/redtop/generator/index.html`, `template.html` (print) | `manage_vouchers.php` (actions; `consume` is used by the Redtop MikroTik and needs no login) | `generator/js/generate.js`, `redtop/auth-gate.js` | `generator/Vouchers.json`, `RefundVouchers.json`, `voucherprint/` |
 | Redtop vouchers: viewer and audit | `html/redtop/viewer/selectvoucher.html`, `refundvoucher.html`, `audit.html` | `viewer/auth.php`, `viewer/vouchers.php`, `lib/voucher_auth.php` | inline | symlinks to the generator JSON |
-| RMP voucher tools ⚠ | `html/RMP/voucher/generator.html`, `selectvoucher.html`, `refundvoucher.html`, `template.html`, `ssend_script.html` | `html/RMP/voucher/*.php` (add-user, generate, delete, disconnect, send_script, save_json) | inline | — |
+| RMP voucher tools ⚠ | `html/RMP/voucher/generator.html`, `selectvoucher.html`, `refundvoucher.html`, `template.html`, `ssend_script.html` | `html/RMP/voucher/*.php` (add-user, generate, delete, disconnect, send_script, save_json; all need the `lib/voucher_auth.php` login, lists served by `vouchers.php`) | inline | — |
 | Captive portal (lazy) ⚠ | `html/RMP/lazy/*.html` | — | `lazy/config.js` | — |
 | Wi-Fi purchase / codes | `html/RMP/gcash.html`, `html/RMP/code.php`, `html/api/wifi_codes.php` | same files | inline | — |
 | RM Remote panel (router and devices) ⚠ | `html/api/panel.php` | `panel.php` (actions), `polling/` | inline | `api/router_data.json`, `api/devices.json` |

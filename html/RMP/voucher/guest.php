@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../../lib/voucher_auth.php';
+voucher_require_login();
 // guest.php
 header('Content-Type: application/json');
 

@@ -314,7 +314,7 @@ let currentGroup = '';
 let currentVoucher = '';
 
 async function loadVouchers() {
-  const res = await fetch('RefundVouchers.json');  // Load updated refund vouchers data
+  const res = await fetch('vouchers.php?type=refund');  // Load updated refund vouchers data
   vouchers = await res.json();
   displayGroupButtons(); // Refresh the group buttons based on new data
 }
@@ -587,7 +587,7 @@ guestModal.addEventListener('show.bs.modal', async () => {
   copyMsg.style.opacity = '0';
 
   try {
-    const res = await fetch('guestvoucher.json');
+    const res = await fetch('vouchers.php?type=guest');
     const data = await res.json();
 
     // Assume guest #1
