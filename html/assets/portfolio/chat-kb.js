@@ -91,7 +91,22 @@ window.RM_CHAT_KB = {
         { label: 'Solar automation details', href: '/services/solar-automation/' },
         { label: 'Get a solar quote', href: '/quote/?service=solar', primary: true }
       ],
-      followups: ['panel-cleaning', 'hardware', 'pricing']
+      followups: ['inverter-compatibility', 'panel-cleaning', 'pricing']
+    },
+    {
+      id: 'inverter-compatibility',
+      label: 'Will it work with my inverter?',
+      service: 'solar',
+      keywords: ['compatible', 'compatibility', 'inverter', 'with my inverter', 'inverter brand', 'inverter model', 'brand', 'model', 'supported', 'other inverter', 'deye', 'growatt', 'solis', 'sungrow', 'huawei', 'srne', 'sofar', 'luxpower', 'site inspection', 'inspection', 'scan', 'scanner'],
+      answer: [
+        "So far the solar dashboard is tested on one inverter: Rey's own <strong>GoodWe GW8000-ES-C10</strong>. Other brands and models may give different readings, so some features may not be available.",
+        "Send the <strong>brand and model</strong> (a photo of the label is enough). Rey researches it and prepares a scanner, then does a site inspection to see which data your inverter really gives before quoting."
+      ],
+      links: [
+        { label: 'Send brand and model', href: '/quote/?service=solar', primary: true },
+        { label: 'Try the Solar tab', href: '/builds/solar-inverter-cooling-dashboard/#try-it' }
+      ],
+      followups: ['solar', 'panel-cleaning', 'pricing']
     },
     {
       id: 'panel-cleaning',

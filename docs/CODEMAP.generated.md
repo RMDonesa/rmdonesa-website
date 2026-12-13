@@ -59,7 +59,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/api/panel.php` | 736 | RM Remote |
 | `html/api/wifi_codes.php` | 111 | RM Wifi Codes |
 | `html/assets/portfolio/article.css` | 118 |  |
-| `html/assets/portfolio/chat-kb.js` | 233 |  |
+| `html/assets/portfolio/chat-kb.js` | 248 |  |
 | `html/assets/portfolio/chat-widget.css` | 117 |  |
 | `html/assets/portfolio/chat-widget.js` | 236 |  |
 | `html/assets/portfolio/motion.css` | 167 |  |
@@ -101,11 +101,11 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/builds/multi-wan-failover/index.html` | 168 | Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log |
 | `html/builds/orange-pi-home-server/index.html` | 163 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan |
 | `html/builds/petg-enclosures/index.html` | 181 | Custom PETG Enclosures &amp; Rack Trays | GenSan Build Log |
-| `html/builds/solar-inverter-cooling-dashboard/index.html` | 195 | Solar Inverter Cooling Dashboard | GenSan Build Log |
+| `html/builds/solar-inverter-cooling-dashboard/index.html` | 196 | Solar Inverter Cooling Dashboard | GenSan Build Log |
 | `html/dns/dns.js` | 161 |  |
 | `html/dns/index.html` | 192 | DNS &amp; Connection Cache Reset | Rey Maurice Donesa |
 | `html/portfolio/index.html` | 178 | Portfolio | Rey Maurice Donesa, ECE |
-| `html/quote/index.html` | 274 | Request a Quote | Rey Maurice Donesa, GenSan |
+| `html/quote/index.html` | 275 | Request a Quote | Rey Maurice Donesa, GenSan |
 | `html/quote/quote.js` | 210 |  |
 | `html/quote/submit.php` | 197 |  |
 | `html/redtop/auth-gate.js` | 49 |  |
@@ -126,7 +126,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/services/index.html` | 113 | Services: Solar, MikroTik, IoT &amp; 3D Printing | Rey Dones |
 | `html/services/iot-automation/index.html` | 149 | Offline-First IoT &amp; Home Automation in GenSan | Rey Done |
 | `html/services/mikrotik-network/index.html` | 159 | MikroTik Network Setup &amp; Hotspots in GenSan | Rey Donesa |
-| `html/services/solar-automation/index.html` | 164 | Solar Automation &amp; Monitoring in GenSan | Rey Donesa |
+| `html/services/solar-automation/index.html` | 165 | Solar Automation &amp; Monitoring in GenSan | Rey Donesa |
 | `lib/env.php` | 27 |  |
 | `lib/voucher_auth.php` | 77 |  |
 | `movies/OthersMain.html` | 25 | RM Anime Stream |
@@ -387,7 +387,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/builds/petg-enclosures/index.html (181 lines)
 
 
-## html/builds/solar-inverter-cooling-dashboard/index.html (195 lines)
+## html/builds/solar-inverter-cooling-dashboard/index.html (196 lines)
 
 
 ## html/dns/index.html (192 lines)
@@ -400,7 +400,7 @@ Feature-level map: `docs/CODEMAP.md`.
 - 8 <!-- Source for /portfolio/rmdonesa-portfolio.pdf (scripts/build-portfolio- -->
 
 
-## html/quote/index.html (274 lines)
+## html/quote/index.html (275 lines)
 
 
 ## html/redtop/generator/index.html (599 lines)
@@ -467,7 +467,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/services/mikrotik-network/index.html (159 lines)
 
 
-## html/services/solar-automation/index.html (164 lines)
+## html/services/solar-automation/index.html (165 lines)
 
 
 ## movies/anime.html (67 lines)
@@ -524,7 +524,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/RMP/lazy/config.js (17 lines)
 
 
-## html/assets/portfolio/chat-kb.js (233 lines)
+## html/assets/portfolio/chat-kb.js (248 lines)
 
 
 ## html/assets/portfolio/chat-widget.js (236 lines)
