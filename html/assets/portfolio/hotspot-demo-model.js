@@ -53,5 +53,27 @@
     });
   }
 
-  return { PLACES: PLACES, LINE: LINE, BACKUP: BACKUP, makeCode: makeCode, clean: clean, share: share };
+  /* One line out of the router, one packet per step. The download always has more to send; the call
+     sends one packet every 4 steps. Ordinary router: one long queue, so the call waits behind it.
+     Managed: the download's queue is kept short and the call has its own turn (what CAKE and FQ-CoDel do).
+     It still waits for the packet that is already going out, so the delay is small, not zero.
+     delay is in milliseconds, with sample numbers: 20 ms on an empty line plus 12 ms per step of waiting. */
+  var LONG = 26, SHORT = 3;
+  function queue(managed) {
+    var q = { waiting: [], delay: 20, sent: null }, step = 0, id = 0;
+    q.step = function (downloading) {
+      step += 1;
+      var room = managed ? SHORT : LONG;
+      for (var k = 0; downloading && k < 3 && q.waiting.length < room; k++) q.waiting.push({ id: ++id, kind: 'download', born: step });
+      if (step % 4 === 0) q.waiting.push({ id: ++id, kind: 'call', born: step });
+      var next = 0;
+      if (managed) q.waiting.forEach(function (p, i) { if (p.kind === 'call' && p.born < step && q.waiting[next].kind !== 'call') next = i; });
+      q.sent = q.waiting.splice(next, 1)[0] || null;
+      if (q.sent && q.sent.kind === 'call') q.delay = 20 + (step - q.sent.born) * 12;
+      return q;
+    };
+    return q;
+  }
+
+  return { queue: queue, QUEUE_MAX: LONG + 1, PLACES: PLACES, LINE: LINE, BACKUP: BACKUP, makeCode: makeCode, clean: clean, share: share };
 });

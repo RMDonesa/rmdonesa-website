@@ -6,9 +6,9 @@
   var tabs = [].slice.call(document.querySelectorAll('.demo-tabs a'));
   if (!panels.length) return;
 
-  function show(id) {
+  function show(id, entering) {
     if (!panels.some(function (p) { return p.id === id; })) id = panels[0].id;
-    panels.forEach(function (p) { p.hidden = p.id !== id; });
+    panels.forEach(function (p) { p.hidden = p.id !== id; p.classList.toggle('is-entering', !!entering && p.id === id); });
     tabs.forEach(function (t) {
       if (t.hash === '#' + id) t.setAttribute('aria-current', 'true');
       else t.removeAttribute('aria-current');
@@ -20,14 +20,14 @@
     t.addEventListener('click', function (e) {
       e.preventDefault();
       history.replaceState(null, '', t.hash);
-      show(t.hash.slice(1));
+      if (t.getAttribute('aria-current') !== 'true') show(t.hash.slice(1), true);
     });
   });
   // Links elsewhere on the page or in the chat
   window.addEventListener('hashchange', function () {
     var id = location.hash.slice(1);
     if (panels.some(function (p) { return p.id === id; })) {
-      show(id);
+      show(id, true);
       document.getElementById(id).scrollIntoView({ behavior: 'instant' });
     }
   });

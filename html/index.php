@@ -117,7 +117,7 @@ $year = date("Y");
   </script>
 
   <link rel="stylesheet" href="assets/portfolio/studio.css">
-  <link rel="stylesheet" href="/assets/portfolio/demos.css?v=324da857">
+  <link rel="stylesheet" href="/assets/portfolio/demos.css?v=356950f5">
   <style>
     /* Homepage-specific layout */
     .hero {
@@ -351,7 +351,7 @@ $year = date("Y");
               <div class="bar is-ok"><i style="width:72%"></i></div>
             </div>
             <h3>How do guests get on my Wi-Fi?</h3>
-            <p>Vouchers for boarding houses, hotels and cafes, with a fair speed for every room.</p>
+            <p>Vouchers for boarding houses, hotels and cafes. Every room gets a fair speed, and calls stay clear while someone downloads.</p>
             <span class="demo-go">Make a sample voucher</span>
           </a>
         </div>

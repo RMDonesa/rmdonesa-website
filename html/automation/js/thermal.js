@@ -81,7 +81,7 @@
     '<div class="readouts">' +
     '<div class="readout"><span>Time</span><b id="th-time">13:00</b></div>' +
     '<div class="readout"><span>Core temp</span><b id="th-temp">--</b></div>' +
-    '<div class="readout"><span>Fan relay</span><b id="th-relay">--</b></div>' +
+    '<div class="readout"><span>Fan relay</span><b><i id="th-relay" style="font-style:normal">--</i> <svg id="th-spin" viewBox="0 0 24 24" aria-hidden="true" style="display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em"><path fill="currentColor" d="M12 10.5C9 8 9 3 12 2c3 1 3 6 0 8.5zM13.3 12.7c3.600-1.3 7.900 1.200 7.3 4.3-2.400 2.100-6.7-.4-7.3-4.3zM10.7 12.7c-.6 3.900-4.900 6.400-7.3 4.3-.6-3.100 3.7-5.600 7.3-4.3z"/></svg></b></div>' +
     '<div class="readout"><span>Alert</span><b id="th-alert">--</b></div></div>' +
     '<p class="viz-note"><b>Solid line:</b> with the fan logic. <b>Dashed:</b> same day, no fan. Shaded = fan running. ' +
     'The curve is modelled to show the behaviour; the thresholds and the 10-minute hold are the real controller settings.</p>';
@@ -89,6 +89,9 @@
   var range = document.getElementById('th-range');
   var fanOn = true;
   var $ = function (id) { return document.getElementById(id); };
+
+  var spin = !PF.reduced && $('th-spin').animate ? $('th-spin').animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 700, iterations: Infinity }) : null;
+  if (spin) spin.pause();
 
   function render() {
     var data = fanOn ? withFan : noFan, p = data[+range.value];
@@ -98,6 +101,8 @@
     $('th-temp').className = p.T >= CRIT ? 'fault' : p.T >= WARN ? 'warn' : '';
     $('th-relay').textContent = p.fan ? 'ON' : 'off';
     $('th-relay').className = p.fan ? 'ok' : '';
+    $('th-spin').style.color = p.fan ? 'var(--ok)' : 'var(--border-strong)';
+    if (spin) { if (p.fan) spin.play(); else spin.pause(); }
     var a = p.T >= CRIT ? 'siren + push' : p.T >= WARN ? 'warning push' : 'none';
     $('th-alert').textContent = a;
     $('th-alert').className = p.T >= CRIT ? 'fault' : p.T >= WARN ? 'warn' : 'ok';
@@ -119,11 +124,27 @@
   range.addEventListener('input', render);
   render();
 
+  // play the morning once, up to the hottest hour; touching the slider takes over
+  var playing = false;
+  function play() {
+    var t0 = performance.now(), end = +range.value;
+    playing = true;
+    (function tick(now) {
+      if (!playing) return;
+      var p = Math.min(1, Math.max(0, (now - t0) / 3200));
+      range.value = Math.round(end * (1 - Math.pow(1 - p, 2)));
+      render();
+      if (p < 1) requestAnimationFrame(tick); else playing = false;
+    })(t0);
+  }
+  ['pointerdown', 'keydown', 'input'].forEach(function (e) { range.addEventListener(e, function () { playing = false; }); });
+
   // draw-in once when scrolled into view
   var path = $('th-fan'), len = path.getTotalLength();
   if (!PF.reduced) {
     path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
     PF.once(root, function () {
+      play();
       path.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1)';
       path.style.strokeDashoffset = 0;
       setTimeout(function () { path.style.strokeDasharray = ''; }, 1700);
