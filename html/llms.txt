@@ -9,14 +9,14 @@
 - [Services overview](https://rmdonesa.com/services/): All four services (solar, MikroTik, IoT, 3D printing), who they are for and how quotes work.
 - [Request a Quote](https://rmdonesa.com/quote/): Direct quote request form for solar automation, MikroTik networks, IoT, and 3D printing.
 - [Portfolio PDF](https://rmdonesa.com/portfolio/rmdonesa-portfolio.pdf): Two-page printable portfolio with services, measured results and selected builds.
-- [Solar Automation & Monitoring, General Santos City](https://rmdonesa.com/services/solar-automation/): Inverter and battery dashboards, automatic inverter cooling, battery-aware rules, direct-DC backup. FAQ.
+- [Solar Automation & Monitoring, General Santos City](https://rmdonesa.com/services/solar-automation/): Inverter and battery dashboards, panel health and cleaning advice, brownout alerts, automatic inverter cooling, battery-aware rules, direct-DC backup. FAQ.
 - [MikroTik Network Setup, GenSan](https://rmdonesa.com/services/mikrotik-network/): Multi-WAN failover, CAKE/FQ-CoDel bufferbloat fixes, JuanFi and voucher hotspots, WireGuard, router dashboards. FAQ.
 - [Offline-First IoT & Smart Automation, General Santos City](https://rmdonesa.com/services/iot-automation/): Local Tuya relays, ESP32 and Orange Pi controllers, CCTV-linked controls, gate strikes, irrigation, sirens. FAQ.
 
 ## Build logs (case studies)
 - [Build logs index](https://rmdonesa.com/builds/)
 - [Zero-idle MikroTik multi-WAN failover](https://rmdonesa.com/builds/multi-wan-failover/): PLDT fiber with DITO and Converge backups powered over LAN; under 15 s detection, 0 W standby.
-- [Solar dashboard with automatic inverter cooling](https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/): GoodWe and LiFePO4 telemetry on an Orange Pi; fans on at 55°C, off at 50°C; peak core temperature down 15°C.
+- [Solar dashboard with automatic inverter cooling](https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/): GoodWe and LiFePO4 telemetry on an Orange Pi; fans on at 55°C, off at 50°C; peak core temperature down 15°C. Includes an interactive Solar tab demo with sample data: panel health, cleaning advice, string balance, brownout alerts. Tested on a GoodWe GW8000-ES-C10 only; other inverters need a site inspection and data scan first.
 - [Direct-DC LiFePO4 UPS for a network rack](https://rmdonesa.com/builds/dc-ups-network-rack/): 24 V 100 Ah via ideal diodes; under 1 ms transfer, 10+ hours runtime, no reboots in brownouts.
 - [Earthquake siren and voice announcer](https://rmdonesa.com/builds/earthquake-siren-alerts/): Emergency broadcasts to siren and Philippine English TTS in under 2 s.
 - [Orange Pi home server, four jobs on one board](https://rmdonesa.com/builds/orange-pi-home-server/): Orange Pi Zero 3 running a local smart-device dashboard, a 10 s internet watchdog that switches relays, a battery-aware NAS shutdown at 15% charge and 3D printer auto-off.

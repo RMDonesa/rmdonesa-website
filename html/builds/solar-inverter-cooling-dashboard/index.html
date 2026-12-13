@@ -32,7 +32,7 @@
   {"@context": "https://schema.org", "@graph": [
     {"@type": "WebPage", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#webpage", "url": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/", "name": "Solar Inverter Cooling Dashboard | GenSan Build Log", "description": "Build log: a self-hosted GenSan dashboard reads a GoodWe inverter and LiFePO4 battery and runs cooling fans over LAN. Peak core temp fell 15°C.", "inLanguage": "en-PH", "isPartOf": {"@id": "https://rmdonesa.com/#website"}, "about": {"@id": "https://rmdonesa.com/#person"}, "breadcrumb": {"@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#breadcrumb"}},
     {"@type": "BreadcrumbList", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rmdonesa.com/"}, {"@type": "ListItem", "position": 2, "name": "Builds", "item": "https://rmdonesa.com/builds/"}, {"@type": "ListItem", "position": 3, "name": "Solar cooling dashboard", "item": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/"}]},
-    {"@type": "TechArticle", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#article", "headline": "Self-hosted solar dashboard with automatic inverter cooling", "description": "Build log: a self-hosted GenSan dashboard reads a GoodWe inverter and LiFePO4 battery and runs cooling fans over LAN. Peak core temp fell 15°C.", "datePublished": "2026-12-07", "dateModified": "2026-12-09", "inLanguage": "en-PH", "author": {"@id": "https://rmdonesa.com/#person"}, "publisher": {"@id": "https://rmdonesa.com/#studio"}, "mainEntityOfPage": {"@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#webpage"}, "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg", "about": ["Solar inverter monitoring", "GoodWe", "Orange Pi", "Home automation"], "locationCreated": {"@type": "Place", "name": "General Santos City, Philippines"}}
+    {"@type": "TechArticle", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#article", "headline": "Self-hosted solar dashboard with automatic inverter cooling", "description": "Build log: a self-hosted GenSan dashboard reads a GoodWe inverter and LiFePO4 battery and runs cooling fans over LAN. Peak core temp fell 15°C.", "datePublished": "2026-12-07", "dateModified": "2026-12-13", "inLanguage": "en-PH", "author": {"@id": "https://rmdonesa.com/#person"}, "publisher": {"@id": "https://rmdonesa.com/#studio"}, "mainEntityOfPage": {"@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#webpage"}, "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg", "about": ["Solar inverter monitoring", "Solar panel cleaning", "GoodWe", "Orange Pi", "Home automation"], "locationCreated": {"@type": "Place", "name": "General Santos City, Philippines"}}
   ]}
   </script>
   <link rel="stylesheet" href="/assets/portfolio/studio.css">
@@ -40,8 +40,13 @@
   <link rel="stylesheet" href="/assets/portfolio/article.css">
   <link rel="stylesheet" href="/automation/viz.css">
   <link rel="stylesheet" href="/assets/portfolio/scene-3d.css">
+  <link rel="stylesheet" href="/assets/portfolio/solar-demo.css?v=91d1bfa1">
   <script src="/assets/portfolio/motion.js" defer></script>
   <script src="/automation/js/thermal.js" defer></script>
+  <script src="/assets/portfolio/solar-demo-model.js?v=d0c2fa48" defer></script>
+  <script src="/assets/portfolio/solar-demo-charts.js?v=4331f917" defer></script>
+  <script src="/assets/portfolio/solar-demo-alerts.js?v=10044613" defer></script>
+  <script src="/assets/portfolio/solar-demo.js?v=7838a3b8" defer></script>
   <script src="/assets/portfolio/solar-replay.js" defer></script>
   <script src="/assets/portfolio/solar-viewer.js" defer></script>
   <link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=1475961e" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=1475961e"></noscript>
@@ -67,7 +72,7 @@
   <header class="article-hero">
     <div class="article-meta">BUILD LOG · SOLAR · DASHBOARD · GOODWE</div>
     <h1>A Self-Hosted Solar Dashboard That Cools the Inverter on Its Own</h1>
-    <p class="lead">One local panel for a GoodWe hybrid inverter and LiFePO4 battery, running on an Orange Pi in General Santos City. It switches on cooling fans when the inverter runs hot, and peak core temperature dropped by 15°C.</p>
+    <p class="lead">One local panel for a GoodWe hybrid inverter and LiFePO4 battery, running on an Orange Pi in General Santos City. It switches on cooling fans when the inverter runs hot, and peak core temperature dropped by 15°C. It also tells me when the panels need cleaning and when the grid goes out. <a href="#try-it">Try the dashboard</a>.</p>
   </header>
 <div class="prose">
   <div class="metrics-row">
@@ -86,7 +91,8 @@
   <h2>How it works</h2>
   <h3>Telemetry</h3>
   <ul>
-    <li>A background thread reads the GoodWe inverter every 300 seconds: PV1 and PV2 string voltages, battery charge and discharge rates, state of health and core temperatures.</li>
+    <li>The Orange Pi reads the GoodWe inverter directly over the local network every 60 seconds, for alarms and daily records. GoodWe's cloud is only the backup.</li>
+    <li>The dashboard readings and the fan rule update every 300 seconds: PV1 and PV2 string voltages, battery charge and discharge rates, state of health and core temperatures.</li>
     <li>From those readings it estimates time until the battery reaches a 21% safety reserve, and time to full charge.</li>
     <li>Chart.js draws 24-hour history curves on the dashboard.</li>
   </ul>
@@ -102,6 +108,18 @@
     <li><strong>Critical</strong> at 65°C and 52°C: sirens plus a priority Pushover notification.</li>
     <li>The Orange Pi watches its own CPU temperature too, and runs a dedicated fan through relay 7.</li>
   </ul>
+  <h3>Knowing when the panels need cleaning</h3>
+  <ul>
+    <li>It compares clear-sky output with what the same panels made when they were clean. Cloudy hours and hours when the battery is full are left out, so bad weather does not look like dirt.</li>
+    <li>Cleaning is suggested at 10% below clean, and only with at least 4 clear days in the last 14.</li>
+    <li>It also watches the balance between the two solar inputs. If one side drops for 3 days, the advice is to check the wiring, not to wash the panels.</li>
+    <li>After each logged cleaning it waits for 5 clear days, then shows how much output came back.</li>
+  </ul>
+  <h3>Brownout and inverter alerts</h3>
+  <ul>
+    <li>A brownout sends one alert with the battery level, and one message when the power is back. Inverter and battery faults get their own plain-worded alert.</li>
+    <li>Mine go to Telegram, Pushover and a speaker in the house. Yours can go to the notification app you already check.</li>
+  </ul>
 
   <h2>Results</h2>
   <ul>
@@ -111,8 +129,12 @@
   </ul>
   <p>These numbers are from my own system. On your site the drop depends on where the inverter is mounted, how hot the room gets and how hard the inverter is loaded, so I measure first and give you a figure for your setup.</p>
 
-  <h2>Replay a real day from my system</h2>
-  <p>This is 25 October 2026 on my own setup, logged every 5 minutes by the Orange Pi. Press play to watch the sun come up, the battery fill, the inverter heat up and the fan rule kick in.</p>
+  <h2 id="try-it">Try the dashboard</h2>
+  <p>This is the Solar tab from my control panel, filled with sample data. The cleaning log and the recorded brownout are examples of what you would see. Pick a situation, log a cleaning, or cut the grid.</p>
+  <div class="viz" id="solar-demo"><p class="viz-label">The interactive demo needs JavaScript.</p></div>
+  <div class="fit-item"><strong>Tested on one inverter: GoodWe GW8000-ES-C10</strong>That is my own unit. Other brands and models may give different readings, so some of these features may not be available on yours. I do a site inspection first and scan your inverter to see what data it gives. <a href="/quote/?service=solar">Send your brand and model</a>, or a photo of the label, so I can research it and prepare the scanner before I visit.</div>
+  <h3>Replay a real day from my system</h3>
+  <p>This part is real: 25 October 2026 on my own setup, logged every 5 minutes by the Orange Pi. Press play to watch the sun come up, the battery fill, the inverter heat up and the fan rule kick in.</p>
   <div class="viz" id="solar-replay"></div>
 
   <h2>Interactive 3D cooling loop</h2>
@@ -131,7 +153,7 @@
   <div class="viz" id="thermal-viz"></div>
 
   <h2>Where this fits</h2>
-  <p>Any home or small business with a hybrid solar setup, especially where the inverter sits in a hot room or a closed cabinet. The code is public at <a href="https://github.com/RMDonesa/rm-opi-control-panel" target="_blank" rel="noopener">rm-opi-control-panel</a>. See the <a href="/services/solar-automation/">solar automation service</a>.</p>
+  <p>Homes and small businesses with a hybrid solar setup whose inverter can share its readings, especially where the inverter sits in a hot room or a closed cabinet. The code is public at <a href="https://github.com/RMDonesa/rm-opi-control-panel" target="_blank" rel="noopener">rm-opi-control-panel</a>. See the <a href="/services/solar-automation/">solar automation service</a>.</p>
   <h2>Related</h2>
   <div class="related">
     <a href="/services/solar-automation/"><span class="r-title">Service: Solar automation and monitoring</span><span class="r-sub">Inverter and battery dashboards, automatic cooling, DC backup.</span></a>
@@ -167,7 +189,7 @@
   </div>
 </footer>
 
-  <script src="/assets/portfolio/chat-kb.js?v=48f620e9" defer></script>
+  <script src="/assets/portfolio/chat-kb.js?v=3df73702" defer></script>
   <script src="/assets/portfolio/chat-widget.js?v=01eaffc2" defer></script>
 </body>
 </html>
