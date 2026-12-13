@@ -58,7 +58,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/api/index.html` | 111 | Tuya Device Control |
 | `html/api/panel.php` | 736 | RM Remote |
 | `html/api/wifi_codes.php` | 111 | RM Wifi Codes |
-| `html/assets/portfolio/article.css` | 117 |  |
+| `html/assets/portfolio/article.css` | 118 |  |
 | `html/assets/portfolio/chat-kb.js` | 233 |  |
 | `html/assets/portfolio/chat-widget.css` | 117 |  |
 | `html/assets/portfolio/chat-widget.js` | 236 |  |
@@ -76,7 +76,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/assets/portfolio/solar-demo-charts.js` | 83 |  |
 | `html/assets/portfolio/solar-demo-model.js` | 153 |  |
 | `html/assets/portfolio/solar-demo.css` | 85 |  |
-| `html/assets/portfolio/solar-demo.js` | 185 |  |
+| `html/assets/portfolio/solar-demo.js` | 189 |  |
 | `html/assets/portfolio/solar-replay.js` | 132 |  |
 | `html/assets/portfolio/solar-viewer.js` | 212 |  |
 | `html/assets/portfolio/stl-viewer.js` | 140 |  |
@@ -669,7 +669,7 @@ Feature-level map: `docs/CODEMAP.md`.
 - 140 `trend()`
 
 
-## html/assets/portfolio/solar-demo.js (185 lines)
+## html/assets/portfolio/solar-demo.js (189 lines)
 
 **Functions**
 

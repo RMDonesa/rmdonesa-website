@@ -179,6 +179,10 @@
   pressRange(range);
   pressScenario('dusty');
   choose('dusty');
+  // Links from other pages end in #try-it. If the browser has not scrolled there after loading, jump to it.
+  window.addEventListener('load', function () {
+    setTimeout(function () { if (location.hash === '#try-it' && window.scrollY < 50) document.getElementById('try-it').scrollIntoView({ behavior: 'instant' }); }, 300);
+  });
   var width = root.clientWidth;
   window.addEventListener('resize', function () { if (root.clientWidth !== width) { width = root.clientWidth; renderCharts(); } });
 })();
