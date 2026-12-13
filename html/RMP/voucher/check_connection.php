@@ -19,15 +19,6 @@ $API = new RouterosAPI();
 if ($API->connect($ip, $user, $pass)) {
     $API->disconnect();
     echo json_encode(['status' => 'success']);
-    $log_entry = sprintf(
-    "[%s] IP: %s | API User: %s | API Pass: %s\n",
-    date("Y-m-d H:i:s"),
-    $ip,
-    $user,
-    $pass
-);
-
-file_put_contents("user.log", $log_entry, FILE_APPEND);
 } else {
     echo json_encode(['status' => 'error', 'message' => 'Could not connect to MikroTik']);
 }
