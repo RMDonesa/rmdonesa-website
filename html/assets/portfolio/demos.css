@@ -24,6 +24,17 @@
 .demo-peek .is-warn { --c: #fbbf24; }
 .demo-peek .is-fault { --c: #f87171; }
 
+/* homepage cards: the status dot breathes, the bar fills when it scrolls into view */
+.demo-card { transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.35s var(--ease-out); }
+.demo-card:hover { transform: translateY(-4px); }
+.demo-peek .dot { animation: demo-dot 2.4s ease-out infinite; }
+@keyframes demo-dot { 0% { box-shadow: 0 0 0 0 var(--c); } 60%, 100% { box-shadow: 0 0 0 8px transparent; } }
+.demo-peek .bar i { transform-origin: 0 50%; }
+@supports (animation-timeline: view()) {
+  .demo-peek .bar i { animation: demo-fill linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  @keyframes demo-fill { from { transform: scaleX(0.05); } }
+}
+
 /* /demos/ */
 .demo-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin: 1rem 0 1.75rem; scroll-margin-top: 5.25rem; }
 .demo-tabs a {
@@ -37,6 +48,18 @@
 .demo-tabs a[aria-current="true"] b { color: var(--accent); }
 .demo-panel { margin: 0; scroll-margin-top: 5.25rem; }
 .demo-panel[hidden] { display: none; }
+.demo-panel.is-entering { animation: demo-in 0.5s var(--ease-out); }
+@keyframes demo-in { from { opacity: 0; transform: translateY(16px); } }
+.demo-tabs a { position: relative; overflow: hidden; transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.18s var(--ease-out); }
+.demo-tabs a:active { transform: scale(0.98); }
+.demo-tabs a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--accent); transform: scaleX(0); transition: transform 0.45s var(--ease-out); }
+.demo-tabs a[aria-current="true"]::after { transform: none; }
+
+/* backup internet: round packets on the wires, and a ring on the line that just went down */
+#failover-sim .readouts { grid-template-columns: 1fr 1fr; }
+#failover-sim .flow { stroke-width: 5; stroke-dasharray: 0.01 11.99; }
+#failover-sim .node.down rect { animation: demo-down 0.9s ease-out 2; }
+@keyframes demo-down { from { stroke-width: 7; stroke-opacity: 0.35; } to { stroke-width: 1.2; stroke-opacity: 1; } }
 .demo-panel h2, .prose .faq-block .faq-q { margin-top: 0; }
 
 @media (max-width: 860px) { .demo-cards { grid-template-columns: 1fr; } }
@@ -45,4 +68,9 @@
   .demo-tabs a { padding: 0.5rem; min-height: 56px; text-align: center; }
   .demo-tabs a b { font-size: 0.9rem; }
   .demo-tabs a span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-card, .demo-tabs a, .demo-tabs a::after { transition: none; }
+  .demo-card:hover { transform: none; }
+  .demo-panel.is-entering, .demo-peek .dot, .demo-peek .bar i, #failover-sim .node.down rect { animation: none; }
 }

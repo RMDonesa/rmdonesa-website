@@ -11,17 +11,22 @@ ASSETS=(
   assets/portfolio/chat-kb.js
   assets/portfolio/chat-widget.js
   assets/portfolio/chat-widget.css
+  assets/portfolio/demo-motion.js
+  assets/portfolio/demo-motion.css
   assets/portfolio/solar-demo-model.js
   assets/portfolio/solar-demo-charts.js
   assets/portfolio/solar-demo-alerts.js
+  assets/portfolio/solar-demo-flow.js
   assets/portfolio/solar-demo.js
   assets/portfolio/solar-demo.css
   assets/portfolio/hotspot-demo-model.js
+  assets/portfolio/hotspot-demo-bloat.js
   assets/portfolio/hotspot-demo.js
   assets/portfolio/hotspot-demo.css
   assets/portfolio/demos.js
   assets/portfolio/demos.css
   automation/js/failover-sim.js
+  automation/js/thermal.js
 )
 
 check=0

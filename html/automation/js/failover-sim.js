@@ -45,11 +45,17 @@
     ctrl: 'M20,228 V72 H166 V54'
   };
 
-  root.innerHTML =
-    '<div class="viz-head"><span class="viz-label">' + say('Failover simulator · try it') + '</span>' +
-    '<div style="display:flex;gap:.5rem;flex-wrap:wrap">' +
-    '<button class="viz-btn danger" id="fo-cut">Cut the fiber</button>' +
-    '<button class="viz-btn" id="fo-restore" disabled>Bring fiber back</button></div></div>' +
+  // On /demos/ the buttons sit in the shared "Demo control" strip, apart from the system being shown.
+  var DM = root.hasAttribute('data-plain') && window.DemoMotion;
+  var buttons = '<button class="viz-btn danger" id="fo-cut">Cut the fiber</button>' +
+    '<button class="viz-btn" id="fo-restore" disabled>Bring fiber back</button></div>';
+  if (DM) root.classList.add('dm-shell');
+
+  root.innerHTML = (DM
+    ? DM.strip('Simulate a broken line', 'These buttons stand in for a real outage. After you cut the fiber, everything below happens by itself.', '<div class="dm-row">' + buttons) +
+      '<div class="dm-frame" id="fo-frame"><div class="dm-head"><p class="dm-name">Your internet</p><p class="dm-now">Sample, not live</p></div>'
+    : '<div class="viz-head"><span class="viz-label">' + say('Failover simulator · try it') + '</span>' +
+      '<div style="display:flex;gap:.5rem;flex-wrap:wrap">' + buttons + '</div>') +
     '<div class="fo-grid">' +
     '<svg viewBox="0 0 360 282" role="img" aria-label="Diagram: three internet lines feed a MikroTik router; an Orange Pi switches backup modems on through local relays.">' +
     wire('f-pldt', P.pldt, 'ok') + wire('f-dito', P.dito, 'idle') + wire('f-conv', P.conv, 'idle') +
@@ -58,6 +64,8 @@
     '<path class="flow idle" id="f-ctrl" d="' + P.ctrl + '"/>' +
     '<text class="svg-sub" x="34" y="196" transform="rotate(-90 34 196)">' + say('LAN ctrl :6668') + '</text>' +
     '<text class="svg-sub" x="106" y="214">' + say('/tool fetch') + '</text>' +
+    '<g id="fo-break" opacity="0"><circle cx="119" cy="86" r="11" fill="#05080f" stroke="var(--fault)" stroke-width="1.5"/>' +
+    '<path d="M115,82 l8,8 M123,82 l-8,8" stroke="var(--fault)" stroke-width="2" stroke-linecap="round"/></g>' +
     node('n-pldt', 4, 8, 108, 46, 'PLDT', 'fiber · WAN1', true) +
     node('n-dito', 126, 8, 108, 46, 'DITO', 'standby · off', true) +
     node('n-conv', 248, 8, 108, 46, 'Converge', 'standby · off', true) +
@@ -72,7 +80,7 @@
     '<div class="readout"><span>' + say('Guest tier') + '</span><b id="r-tier">' + say('standard') + '</b></div>' +
     '</div><div class="evlog" id="fo-log" aria-live="polite"></div></div></div>' +
     '<p class="viz-note">Times are compressed so you don\'t have to wait for a real modem to boot. ' +
-    'The order of events is the same one ' + say('the router and the Orange Pi run') + ' every time PLDT drops.</p>';
+    'The order of events is the same one ' + say('the router and the Orange Pi run') + ' every time PLDT drops.</p>' + (DM ? '</div>' : '');
 
   var $ = function (id) { return document.getElementById(id); };
   var rawLog = PF.logger($('fo-log'), 6);
@@ -88,6 +96,16 @@
   function stamp() { return 't+' + simT.toFixed(1); }
   function readout(id, text, cls) { var el = $(id); el.textContent = say(text); el.className = cls || ''; }
 
+  function broken(on) {         // the mark on the cut fiber
+    var mark = $('fo-break');
+    mark.setAttribute('opacity', on ? 1 : 0);
+    if (on && !PF.reduced && mark.animate) {
+      mark.style.transformOrigin = '119px 86px';
+      mark.animate([{ opacity: 0, transform: 'scale(2.2)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    }
+    if (DM) DM.sweep($('fo-frame'));
+  }
+
   function idle() {
     log.reset();
     log.add('netwatch 1.1.1.1 up · rtt 18ms', 'ok', 't+0.0');
@@ -97,7 +115,7 @@
 
   async function doCut() {
     var me = ++run; simT = 0; cut.disabled = true; restore.disabled = false;
-    log.reset(); clock(true);
+    log.reset(); clock(true); broken(true);
     PF.setState($('n-pldt'), 'down'); PF.setState($('n-pldt-led'), 'fault');
     PF.setState($('f-pldt'), 'idle'); PF.setState($('f-hs'), 'idle');
     $('n-pldt-sub').textContent = say('no light · LOS');
@@ -135,7 +153,7 @@
   }
 
   async function doRestore() {
-    var me = ++run; restore.disabled = true; clock(true);
+    var me = ++run; restore.disabled = true; clock(true); broken(false);
     PF.setState($('n-pldt'), null); PF.setState($('n-pldt-led'), 'ok');
     $('n-pldt-sub').textContent = say('fiber · WAN1');
     log.add('PLDT light back', 'ok', stamp());

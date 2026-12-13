@@ -62,11 +62,14 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/assets/portfolio/chat-kb.js` | 279 |  |
 | `html/assets/portfolio/chat-widget.css` | 117 |  |
 | `html/assets/portfolio/chat-widget.js` | 236 |  |
-| `html/assets/portfolio/demos.css` | 49 |  |
+| `html/assets/portfolio/demo-motion.css` | 47 |  |
+| `html/assets/portfolio/demo-motion.js` | 63 |  |
+| `html/assets/portfolio/demos.css` | 77 |  |
 | `html/assets/portfolio/demos.js` | 41 |  |
-| `html/assets/portfolio/hotspot-demo-model.js` | 58 |  |
-| `html/assets/portfolio/hotspot-demo.css` | 58 |  |
-| `html/assets/portfolio/hotspot-demo.js` | 133 |  |
+| `html/assets/portfolio/hotspot-demo-bloat.js` | 135 |  |
+| `html/assets/portfolio/hotspot-demo-model.js` | 80 |  |
+| `html/assets/portfolio/hotspot-demo.css` | 92 |  |
+| `html/assets/portfolio/hotspot-demo.js` | 154 |  |
 | `html/assets/portfolio/motion.css` | 167 |  |
 | `html/assets/portfolio/motion.js` | 113 |  |
 | `html/assets/portfolio/net-3d.js` | 251 |  |
@@ -77,11 +80,12 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/assets/portfolio/rack-viewer.js` | 278 |  |
 | `html/assets/portfolio/scene-3d.css` | 82 |  |
 | `html/assets/portfolio/solar-3d.js` | 269 |  |
-| `html/assets/portfolio/solar-demo-alerts.js` | 81 |  |
-| `html/assets/portfolio/solar-demo-charts.js` | 83 |  |
+| `html/assets/portfolio/solar-demo-alerts.js` | 94 |  |
+| `html/assets/portfolio/solar-demo-charts.js` | 128 |  |
+| `html/assets/portfolio/solar-demo-flow.js` | 79 |  |
 | `html/assets/portfolio/solar-demo-model.js` | 153 |  |
-| `html/assets/portfolio/solar-demo.css` | 85 |  |
-| `html/assets/portfolio/solar-demo.js` | 189 |  |
+| `html/assets/portfolio/solar-demo.css` | 126 |  |
+| `html/assets/portfolio/solar-demo.js` | 210 |  |
 | `html/assets/portfolio/solar-replay.js` | 132 |  |
 | `html/assets/portfolio/solar-viewer.js` | 212 |  |
 | `html/assets/portfolio/stl-viewer.js` | 140 |  |
@@ -91,10 +95,10 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/automation/viz.css` | 124 |  |
 | `html/automation/walkthrough.css` | 199 |  |
 | `html/automation/js/dc-ups.js` | 118 |  |
-| `html/automation/js/failover-sim.js` | 163 |  |
+| `html/automation/js/failover-sim.js` | 181 |  |
 | `html/automation/js/hero-map.js` | 38 |  |
 | `html/automation/js/siren.js` | 51 |  |
-| `html/automation/js/thermal.js` | 133 |  |
+| `html/automation/js/thermal.js` | 154 |  |
 | `html/automation/js/walkthrough-dash.js` | 207 |  |
 | `html/automation/js/walkthrough-rack.js` | 49 |  |
 | `html/automation/js/walkthrough-room.js` | 153 |  |
@@ -106,8 +110,8 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/builds/multi-wan-failover/index.html` | 170 | Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log |
 | `html/builds/orange-pi-home-server/index.html` | 165 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan |
 | `html/builds/petg-enclosures/index.html` | 183 | Custom PETG Enclosures &amp; Rack Trays | GenSan Build Log |
-| `html/builds/solar-inverter-cooling-dashboard/index.html` | 198 | Solar Inverter Cooling Dashboard | GenSan Build Log |
-| `html/demos/index.html` | 149 | Live Demos: Solar, Backup Internet, Guest Wi-Fi | Rey Donesa |
+| `html/builds/solar-inverter-cooling-dashboard/index.html` | 201 | Solar Inverter Cooling Dashboard | GenSan Build Log |
+| `html/demos/index.html` | 154 | Live Demos: Solar, Backup Internet, Guest Wi-Fi | Rey Donesa |
 | `html/dns/dns.js` | 161 |  |
 | `html/dns/index.html` | 192 | DNS &amp; Connection Cache Reset | Rey Maurice Donesa |
 | `html/portfolio/index.html` | 178 | Portfolio | Rey Maurice Donesa, ECE |
@@ -148,7 +152,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `movies/movie/js/tmdb-guard.js` | 74 |  |
 | `movies/movie/js/2026/app_updated5.js` | 1257 |  |
 | `movies/player/index.html` | 124 | Playing Media - RM Movies |
-| `tests/hotspot-demo-model.test.js` | 33 |  |
+| `tests/hotspot-demo-model.test.js` | 53 |  |
 | `tests/solar-demo-model.test.js` | 68 |  |
 
 
@@ -394,10 +398,10 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/builds/petg-enclosures/index.html (183 lines)
 
 
-## html/builds/solar-inverter-cooling-dashboard/index.html (198 lines)
+## html/builds/solar-inverter-cooling-dashboard/index.html (201 lines)
 
 
-## html/demos/index.html (149 lines)
+## html/demos/index.html (154 lines)
 
 
 ## html/dns/index.html (192 lines)
@@ -555,6 +559,17 @@ Feature-level map: `docs/CODEMAP.md`.
 - 219 `closePanel()`
 
 
+## html/assets/portfolio/demo-motion.js (63 lines)
+
+**Functions**
+
+- 9 `number()`
+- 22 `fadeIn()`
+- 29 `stack()`
+- 48 `strip()`
+- 54 `sweep()`
+
+
 ## html/assets/portfolio/demos.js (41 lines)
 
 **Functions**
@@ -562,28 +577,44 @@ Feature-level map: `docs/CODEMAP.md`.
 - 9 `show()`
 
 
-## html/assets/portfolio/hotspot-demo-model.js (58 lines)
+## html/assets/portfolio/hotspot-demo-bloat.js (135 lines)
+
+**Functions**
+
+- 14 `lane()`
+- 33 `size()`
+- 41 `step()`
+- 54 `score()`
+- 63 `draw()`
+- 95 `settle()`
+- 103 `loop()`
+- 116 `set()`
+
+
+## html/assets/portfolio/hotspot-demo-model.js (80 lines)
 
 **Functions**
 
 - 27 `makeCode()`
 - 32 `clean()`
 - 36 `share()`
+- 62 `queue()`
 
 
-## html/assets/portfolio/hotspot-demo.js (133 lines)
+## html/assets/portfolio/hotspot-demo.js (154 lines)
 
 **Functions**
 
-- 37 `buttons()`
-- 51 `message()`
-- 53 `renderVouchers()`
-- 65 `showPortal()`
-- 70 `make()`
-- 79 `connect()`
-- 90 `expire()`
-- 97 `renderShare()`
-- 116 `setPlace()`
+- 39 `buttons()`
+- 53 `message()`
+- 55 `renderVouchers()`
+- 69 `showPortal()`
+- 74 `make()`
+- 83 `connect()`
+- 101 `expire()`
+- 111 `speed()`
+- 113 `renderShare()`
+- 133 `setPlace()`
 
 
 ## html/assets/portfolio/motion.js (113 lines)
@@ -667,26 +698,42 @@ Feature-level map: `docs/CODEMAP.md`.
 - 226 `update()`
 
 
-## html/assets/portfolio/solar-demo-alerts.js (81 lines)
+## html/assets/portfolio/solar-demo-alerts.js (94 lines)
 
 **Functions**
 
 - 12 `el()`
 - 18 `alarm()`
-- 30 `renderAlarms()`
-- 41 `renderPreview()`
+- 35 `renderAlarms()`
+- 46 `cards()`
+- 61 `renderPreview()`
 
 
-## html/assets/portfolio/solar-demo-charts.js (83 lines)
+## html/assets/portfolio/solar-demo-charts.js (128 lines)
 
 **Functions**
 
-- 8 `node()`
-- 14 `agoText()`
-- 18 `x()`
-- 19 `y()`
-- 53 `show()`
-- 64 `hide()`
+- 9 `node()`
+- 18 `level()`
+- 30 `agoText()`
+- 34 `x()`
+- 35 `y()`
+- 74 `frame()`
+- 81 `tick()`
+- 94 `show()`
+- 105 `hide()`
+
+
+## html/assets/portfolio/solar-demo-flow.js (79 lines)
+
+**Functions**
+
+- 12 `card()`
+- 16 `kw()`
+- 24 `get()`
+- 36 `draw()`
+- 50 `wire()`
+- 58 `say()`
 
 
 ## html/assets/portfolio/solar-demo-model.js (153 lines)
@@ -710,24 +757,27 @@ Feature-level map: `docs/CODEMAP.md`.
 - 140 `trend()`
 
 
-## html/assets/portfolio/solar-demo.js (189 lines)
+## html/assets/portfolio/solar-demo.js (210 lines)
 
 **Functions**
 
-- 45 `el()`
-- 51 `fill()`
-- 52 `kw()`
-- 53 `ago()`
-- 55 `choices()`
-- 62 `press()`
-- 67 `renderLive()`
-- 89 `renderHealth()`
-- 118 `weekly()`
-- 126 `facts()`
-- 128 `renderCharts()`
-- 141 `render()`
-- 142 `stop()`
-- 144 `choose()`
+- 49 `el()`
+- 55 `fill()`
+- 56 `kw()`
+- 57 `ago()`
+- 59 `choices()`
+- 66 `press()`
+- 73 `keep()`
+- 87 `brief()`
+- 89 `progressText()`
+- 91 `renderLive()`
+- 104 `renderHealth()`
+- 135 `weekly()`
+- 143 `facts()`
+- 145 `renderCharts()`
+- 158 `render()`
+- 159 `stop()`
+- 161 `choose()`
 
 
 ## html/assets/portfolio/solar-replay.js (132 lines)
@@ -789,19 +839,20 @@ Feature-level map: `docs/CODEMAP.md`.
 - 101 `set()`
 
 
-## html/automation/js/failover-sim.js (163 lines)
+## html/automation/js/failover-sim.js (181 lines)
 
 **Functions**
 
 - 25 `say()`
 - 27 `node()`
 - 35 `wire()`
-- 83 `clock()`
-- 88 `stamp()`
-- 89 `readout()`
-- 91 `idle()`
-- 98 `doCut()`
-- 137 `doRestore()`
+- 91 `clock()`
+- 96 `stamp()`
+- 97 `readout()`
+- 99 `broken()`
+- 109 `idle()`
+- 116 `doCut()`
+- 155 `doRestore()`
 
 
 ## html/automation/js/hero-map.js (38 lines)
@@ -814,7 +865,7 @@ Feature-level map: `docs/CODEMAP.md`.
 - 35 `play()`
 
 
-## html/automation/js/thermal.js (133 lines)
+## html/automation/js/thermal.js (154 lines)
 
 **Functions**
 
@@ -824,7 +875,8 @@ Feature-level map: `docs/CODEMAP.md`.
 - 38 `line()`
 - 41 `bands()`
 - 52 `hline()`
-- 93 `render()`
+- 96 `render()`
+- 129 `play()`
 
 
 ## html/automation/js/walkthrough-dash.js (207 lines)
@@ -1037,11 +1089,12 @@ Feature-level map: `docs/CODEMAP.md`.
 **Warning, defined more than once (the last one wins):** `fetchPage`, `ShowModal`, `ShowSeriesModal`
 
 
-## tests/hotspot-demo-model.test.js (33 lines)
+## tests/hotspot-demo-model.test.js (53 lines)
 
 **Functions**
 
 - 4 `sum()`
+- 34 `runQueue()`
 
 
 ## tests/solar-demo-model.test.js (68 lines)
