@@ -33,7 +33,7 @@
     {"@type": "WebPage", "@id": "https://rmdonesa.com/services/mikrotik-network/#webpage", "url": "https://rmdonesa.com/services/mikrotik-network/", "name": "MikroTik Network Setup & Hotspots in GenSan | Rey Donesa", "description": "MikroTik setup in General Santos City: dual-ISP failover, bufferbloat fixes with CAKE and FQ-CoDel, JuanFi and voucher hotspots, WireGuard, dashboards.", "inLanguage": "en-PH", "isPartOf": {"@id": "https://rmdonesa.com/#website"}, "about": {"@id": "https://rmdonesa.com/#person"}, "breadcrumb": {"@id": "https://rmdonesa.com/services/mikrotik-network/#breadcrumb"}},
     {"@type": "BreadcrumbList", "@id": "https://rmdonesa.com/services/mikrotik-network/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rmdonesa.com/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://rmdonesa.com/services/"}, {"@type": "ListItem", "position": 3, "name": "MikroTik network", "item": "https://rmdonesa.com/services/mikrotik-network/"}]},
     {"@type": "Service", "@id": "https://rmdonesa.com/services/mikrotik-network/#service", "name": "MikroTik network setup", "serviceType": "Network engineering", "description": "MikroTik setup in General Santos City: dual-ISP failover, bufferbloat fixes with CAKE and FQ-CoDel, JuanFi and voucher hotspots, WireGuard, dashboards.", "url": "https://rmdonesa.com/services/mikrotik-network/", "provider": {"@id": "https://rmdonesa.com/#studio"}, "areaServed": [{"@type": "City", "name": "General Santos City"}, {"@type": "AdministrativeArea", "name": "SOCCSKSARGEN (Region XII)"}, {"@type": "Country", "name": "Philippines"}]},
-    {"@type": "FAQPage", "@id": "https://rmdonesa.com/services/mikrotik-network/#faq", "mainEntity": [{"@type": "Question", "name": "Can you set up automatic backup internet (dual ISP failover) in General Santos City?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The router watches the main line, detects a failure in under 15 seconds and switches to a backup (another fiber line, LTE or 5G). The backup modem can stay powered off until it is needed, and guest bandwidth can drop to a lighter tier while on backup to protect the data budget."}}, {"@type": "Question", "name": "Can you fix lag and buffering when many people share the Wi-Fi?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes. Most of that lag is bufferbloat. Queue Trees with CAKE or FQ-CoDel on a MikroTik keep latency low under load and share bandwidth fairly between users."}}, {"@type": "Question", "name": "Do you set up JuanFi PisoWiFi or voucher hotspots?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: captive portals with vouchers, JuanFi coin vendo support, bandwidth tiers and a branded login page."}}, {"@type": "Question", "name": "Can you manage my MikroTik remotely?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After the first setup I can connect over a WireGuard tunnel for changes, checks and backups, so most fixes do not need a site visit."}}, {"@type": "Question", "name": "Where do you work and how much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "I am based in General Santos City. I install on-site in GenSan, Polomolok, Koronadal and across Region XII (SOCCSKSARGEN), and do remote work anywhere. Pricing is quote-only: message me with photos and what you want it to do."}}]}
+    {"@type": "FAQPage", "@id": "https://rmdonesa.com/services/mikrotik-network/#faq", "mainEntity": [{"@type": "Question", "name": "Can you set up automatic backup internet (dual ISP failover) in General Santos City?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The router watches the main line, detects a failure in under 15 seconds and switches to a backup (another fiber line, LTE or 5G). The backup modem can stay powered off until it is needed, and guest bandwidth can drop to a lighter tier while on backup to protect the data budget."}}, {"@type": "Question", "name": "Can you fix lag and buffering when many people share the Wi-Fi?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes. Most of that lag is bufferbloat. Queue Trees with CAKE or FQ-CoDel on a MikroTik keep latency low under load and share bandwidth fairly between users."}}, {"@type": "Question", "name": "Can you set up voucher Wi-Fi for a hotel or boarding house?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each guest or tenant gets a voucher that ends on its own, with a speed limit so one person cannot slow down the rest. I set up and test the MikroTik router before I install it."}}, {"@type": "Question", "name": "Do you set up JuanFi PisoWiFi or voucher hotspots?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: captive portals with vouchers, JuanFi coin vendo support, bandwidth tiers and a branded login page."}}, {"@type": "Question", "name": "Can you manage my MikroTik remotely?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After the first setup I can connect over a WireGuard tunnel for changes, checks and backups, so most fixes do not need a site visit."}}, {"@type": "Question", "name": "Where do you work and how much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "I am based in General Santos City. I install on-site in GenSan, Polomolok, Koronadal and across Region XII (SOCCSKSARGEN), and do remote work anywhere. Pricing is quote-only: message me with photos and what you want it to do."}}]}
   ]}
   </script>
   <link rel="stylesheet" href="/assets/portfolio/studio.css">
@@ -53,6 +53,7 @@
     <nav class="nav-links" aria-label="Primary">
       <a href="/automation/">Automation</a>
       <a href="/3d-printing/">RM 3D</a>
+      <a href="/demos/" class="hide-xs">Demos</a>
       <a href="/builds/" class="hide-xs">Builds</a>
       <a href="/quote/?service=mikrotik" class="nav-cta">Quote</a>
     </nav>
@@ -70,7 +71,7 @@
 <div class="prose">
   <h2>Who this is for</h2>
   <div class="fit-list">
-    <div class="fit-item"><strong>Boarding houses and dorms</strong>Vouchers per tenant and fair bandwidth, so one user cannot slow down everyone.</div>
+    <div class="fit-item"><strong>Boarding houses, hotels and inns</strong>A voucher per tenant or room and fair bandwidth, so one user cannot slow down everyone. <a href="/demos/#hotspot">Try the guest Wi-Fi demo</a>.</div>
     <div class="fit-item"><strong>Cafes and PisoWiFi venues</strong>A branded captive portal, JuanFi coin vendo support and bandwidth tiers.</div>
     <div class="fit-item"><strong>Homes and home offices</strong>Calls that stay smooth while someone downloads, and a backup line that switches on by itself.</div>
     <div class="fit-item"><strong>Small offices</strong>Remote access over VPN, a hardened firewall and scheduled config backups.</div>
@@ -78,7 +79,7 @@
 
   <h2>What I set up</h2>
   <ul>
-    <li><strong>Automatic multi-WAN failover.</strong> Netwatch watches the main line. When it degrades, the router powers on the backup modem, moves traffic over and switches guests to lighter profiles. The backup uses no power while the main line is fine. See the <a href="/builds/multi-wan-failover/">failover build log</a>.</li>
+    <li><strong>Automatic multi-WAN failover.</strong> Netwatch watches the main line. When it degrades, the router powers on the backup modem, moves traffic over and switches guests to lighter profiles. The backup uses no power while the main line is fine. <a href="/demos/#internet">Try it</a> or read the <a href="/builds/multi-wan-failover/">failover build log</a>.</li>
     <li><strong>Bufferbloat fixes.</strong> Queue Trees with CAKE or FQ-CoDel keep latency low under heavy load, so video calls and games stop stuttering when the line is busy.</li>
     <li><strong>Captive hotspots and vouchers.</strong> JuanFi or a custom login flow, voucher generation, bandwidth tiers and a branded portal. My portal theme is public: <a href="https://github.com/RMDonesa/rm-wifi-portal" target="_blank" rel="noopener">rm-wifi-portal on GitHub</a>.</li>
     <li><strong>Remote access and site links.</strong> WireGuard tunnels or a Tailscale mesh, so I can fix things remotely and your sites can talk to each other.</li>
@@ -113,6 +114,7 @@
   <h2 id="faq">Questions people ask</h2>
   <div class="faq-block"><h3 class="faq-q">Can you set up automatic backup internet (dual ISP failover) in General Santos City?</h3><div class="faq-a">Yes. The router watches the main line, detects a failure in under 15 seconds and switches to a backup (another fiber line, LTE or 5G). The backup modem can stay powered off until it is needed, and guest bandwidth can drop to a lighter tier while on backup to protect the data budget.</div></div>
   <div class="faq-block"><h3 class="faq-q">Can you fix lag and buffering when many people share the Wi-Fi?</h3><div class="faq-a">Usually, yes. Most of that lag is bufferbloat. Queue Trees with CAKE or FQ-CoDel on a MikroTik keep latency low under load and share bandwidth fairly between users.</div></div>
+  <div class="faq-block"><h3 class="faq-q">Can you set up voucher Wi-Fi for a hotel or boarding house?</h3><div class="faq-a">Yes. Each guest or tenant gets a voucher that ends on its own, with a speed limit so one person cannot slow down the rest. I set up and test the MikroTik router before I install it. <a href="/demos/#hotspot">Try a sample</a>.</div></div>
   <div class="faq-block"><h3 class="faq-q">Do you set up JuanFi PisoWiFi or voucher hotspots?</h3><div class="faq-a">Yes: captive portals with vouchers, JuanFi coin vendo support, bandwidth tiers and a branded login page.</div></div>
   <div class="faq-block"><h3 class="faq-q">Can you manage my MikroTik remotely?</h3><div class="faq-a">Yes. After the first setup I can connect over a WireGuard tunnel for changes, checks and backups, so most fixes do not need a site visit.</div></div>
   <div class="faq-block"><h3 class="faq-q">Where do you work and how much does it cost?</h3><div class="faq-a">I am based in General Santos City. I install on-site in GenSan, Polomolok, Koronadal and across Region XII (SOCCSKSARGEN), and do remote work anywhere. Pricing is quote-only: <a href="https://www.facebook.com/messages/t/1223528970839245" target="_blank" rel="noopener">message me</a> with photos and what you want it to do.</div></div>
@@ -143,6 +145,7 @@
     <div class="footer-links">
       <a href="/">Home</a>
       <a href="/automation/">Automation</a>
+      <a href="/demos/">Demos</a>
       <a href="/builds/">Builds</a>
       <a href="/3d-printing/">RM 3D</a>
       <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">Facebook</a>
@@ -152,7 +155,7 @@
   </div>
 </footer>
 
-  <script src="/assets/portfolio/chat-kb.js?v=3df73702" defer></script>
+  <script src="/assets/portfolio/chat-kb.js?v=78252df8" defer></script>
   <script src="/assets/portfolio/chat-widget.js?v=01eaffc2" defer></script>
 </body>
 </html>

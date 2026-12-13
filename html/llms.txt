@@ -6,6 +6,7 @@
 - [Studio home](https://rmdonesa.com/): Overview of the automation studio and RM 3D workshop, contact links.
 - [Network, IoT & Solar Automation](https://rmdonesa.com/automation/): MikroTik engineering, zero-idle failover, solar telemetry dashboards, offline-first relays, the 3D-printed 5U rack walkthrough, and FAQ.
 - [RM 3D Printing & Prototyping](https://rmdonesa.com/3d-printing/): Materials (PETG, PLA, TPU), CoreXY production hardware, enclosures, batch runs, delivery options in GenSan, and FAQ.
+- [Live demos](https://rmdonesa.com/demos/): Try in the browser with sample data: solar dashboard (panel health, alerts, inverter cooling), automatic backup internet on MikroTik, and voucher guest Wi-Fi for hotels, boarding houses and cafes. FAQ.
 - [Services overview](https://rmdonesa.com/services/): All four services (solar, MikroTik, IoT, 3D printing), who they are for and how quotes work.
 - [Request a Quote](https://rmdonesa.com/quote/): Direct quote request form for solar automation, MikroTik networks, IoT, and 3D printing.
 - [Portfolio PDF](https://rmdonesa.com/portfolio/rmdonesa-portfolio.pdf): Two-page printable portfolio with services, measured results and selected builds.

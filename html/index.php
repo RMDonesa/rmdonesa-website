@@ -117,6 +117,7 @@ $year = date("Y");
   </script>
 
   <link rel="stylesheet" href="assets/portfolio/studio.css">
+  <link rel="stylesheet" href="/assets/portfolio/demos.css?v=324da857">
   <style>
     /* Homepage-specific layout */
     .hero {
@@ -224,6 +225,8 @@ $year = date("Y");
     .studio-go svg { width: 16px; height: 16px; transition: transform 0.2s var(--ease-out); }
     .studio-card:hover .studio-go svg { transform: translateX(4px); }
 
+    .demos { padding: 4rem 0; margin-bottom: 0; border-bottom: 1px solid var(--border); }
+
     .proof { padding: 3rem 0; border-bottom: 1px solid var(--border); }
     .proof-title { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.25rem; }
     .proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
@@ -246,7 +249,7 @@ $year = date("Y");
       .hero-media { aspect-ratio: 4 / 3.4; }
       .studio-grid { grid-template-columns: 1fr; }
       .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .workshops { padding: 3rem 0; }
+      .demos, .workshops { padding: 3rem 0; }
       .closing { padding: 2.5rem 0 3rem; }
     }
     @media (max-width: 560px) {
@@ -268,6 +271,7 @@ $year = date("Y");
         <a href="/services/" class="hide-xs">Services</a>
         <a href="/automation/">Automation</a>
         <a href="/3d-printing/">RM 3D</a>
+        <a href="/demos/" class="hide-xs">Demos</a>
         <a href="/builds/" class="hide-xs">Builds</a>
         <a href="/quote/" class="nav-cta">Quote</a>
       </nav>
@@ -286,6 +290,9 @@ $year = date("Y");
             <a href="/quote/" class="btn btn-primary">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               Request a Quote
+            </a>
+            <a href="/demos/" class="btn btn-outline">
+              Try the Demos
             </a>
             <a href="mailto:rmdonesa@gmail.com" class="btn btn-outline">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -308,6 +315,45 @@ $year = date("Y");
             fetchpriority="high"
             alt="Custom 3D-printed 5U modular network rack with matte black faceplates, top cooling fan grille, Ethernet and USB I/O slots, switch ports, and DC power distribution"
           >
+        </div>
+      </div>
+    </section>
+
+    <section class="demos" aria-labelledby="demos-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="demos-title">Try it before you ask for a quote</h2>
+          <p>Three systems homes, boarding houses and hotels can use. Open one and press the buttons. They run on sample data.</p>
+        </div>
+        <div class="demo-cards">
+          <a class="demo-card" href="/demos/#solar">
+            <div class="demo-peek" aria-hidden="true">
+              <div class="row start"><span class="big">87%</span><span>of clean output</span></div>
+              <div><i class="dot is-warn"></i><b>Cleaning suggested</b></div>
+            </div>
+            <h3>Is my solar still giving what it should?</h3>
+            <p>A dashboard for panel health, brownout alerts on your phone, and fans that cool the inverter by themselves.</p>
+            <span class="demo-go">Try the solar dashboard</span>
+          </a>
+          <a class="demo-card" href="/demos/#internet">
+            <div class="demo-peek" aria-hidden="true">
+              <div class="row"><span><i class="dot is-fault"></i><b>Main fiber</b></span><span>Down</span></div>
+              <div class="row"><span><i class="dot is-ok"></i><b>Backup 5G</b></span><span>Everyone is online</span></div>
+            </div>
+            <h3>What happens when the fiber goes down?</h3>
+            <p>The router moves everyone to a backup line, then back again when the fiber returns.</p>
+            <span class="demo-go">Cut the fiber and see</span>
+          </a>
+          <a class="demo-card" href="/demos/#hotspot">
+            <div class="demo-peek" aria-hidden="true">
+              <div class="row"><span class="code">K7M4XP</span><span>30 days</span></div>
+              <div class="row"><span>Room 1: video call</span><span>Smooth</span></div>
+              <div class="bar is-ok"><i style="width:72%"></i></div>
+            </div>
+            <h3>How do guests get on my Wi-Fi?</h3>
+            <p>Vouchers for boarding houses, hotels and cafes, with a fair speed for every room.</p>
+            <span class="demo-go">Make a sample voucher</span>
+          </a>
         </div>
       </div>
     </section>
@@ -410,6 +456,7 @@ $year = date("Y");
         <a href="/services/mikrotik-network/">MikroTik</a>
         <a href="/services/solar-automation/">Solar</a>
         <a href="/services/iot-automation/">IoT</a>
+        <a href="/demos/">Demos</a>
         <a href="/builds/">Builds</a>
         <a href="/3d-printing/">RM 3D</a>
         <a href="/quote/">Quote</a>
@@ -419,7 +466,7 @@ $year = date("Y");
       </div>
     </div>
   </footer>
-  <script src="/assets/portfolio/chat-kb.js?v=3df73702" defer></script>
+  <script src="/assets/portfolio/chat-kb.js?v=78252df8" defer></script>
   <script src="/assets/portfolio/chat-widget.js?v=01eaffc2" defer></script>
 </body>
 </html>
