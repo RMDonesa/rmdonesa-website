@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../../lib/voucher_auth.php';
+voucher_require_login();
 // Make sure this file is only called when you want to disconnect
 
 // Include the Routeros API class

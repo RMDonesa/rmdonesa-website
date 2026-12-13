@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../../lib/voucher_auth.php';
+voucher_require_login();
 require_once('routeros_api.class.php');
 
 // Check if it's a login request

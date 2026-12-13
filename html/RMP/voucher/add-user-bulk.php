@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../../lib/voucher_auth.php';
+voucher_require_login();
 header('Content-Type: application/json');
 $data = json_decode(file_get_contents('php://input'), true);
 

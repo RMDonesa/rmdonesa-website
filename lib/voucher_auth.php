@@ -1,9 +1,17 @@
 <?php
-// Server-side login for the redtop voucher viewer and generator.
-// One session cookie on /redtop/ covers both. Password: VOUCHER_VIEWER_PASSWORD in .env.
+// Server-side login for the voucher tools in /redtop/ and /RMP/. Password: VOUCHER_VIEWER_PASSWORD in .env.
+// Each area has its own session cookie, limited to its own path.
 require_once __DIR__ . '/env.php';
 
 const VOUCHER_SESSION_DAYS = 30;
+
+// Cookie name and path for the area the current script belongs to.
+function voucher_cookie(): array
+{
+    return str_starts_with($_SERVER['SCRIPT_NAME'] ?? '', '/RMP/')
+        ? ['rmp_sess', '/RMP/']
+        : ['redtop_sess', '/redtop/'];
+}
 
 function voucher_session_start(): void
 {
@@ -20,10 +28,11 @@ function voucher_session_start(): void
     ini_set('session.gc_maxlifetime', (string) $lifetime);
     $https = ($_SERVER['HTTPS'] ?? '') === 'on'
         || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
-    session_name('redtop_sess');
+    [$cookieName, $cookiePath] = voucher_cookie();
+    session_name($cookieName);
     session_set_cookie_params([
         'lifetime' => $lifetime,
-        'path' => '/redtop/',
+        'path' => $cookiePath,
         'secure' => $https,
         'httponly' => true,
         'samesite' => 'Lax',

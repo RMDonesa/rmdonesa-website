@@ -1,7 +1,8 @@
 // Login gate for redtop pages without their own login screen (generator, template, audit).
 // Uses the same server session as the viewer (/redtop/viewer/auth.php). Reloads the page after login.
 (function () {
-  const AUTH = '/redtop/viewer/auth.php';
+  // Pages outside /redtop/ set data-auth on the script tag to use their own login endpoint.
+  const AUTH = document.currentScript?.dataset.auth || '/redtop/viewer/auth.php';
   const post = (body) =>
     fetch(AUTH, {
       method: 'POST',

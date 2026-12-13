@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../../lib/voucher_auth.php';
+voucher_require_login();
 $data = json_decode(file_get_contents("php://input"), true);
 
 if (!$data || !isset($data['group']) || !isset($data['code'])) {

@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../../lib/voucher_auth.php';
+voucher_require_login();
 $incomingData = file_get_contents("php://input");
 
 if (!$incomingData) {

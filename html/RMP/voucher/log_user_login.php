@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../../lib/voucher_auth.php';
+voucher_require_login();
 // Read the raw POST data
 $data = $_POST; // Use $_POST to get data instead of json_decode
 

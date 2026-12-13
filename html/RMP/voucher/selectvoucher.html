@@ -318,7 +318,7 @@ body.modal-open {
 async function loadVouchers() {
   try {
     // Fetch the latest vouchers from the server
-    const res = await fetch('Vouchers.json');  
+    const res = await fetch('vouchers.php?type=regular');  
     if (!res.ok) throw new Error("Failed to fetch vouchers.");
 
     vouchers = await res.json();
@@ -595,7 +595,7 @@ guestModal.addEventListener('show.bs.modal', async () => {
   copyMsg.style.opacity = '0';
 
   try {
-    const res = await fetch('guestvoucher.json');
+    const res = await fetch('vouchers.php?type=guest');
     const data = await res.json();
 
     // Assume guest #1
