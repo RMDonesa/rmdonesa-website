@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rmdonesa.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <image:image><image:loc>https://rmdonesa.com/assets/og/home.jpg</image:loc></image:image>
     <image:image><image:loc>https://rmdonesa.com/assets/portfolio/rack-5u.jpg</image:loc></image:image>
   </url>
@@ -24,8 +24,12 @@
     <image:image><image:loc>https://rmdonesa.com/assets/og/3d-printing.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://rmdonesa.com/demos/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
     <loc>https://rmdonesa.com/services/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://rmdonesa.com/quote/</loc>
@@ -37,7 +41,7 @@
   </url>
   <url>
     <loc>https://rmdonesa.com/services/mikrotik-network/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://rmdonesa.com/services/iot-automation/</loc>
@@ -45,7 +49,7 @@
   </url>
   <url>
     <loc>https://rmdonesa.com/builds/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://rmdonesa.com/builds/multi-wan-failover/</loc>

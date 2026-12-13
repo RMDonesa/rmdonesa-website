@@ -15,7 +15,7 @@ window.RM_CHAT_KB = {
         "Hey! Welcome to Rey's workshop desk.",
         "I can answer quick questions on MikroTik failover, solar inverter cooling, offline IoT relays, or custom 3D-printed racks and cases."
       ],
-      chips: ['solar', 'mikrotik', 'iot', 'pricing']
+      chips: ['demos', 'solar', 'mikrotik', 'pricing']
     },
     quote: {
       text: [
@@ -29,11 +29,26 @@ window.RM_CHAT_KB = {
         "Hey! Welcome to Rey's workshop desk.",
         "Whether you need solar or IoT automation, a cleaner MikroTik setup, or functional 3D printing in GenSan, tap a topic below or just ask."
       ],
-      chips: ['services', 'pricing', 'location', 'print-materials']
+      chips: ['demos', 'services', 'pricing', 'location']
     }
   },
 
   topics: [
+    {
+      id: 'demos',
+      label: 'Can I try a demo?',
+      service: 'other',
+      keywords: ['demo', 'demos', 'try', 'simulation', 'simulations', 'simulator', 'preview', 'show me', 'what does it look like'],
+      answer: [
+        "Yes, right in your browser and with sample data: a <strong>solar dashboard</strong>, <strong>backup internet</strong> that takes over when the fiber goes down, and <strong>guest Wi-Fi vouchers</strong>."
+      ],
+      links: [
+        { label: 'Solar dashboard', href: '/demos/#solar' },
+        { label: 'Backup internet', href: '/demos/#internet' },
+        { label: 'Guest Wi-Fi', href: '/demos/#hotspot' }
+      ],
+      followups: ['solar', 'guest-wifi', 'pricing']
+    },
     {
       id: 'services',
       label: 'What services do you offer?',
@@ -127,16 +142,32 @@ window.RM_CHAT_KB = {
       id: 'mikrotik',
       label: 'MikroTik, failover & Wi-Fi',
       service: 'mikrotik',
-      keywords: ['mikrotik', 'router', 'routeros', 'failover', 'multi-wan', 'multiwan', 'dual wan', 'pldt', 'converge', 'dito', 'starlink', 'isp', 'internet', 'lag', 'ping', 'bufferbloat', 'cake', 'fq-codel', 'hotspot', 'juanfi', 'pisowifi', 'voucher', 'boarding house', 'cafe', 'vpn', 'wireguard', 'tailscale', 'winbox', 'wifi', 'wi-fi'],
+      keywords: ['mikrotik', 'router', 'routeros', 'failover', 'multi-wan', 'multiwan', 'dual wan', 'pldt', 'converge', 'dito', 'starlink', 'isp', 'internet', 'lag', 'ping', 'bufferbloat', 'cake', 'fq-codel', 'juanfi', 'pisowifi', 'vpn', 'wireguard', 'tailscale', 'winbox', 'wifi', 'wi-fi'],
       answer: [
         "Rey sets up reliable MikroTik networks both on-site in Region XII and remotely anywhere:",
         "<ul><li><strong>Zero-Idle Multi-WAN Failover:</strong> Switches to backup fiber or LTE in under 15 seconds, and can keep backup modems powered off over LAN relays until needed (0W standby).</li><li><strong>Bufferbloat &amp; QoS:</strong> CAKE / FQ-CoDel tuning so video calls and gaming stay smooth even when the line is busy.</li><li><strong>Hotspots &amp; Remote Access:</strong> Custom JuanFi or voucher portals for boarding houses and cafes, WireGuard/Tailscale VPNs, and simple web panels so you don't have to touch Winbox.</li></ul>"
       ],
       links: [
+        { label: 'Try the backup internet demo', href: '/demos/#internet' },
         { label: 'MikroTik service page', href: '/services/mikrotik-network/' },
         { label: 'Get a network quote', href: '/quote/?service=mikrotik', primary: true }
       ],
-      followups: ['location', 'hardware', 'pricing']
+      followups: ['guest-wifi', 'hardware', 'pricing']
+    },
+    {
+      id: 'guest-wifi',
+      label: 'Guest Wi-Fi & vouchers',
+      service: 'mikrotik',
+      keywords: ['hotspot', 'voucher', 'vouchers', 'guest', 'guests', 'guest wifi', 'boarding house', 'boarding', 'hotel', 'inn', 'resort', 'dorm', 'apartment', 'tenant', 'tenants', 'cafe', 'captive portal', 'login page', 'share wifi', 'wifi password'],
+      answer: [
+        "For boarding houses, hotels, inns and cafes, Rey sets up a MikroTik router with <strong>vouchers</strong>: each guest gets a code that ends on its own, so you never share or change a password.",
+        "Every guest gets a <strong>fair speed</strong>, so one big download cannot slow down the rest. JuanFi coin vendo also works. You can make a sample voucher in the demo."
+      ],
+      links: [
+        { label: 'Try the guest Wi-Fi demo', href: '/demos/#hotspot' },
+        { label: 'Get a network quote', href: '/quote/?service=mikrotik', primary: true }
+      ],
+      followups: ['mikrotik', 'location', 'pricing']
     },
     {
       id: 'iot',

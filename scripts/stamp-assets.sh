@@ -16,6 +16,12 @@ ASSETS=(
   assets/portfolio/solar-demo-alerts.js
   assets/portfolio/solar-demo.js
   assets/portfolio/solar-demo.css
+  assets/portfolio/hotspot-demo-model.js
+  assets/portfolio/hotspot-demo.js
+  assets/portfolio/hotspot-demo.css
+  assets/portfolio/demos.js
+  assets/portfolio/demos.css
+  automation/js/failover-sim.js
 )
 
 check=0
