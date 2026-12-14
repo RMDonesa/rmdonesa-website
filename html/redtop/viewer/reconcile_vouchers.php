@@ -1,17 +1,16 @@
 <?php
 // Login required (session from auth.php).
 require_once __DIR__ . '/../../../lib/voucher_auth.php';
+require_once __DIR__ . '/../../../lib/opi.php';
 voucher_require_login();
 header('Content-Type: application/json');
 
 $action = $_GET['action'] ?? 'scan'; // 'scan' or 'clean'
 
 // 1. Fetch active codes from Home Orange Pi targeting REDTOP (10.0.0.1)
-$opiUrl = 'http://10.0.100.40:5000/api/mikrotik/redtop_active_codes';
-$context = stream_context_create(['http' => ['timeout' => 12]]);
-$response = @file_get_contents($opiUrl, false, $context);
+[$status, $response] = opi_request('GET', '/api/mikrotik/redtop_active_codes', null, 12);
 
-if ($response === false) {
+if ($status !== 200) {
     http_response_code(502);
     echo json_encode(["success" => false, "error" => "Could not reach Orange Pi at 10.0.100.40 over LAN."]);
     exit;
