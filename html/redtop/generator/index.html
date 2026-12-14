@@ -301,8 +301,9 @@ RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  
 
         function checkSystemHealth() {
             // 1. Check Home OPi
-            fetch("http://10.0.100.40:5000/api/vouchers/consume?code=PING_PROBE", { method: "GET" })
+            fetch("opi.php")
                 .then(res => {
+                    if (!res.ok) throw new Error("HTTP " + res.status);
                     const dot = document.getElementById("dotOPi");
                     const txt = document.getElementById("statusOPi");
                     dot.className = "status-dot online";
@@ -518,7 +519,7 @@ RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  
                 status.innerText = "Pushing batch to MikroTik via Home OPi...";
 
                 // Step 2: Push batch over SSH via Home OPi
-                return fetch("http://10.0.100.40:5000/api/vouchers/generate", {
+                return fetch("opi.php", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
@@ -529,6 +530,16 @@ RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  RM  
             })
             .then(res => res.json())
             .then(opiRes => {
+                if (opiRes.status === "error") {
+                    // The codes are already in the NAS list, so printing still works.
+                    bar.className = "progress-bar bg-warning";
+                    bar.style.width = "100%";
+                    bar.innerText = "Not on the router";
+                    status.className = "mt-3 text-warning fw-bold";
+                    status.innerText = "Saved to the list, but not sent to the MikroTik: " + opiRes.message;
+                    document.getElementById('printButton').disabled = false;
+                    return;
+                }
                 bar.className = "progress-bar bg-success";
                 bar.style.width = "100%";
                 bar.innerText = "Done!";

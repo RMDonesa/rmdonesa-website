@@ -34,25 +34,26 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/RMP/lazy/config.js` | 17 |  |
 | `html/RMP/lazy/lazy.html` | 80 | Lazy Portal Admin |
 | `html/RMP/lazy/user.html` | 22 | Portal users |
-| `html/RMP/voucher/add-user-bulk.php` | 41 |  |
-| `html/RMP/voucher/add-user.php` | 73 |  |
-| `html/RMP/voucher/auth.php` | 16 |  |
-| `html/RMP/voucher/check_connection.php` | 34 |  |
-| `html/RMP/voucher/delete_voucher.php` | 33 |  |
-| `html/RMP/voucher/disconnect.php` | 24 |  |
-| `html/RMP/voucher/generate_vouchers.php` | 39 |  |
-| `html/RMP/voucher/generator.html` | 915 | Generator |
-| `html/RMP/voucher/guest.php` | 32 |  |
-| `html/RMP/voucher/log_script_submission.php` | 15 |  |
-| `html/RMP/voucher/log_user_login.php` | 28 |  |
-| `html/RMP/voucher/refund_delete_voucher.php` | 33 |  |
+| `html/RMP/voucher/add-user-bulk.php` | 43 |  |
+| `html/RMP/voucher/add-user.php` | 75 |  |
+| `html/RMP/voucher/auth.php` | 18 |  |
+| `html/RMP/voucher/check_connection.php` | 27 |  |
+| `html/RMP/voucher/delete_voucher.php` | 35 |  |
+| `html/RMP/voucher/disconnect.php` | 26 |  |
+| `html/RMP/voucher/generate_vouchers.php` | 41 |  |
+| `html/RMP/voucher/generator.html` | 916 | Generator |
+| `html/RMP/voucher/guest.php` | 34 |  |
+| `html/RMP/voucher/log_script_submission.php` | 17 |  |
+| `html/RMP/voucher/log_user_login.php` | 30 |  |
+| `html/RMP/voucher/refund_delete_voucher.php` | 35 |  |
 | `html/RMP/voucher/refundvoucher.html` | 650 | RM Voucher |
-| `html/RMP/voucher/save_json.php` | 52 |  |
-| `html/RMP/voucher/save_refundjson.php` | 52 |  |
+| `html/RMP/voucher/save_json.php` | 54 |  |
+| `html/RMP/voucher/save_refundjson.php` | 54 |  |
 | `html/RMP/voucher/selectvoucher.html` | 658 | RM Voucher |
-| `html/RMP/voucher/send_script.php` | 67 |  |
-| `html/RMP/voucher/ssend_script.html` | 187 | MikroTik API Terminal |
+| `html/RMP/voucher/send_script.php` | 69 |  |
+| `html/RMP/voucher/ssend_script.html` | 188 | MikroTik API Terminal |
 | `html/RMP/voucher/template.html` | 356 | Print Vouchers |
+| `html/RMP/voucher/vouchers.php` | 19 |  |
 | `html/RMP/voucher/css/voucher.css` | 68 |  |
 | `html/api/generator.html` | 57 | ID Code Generator |
 | `html/api/index.html` | 111 | Tuya Device Control |
@@ -118,17 +119,18 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/quote/index.html` | 277 | Request a Quote | Rey Maurice Donesa, GenSan |
 | `html/quote/quote.js` | 210 |  |
 | `html/quote/submit.php` | 197 |  |
-| `html/redtop/auth-gate.js` | 49 |  |
-| `html/redtop/generator/index.html` | 599 | RM Voucher Generator |
+| `html/redtop/auth-gate.js` | 50 |  |
+| `html/redtop/generator/index.html` | 610 | RM Voucher Generator |
 | `html/redtop/generator/manage_vouchers.php` | 218 |  |
+| `html/redtop/generator/opi.php` | 31 |  |
 | `html/redtop/generator/template.html` | 593 | Print Vouchers |
 | `html/redtop/generator/css/voucher.css` | 68 |  |
 | `html/redtop/generator/js/generate.js` | 142 |  |
 | `html/redtop/viewer/audit.html` | 162 | Redtop MikroTik Voucher Auditor |
 | `html/redtop/viewer/auth.php` | 18 |  |
 | `html/redtop/viewer/delete_voucher.php` | 33 |  |
-| `html/redtop/viewer/get_guest_voucher.php` | 19 |  |
-| `html/redtop/viewer/reconcile_vouchers.php` | 104 |  |
+| `html/redtop/viewer/get_guest_voucher.php` | 18 |  |
+| `html/redtop/viewer/reconcile_vouchers.php` | 103 |  |
 | `html/redtop/viewer/refund_delete_voucher.php` | 33 |  |
 | `html/redtop/viewer/refundvoucher.html` | 596 | RM Voucher |
 | `html/redtop/viewer/selectvoucher.html` | 603 | RM Voucher |
@@ -138,7 +140,8 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/services/mikrotik-network/index.html` | 162 | MikroTik Network Setup &amp; Hotspots in GenSan | Rey Donesa |
 | `html/services/solar-automation/index.html` | 167 | Solar Automation &amp; Monitoring in GenSan | Rey Donesa |
 | `lib/env.php` | 27 |  |
-| `lib/voucher_auth.php` | 77 |  |
+| `lib/opi.php` | 24 |  |
+| `lib/voucher_auth.php` | 86 |  |
 | `movies/OthersMain.html` | 25 | RM Anime Stream |
 | `movies/anime.html` | 67 | RM Anime Stream |
 | `movies/index.html` | 126 | RM Movies |
@@ -148,7 +151,6 @@ Feature-level map: `docs/CODEMAP.md`.
 | `movies/movie/js/app.js` | 997 |  |
 | `movies/movie/js/app_updated5.js` | 68 |  |
 | `movies/movie/js/tmdb-config.example.js` | 3 |  |
-| `movies/movie/js/tmdb-config.js` | 2 |  |
 | `movies/movie/js/tmdb-guard.js` | 74 |  |
 | `movies/movie/js/2026/app_updated5.js` | 1257 |  |
 | `movies/player/index.html` | 124 | Playing Media - RM Movies |
@@ -202,15 +204,23 @@ Feature-level map: `docs/CODEMAP.md`.
 - 4 `env()`
 
 
-## lib/voucher_auth.php (77 lines)
+## lib/opi.php (24 lines)
 
 **Functions**
 
-- 8 `voucher_session_start()`
-- 34 `voucher_logged_in()`
-- 40 `voucher_login()`
-- 53 `voucher_logout()`
-- 61 `voucher_require_login()`
+- 9 `opi_request()`
+
+
+## lib/voucher_auth.php (86 lines)
+
+**Functions**
+
+- 9 `voucher_cookie()`
+- 16 `voucher_session_start()`
+- 43 `voucher_logged_in()`
+- 49 `voucher_login()`
+- 62 `voucher_logout()`
+- 70 `voucher_require_login()`
 
 
 ## html/404.html (47 lines)
@@ -279,37 +289,37 @@ Feature-level map: `docs/CODEMAP.md`.
 - 71 modal `modal_close_button`
 
 
-## html/RMP/voucher/generator.html (915 lines)
+## html/RMP/voucher/generator.html (916 lines)
 
 **Landmark comments**
 
-- 209 <!-- Generator -->
-- 214 <!-- <h6 class=" -->
-- 219 <!-- Vendo Name -->
-- 225 <!-- Prefix, Voucher Length, Characters, Type -->
-- 227 <!-- Prefix -->
-- 235 <!-- Voucher Length -->
-- 247 <!-- Characters -->
-- 260 <!-- Type -->
-- 273 <!-- Price & Quantity -->
-- 285 <!-- Duration & Validity -->
-- 287 <!-- Limit Uptime -->
-- 299 <!-- Validity -->
-- 312 <!-- Data Package -->
-- 320 <!-- Profile, Server, IP -->
-- 390 <!-- info Modal -->
-- 415 <!-- Login Modal -->
-- 418 <!-- Text centered here -->
-- 444 <!-- Add this Bootstrap modal somewhere in your HTML -->
+- 210 <!-- Generator -->
+- 215 <!-- <h6 class=" -->
+- 220 <!-- Vendo Name -->
+- 226 <!-- Prefix, Voucher Length, Characters, Type -->
+- 228 <!-- Prefix -->
+- 236 <!-- Voucher Length -->
+- 248 <!-- Characters -->
+- 261 <!-- Type -->
+- 274 <!-- Price & Quantity -->
+- 286 <!-- Duration & Validity -->
+- 288 <!-- Limit Uptime -->
+- 300 <!-- Validity -->
+- 313 <!-- Data Package -->
+- 321 <!-- Profile, Server, IP -->
+- 391 <!-- info Modal -->
+- 416 <!-- Login Modal -->
+- 419 <!-- Text centered here -->
+- 445 <!-- Add this Bootstrap modal somewhere in your HTML -->
 
 **Modals**
 
-- 391 modal `infoModal`
-- 398 modal `modalprint`
-- 416 modal `loginModal`
-- 420 modal `loginModalLabel`
-- 445 modal `pushModal`
-- 449 modal `pushModalLabel`
+- 392 modal `infoModal`
+- 399 modal `modalprint`
+- 417 modal `loginModal`
+- 421 modal `loginModalLabel`
+- 446 modal `pushModal`
+- 450 modal `pushModalLabel`
 
 
 ## html/RMP/voucher/refundvoucher.html (650 lines)
@@ -332,12 +342,12 @@ Feature-level map: `docs/CODEMAP.md`.
 - 300 modal `guestModal`
 
 
-## html/RMP/voucher/ssend_script.html (187 lines)
+## html/RMP/voucher/ssend_script.html (188 lines)
 
 **Landmark comments**
 
-- 60 <!-- Login Section -->
-- 78 <!-- Script Section (Visible only after login) -->
+- 61 <!-- Login Section -->
+- 79 <!-- Script Section (Visible only after login) -->
 
 
 ## html/RMP/voucher/template.html (356 lines)
@@ -417,7 +427,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/quote/index.html (277 lines)
 
 
-## html/redtop/generator/index.html (599 lines)
+## html/redtop/generator/index.html (610 lines)
 
 **Landmark comments**
 
@@ -935,13 +945,13 @@ Feature-level map: `docs/CODEMAP.md`.
 - 138 `resetTurnstile()`
 
 
-## html/redtop/auth-gate.js (49 lines)
+## html/redtop/auth-gate.js (50 lines)
 
 **Functions**
 
-- 5 `post()`
-- 12 `showGate()`
-- 40 `check()`
+- 6 `post()`
+- 13 `showGate()`
+- 41 `check()`
 
 
 ## html/redtop/generator/js/generate.js (142 lines)
@@ -1016,9 +1026,6 @@ Feature-level map: `docs/CODEMAP.md`.
 
 
 ## movies/movie/js/tmdb-config.example.js (3 lines)
-
-
-## movies/movie/js/tmdb-config.js (2 lines)
 
 
 ## movies/movie/js/tmdb-guard.js (74 lines)
