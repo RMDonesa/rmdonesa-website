@@ -74,7 +74,6 @@
 
     <div class="player-nav" id="nav-bar">
         <button class="btn-nav" onclick="goBack()">← Resume / Back</button>
-        <button class="btn-nav" onclick="closePlayer()">Close Player ×</button>
     </div>
 
     <div class="video-container">
@@ -92,17 +91,13 @@
             // Replace with your actual streaming mirror endpoint domain structure if different
             playerFrame.src = "https://vidsrc.me/embed/movie?tmdb=" + streamCode; 
         } else {
-            alert('No video playback reference code detected.');
-            window.location.href = 'index.html';
+            // No title picked (e.g. opened /player/ directly): go to the movie list.
+            window.location.replace('/');
         }
 
         // 2. Navigation Actions
         function goBack() {
             window.history.back(); // Safely pulls TV history stack to go back without loss
-        }
-
-        function closePlayer() {
-            window.location.href = 'index.html'; // Fallback root bounce check
         }
 
         // 3. Smart TV Interface: Hide header buttons after 3 seconds of inactivity
