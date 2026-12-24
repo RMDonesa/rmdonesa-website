@@ -460,7 +460,6 @@ $year = date("Y");
         <a href="/builds/">Builds</a>
         <a href="/3d-printing/">RM 3D</a>
         <a href="/quote/">Quote</a>
-        <a href="/privacy/">Privacy</a>
         <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">Facebook</a>
         <a href="https://github.com/RMDonesa" target="_blank" rel="me noopener">GitHub</a>
         <a href="/llms.txt">llms.txt</a>
