@@ -357,7 +357,8 @@ function deleteVoucher(group, code) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ group, code })
-  }).then(() => {
+  }).then(async (res) => {
+    if (!res.ok) throw new Error(await res.text() || `Error ${res.status}`);
     const savedVoucherKey = `voucher_${group}`;
     const savedVoucher = localStorage.getItem(savedVoucherKey);
     
@@ -367,6 +368,7 @@ function deleteVoucher(group, code) {
     loadVouchers(); 
   }).catch((err) => {
     console.error("Error deleting voucher:", err);
+    alert(`The voucher was NOT deleted. ${err.message}`);
   });
 }
 
