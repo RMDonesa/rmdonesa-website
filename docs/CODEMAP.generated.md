@@ -117,7 +117,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/dns/dns.js` | 161 |  |
 | `html/dns/index.html` | 193 | DNS &amp; Connection Cache Reset | Rey Maurice Donesa |
 | `html/portfolio/index.html` | 178 | Portfolio | Rey Maurice Donesa, ECE |
-| `html/privacy/index.html` | 150 | Privacy Policy | RM WiFi and rmdonesa.com |
+| `html/privacy/index.html` | 151 | Privacy Policy | RM WiFi and rmdonesa.com |
 | `html/quote/index.html` | 284 | Request a Quote | Rey Maurice Donesa, GenSan |
 | `html/quote/quote.js` | 222 |  |
 | `html/quote/submit.php` | 175 |  |
@@ -508,7 +508,7 @@ Feature-level map: `docs/CODEMAP.md`.
 - 8 <!-- Source for /portfolio/rmdonesa-portfolio.pdf (scripts/build-portfolio- -->
 
 
-## html/privacy/index.html (150 lines)
+## html/privacy/index.html (151 lines)
 
 
 ## html/quote/index.html (284 lines)

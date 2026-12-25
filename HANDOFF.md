@@ -1,34 +1,34 @@
 # HANDOFF
 
-**Date:** 2026-12-25
-**Current branch:** `chore/handoff-2026-12-25-b` (this handoff commit only; all work below is merged to `main` and deployed, NAS at `2511ead`)
-**Last AI used:** Claude Code desktop, Claude Opus 5.6
+- **Date:** 2026-12-25
+- **Current branch:** `chore/handoff-2026-12-25-c`, merged to local `main`, not pushed (this file only). All site work is on `main` and deployed, NAS at `cbee8c3`
+- **Last AI used:** Claude Code desktop, Claude Opus 5.6
 
 ## Completed & verified
-- Quote form, phone menu, Messenger links, corrected claims, better chat matching, terms (3-month warranty, 50/50, free visits with online first), old `/api/` pages removed. Live.
-- AI answers in the "Ask Rey" chat (Claude Haiku 5.5). **Live and on** since 2026-12-25; the owner asked it 2 questions from a phone.
-- Learning hub `https://learning.rmdonesa.com` (project `rm-3d-print-bot`, behind Cloudflare Access): the owner answers what the AI could not. This site's side: `html/chat/learn.php`, `lib/chat_learn.php`, `lib/chat_guard.php`. Design and results: `docs/superpowers/specs/2026-12-25-chat-ai-design.md`.
-- Tests: 32 pass (`node --test tests/`), `tests/chat_ai_test.php` passes in the NAS container, 16 + 28 browser checks passed with a stand-in AI on 2026-12-25.
-- Real Claude: 321 of 344 questions as expected, 11 without an answer (32 sent at once), no invented price or booking found.
-- Live checks after the deploy: pages 200, private files 404, `/chat/learn.php` is 404 from the internet.
+- AI answers in the "Ask Rey" chat (Claude Haiku 5.5): live and on. 333 of 348 test questions as expected before the last deploy, none without an answer.
+- Learning hub `https://learning.rmdonesa.com` (project `rm-3d-print-bot`): live, behind Cloudflare Access for the owner's email only; strangers were refused in tests. Separate knowledge for the website, WiFi and 3D printing bots, and 140 suggested questions without answers. This site's side: `html/chat/learn.php`, `lib/chat_learn.php`, `lib/chat_guard.php`.
+- The owner's first answer (MikroTik model) is in `data/chat/taught.json`, and the live AI used it when tried through the hub, in English and Tagalog.
+- PETG only, on every page, the PDF and in the AI. Privacy text about WiFi questions. Both live and checked.
+- WiFi bot (project `redtop-opi`): its n8n workflow 2 asks the hub for general questions and sends the owner's exact words. Installed with the bot **off**; n8n reaches the hub with its key. 90 conversations pass in a test n8n.
+- Last check 2026-12-25 14:05: pages 200, `/chat/learn.php` 404 from the internet, containers up, nothing uncommitted in the three projects.
 
 ## Files modified
-`html/chat/ask.php`, `lib/chat_*`, `html/assets/portfolio/chat-{ai,widget,match,kb}.js`, `html/privacy/`, `html/quote/`, `lib/quote_store.php`, `scripts/{build-chat-facts.js,try_chat.php,chat-unanswered.sh}`, `tests/`, `docs/CODEMAP*.md`.
+Here: `html/chat/`, `lib/chat_*`, `html/3d-printing/`, `html/assets/portfolio/chat-*.js`, `html/privacy/`, `html/portfolio/`, `html/llms.txt`, `tests/`, `docs/CODEMAP*.md`. The other two projects have their own `HANDOFF.md` (in `redtop-opi` on branch `feat/support-learning`).
 
 ## Not verified / risks
-- The hub's shared key is in both NAS `.env` files; reading chats and Try it work. Not verified: a saved answer reaching the live chat.
-- 3D prints are PETG only (owner, 2026-12-25). PLA is named only to explain why.
-- Not confirmed by the owner: the $5 monthly limit in the Claude Console; a real quote request and its alert; the Messenger link on a phone.
-- `.env.example` lacks `CHAT_AI` and `CHAT_ANTHROPIC_API_KEY` unless the owner added them: Claude may not read `.env.*`.
-- Accepted payment methods are unknown, so the bot says the quote lists them. When known: edit `chat-kb.js`, `node scripts/build-chat-facts.js`, the GCash lines in `lib/chat_prompt.md` and `chat_guard` in `lib/chat_ai.php`, then `scripts/stamp-assets.sh`.
-- After changing the prompt or facts, run `scripts/try_chat.php` and read the replies, not only the score.
+- The owner's saved answer in the public chat window, and a real boarder's question through the WiFi bot.
+- Not confirmed by the owner: the $5 monthly limit in the Claude Console; a real quote request and its alert.
+- Payment methods are unknown to the AI until the owner answers them in the hub (no code change needed).
+- The Claude account allows 500,000 input tokens a minute for Haiku, shared by the website chat, the hub and tests. Keep big test runs to one round a minute, or visitors get the ready-made answers.
+- `.env.example` may lack `CHAT_AI`, `CHAT_ANTHROPIC_API_KEY`, `CHAT_LEARN_KEY`; Claude may not read `.env.*`, so the owner adds them.
+- `rm-3d-print-bot` and the new `redtop-opi` branches exist only on this Mac (not pushed).
 - Run `cf` from outside the repo. The pre-commit hook blocks the owner's email.
 
 ## Current bug / blocker
-None.
+None here. The WiFi bot waits for the Orange Pi to be back at Redtop.
 
 ## Exact next step
-After the owner saves a first answer in the hub, see that `data/chat/taught.json` on the NAS has it.
+The owner answers the suggested questions in the hub, payment methods first; then ask one of them in the chat on rmdonesa.com and compare the reply.
 
 ## Suggested model for next step
-Sonnet 5.6 (routine check).
+Sonnet 5.6 (routine check). Opus 5.6 for the WiFi bot's start at Redtop.
