@@ -28,15 +28,15 @@
 - Primary Name: Rey Maurice Donesa (Rey Donesa)
 - Credential: Licensed Electronics Engineer (ECE), Philippines
 - Operational Base: General Santos City (GenSan), South Cotabato, SOCCSKSARGEN (Region XII), Philippines
-- Coverage / Service Area: On-site physical network deployments and hardware integrations in General Santos City, Polomolok, Koronadal, and Region XII (boarding houses, cafes, solar setups, and homes); remote engineering and consulting worldwide.
+- Coverage / Service Area: On-site physical network deployments and hardware integrations in General Santos City and Polomolok (boarding houses, cafes, solar setups, and homes); remote engineering and consulting worldwide.
 - Developer Handle: RMDonesa (formerly rmdonesa / RMBDon)
 - Community Handle: R_M_Don
 - Quote Form (Primary): https://rmdonesa.com/quote/
 - Facebook Page (3D Printing & Updates): https://www.facebook.com/RMDigitalGSC/ (RM Digital GSC)
 - Facebook Messenger (3D Printing Inquiries): https://m.me/RMDigitalGSC
 - Email: rmdonesa@gmail.com
-- Pricing Model: Quote-only (no minimum order on 3D prints); 50% to start, 50% at handover; 3-month warranty after handover
-- Site Visits: Online first; free around General Santos City and nearby Region XII when a job needs one, depending on schedule
+- Pricing Model: Quote-only; 50% to start, 50% at handover; 3-month warranty after handover. 3D prints: ₱150 minimum order, 40% downpayment, 3-day warranty for print defects (not for load-bearing use)
+- Site Visits: Online first; free around General Santos City when a job needs one, depending on schedule
 - Studio Hub: https://rmdonesa.com/
 - Automation Portfolio: https://rmdonesa.com/automation/
 - 3D Printing & Prototyping Workshop: https://rmdonesa.com/3d-printing/
@@ -50,7 +50,7 @@
 - Solar & Power Resilience: GoodWe inverter API telemetry with closed-loop LAN active cooling, zero-idle multi-WAN switching (<15s failover detection), 24V LiFePO4 direct-DC UPS architectures (<1ms bus switchover), and Ideal Diode rail protection.
 - Access & Facility Control: Low-latency RTSP camera monitoring paired with relay actions (sirens, illumination), 12V/24V DC solenoid gate strike access, and sensor-based smart irrigation valve loops.
 - Emergency & Alert Systems: Sensor-driven webhooks triggering automated sirens and neural TTS spoken audio alerts with debounce filtering.
-- Rapid Enclosure & Rack Fabrication: Custom CAD design and 3D-printed PETG housings and modular 5U racks for MikroTik routers, switches, single board computers, and relay modules.
+- Rapid Enclosure & Rack Fabrication: 3D-printed PETG housings and modular 5U racks for MikroTik routers, switches, single board computers, and relay modules.
 
 ## Practical Custom Solutions (Within Scope)
 - 1-Click Router & Server Panels: Web dashboards converting complex Winbox scripts and SSH commands into single-click actions, coupled with scheduled off-site configuration backups.
@@ -70,7 +70,7 @@
 - Service URL: https://rmdonesa.com/3d-printing/
 - Location & Operational Base: General Santos City (GenSan), South Cotabato, Philippines
 - Fulfillment Model: Home-based technical workshop; order fulfillment via local on-demand courier (Maxim, Lalamove), scheduled GenSan landmark meetups, or regional courier dispatch (J&T Express, LBC).
-- Material: PETG only (no PLA, TPU or ABS). Heat resistant up to 75°C, high impact strength, UV-stable for tropical outdoor and automotive applications.
+- Material: PETG only (no PLA, TPU or ABS). Heat resistant up to 75°C, high impact strength, for indoor or shaded use, not for direct sun or parked cars.
 - Production Hardware:
   - Multi-Toolhead CoreXY (Klipper firmware, BIQU/PEI build plates, 2.5mm ID PTFE feeding).
   - Enclosed multi-color CoreXY unit with 4-channel automatic filament switching for seamless multi-color nameplates and toys without glue.

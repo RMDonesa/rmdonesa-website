@@ -103,8 +103,6 @@ $year = date("Y");
         "areaServed": [
           { "@type": "AdministrativeArea", "name": "General Santos City" },
           { "@type": "AdministrativeArea", "name": "Polomolok, South Cotabato" },
-          { "@type": "AdministrativeArea", "name": "Koronadal City, South Cotabato" },
-          { "@type": "AdministrativeArea", "name": "SOCCSKSARGEN (Region XII)" },
           { "@type": "Country", "name": "Philippines" }
         ],
         "sameAs": [
@@ -299,10 +297,10 @@ $year = date("Y");
             </a>
           </div>
           <div class="hero-meta">
-            <span><i class="dot-live" aria-hidden="true"></i> General Santos City &amp; Region XII</span>
+            <span><i class="dot-live" aria-hidden="true"></i> General Santos City</span>
             <span>Licensed ECE</span>
             <span>On-site &amp; Remote</span>
-            <span>Quote-Only · No Minimum</span>
+            <span>Quote-Only · Free Estimates</span>
           </div>
         </div>
 
@@ -465,7 +463,7 @@ $year = date("Y");
       </div>
     </div>
   </footer>
-  <script src="/assets/portfolio/chat-kb.js?v=b60fa409" defer></script>
+  <script src="/assets/portfolio/chat-kb.js?v=368c9b55" defer></script>
   <script src="/assets/portfolio/chat-match.js?v=b3dd655a" defer></script>
   <script src="/assets/portfolio/chat-ai.js?v=6493d312" defer></script>
   <script src="/assets/portfolio/chat-widget.js?v=72a19586" defer></script>

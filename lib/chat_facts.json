@@ -7,17 +7,17 @@
  {
   "id": "warranty",
   "question": "Is there a warranty?",
-  "answer": "Yes. Rey's work has a 3-month warranty that starts at handover. What it covers for your job is written in your quote."
+  "answer": "Yes. Rey's work has a 3-month warranty that starts at handover. What it covers for your job is written in your quote. 3D prints have a 3-day warranty for print defects. Load-bearing use is not covered."
  },
  {
   "id": "payment",
   "question": "How does payment work?",
-  "answer": "You pay 50% to start and 50% at handover. The amounts and ways to pay are in your quote, before any work starts."
+  "answer": "You pay 50% to start and 50% at handover. For 3D prints it is a 40% downpayment before printing. The amounts and ways to pay are in your quote, before any work starts."
  },
  {
   "id": "site-visit",
   "question": "Do you visit the site?",
-  "answer": "Rey prefers to start online: a chat or call with clear photos often covers it. If the job needs a visit, it is free around GenSan and nearby Region XII, depending on his schedule."
+  "answer": "Rey prefers to start online: a chat or call with clear photos often covers it. If the job needs a visit, it is free around GenSan and Polomolok, depending on his schedule. Farther away, Rey can help remotely when the job allows it."
  },
  {
   "id": "hours",
@@ -37,12 +37,12 @@
  {
   "id": "pricing",
   "question": "Pricing & how quotes work",
-  "answer": "Everything is quote-only since no two setups or 3D parts are the same, and there's no minimum order for 3D prints. Even a single bracket or prototype is welcome. Estimates are free. Just tell Rey what you're trying to fix or build, whether you're in Region XII or remote, and drop any model numbers or STL/STEP links if it's a print."
+  "answer": "Everything is quote-only since no two setups or 3D parts are the same. 3D prints have a ₱150 minimum order, because every print needs preparation. For something smaller, just send a message. Estimates are free. Just tell Rey what you're trying to fix or build, whether you're in GenSan or remote, and drop any model numbers or STL/STEP links if it's a print."
  },
  {
   "id": "location",
   "question": "Location, on-site & remote",
-  "answer": "Rey is based in General Santos City, South Cotabato. On-site work: GenSan, Polomolok, Koronadal, Alabel, and nearby Region XII areas for homes, boarding houses, cafes, and solar setups. Remote work (PH & worldwide): MikroTik RouterOS scripting, multi-WAN failover, WireGuard VPNs, and self-hosted Docker/Flask dashboards. 3D printing: Maxim or Lalamove delivery and mall meetups in GenSan, plus J&T Express or LBC nationwide."
+  "answer": "Rey is based in General Santos City, South Cotabato. On-site work: GenSan and Polomolok, for homes, boarding houses, cafes, and solar setups. Farther away: not served on-site for now, but Rey can help remotely when the job allows it. Remote work (PH & worldwide): MikroTik RouterOS scripting, multi-WAN failover, WireGuard VPNs, and self-hosted Docker/Flask dashboards. 3D printing: Maxim or Lalamove delivery and mall meetups in GenSan, plus J&T Express or LBC nationwide."
  },
  {
   "id": "solar",
@@ -77,12 +77,12 @@
  {
   "id": "print-materials",
   "question": "3D print material (PETG)",
-  "answer": "Rey prints in PETG only, not in PLA, TPU, ABS or resin. PETG is tough and UV-stable and handles up to ~75°C, so it suits GenSan heat, electronics enclosures, rack trays, and outdoor or car parts. Tags and nameplates can have several colors, with no glue needed. PETG is firm, so it does not suit parts that must be soft like rubber."
+  "answer": "Rey prints in PETG only, not in PLA, TPU, ABS or resin. PETG is tough and handles up to ~75°C, so it suits electronics enclosures, rack trays and other indoor parts. Outdoors it is fine only in the shade: direct sun or a parked car can get too hot for it. Tags and nameplates can have several colors, with no glue needed. PETG is firm, so it does not suit parts that must be soft like rubber."
  },
  {
   "id": "print-files",
-  "question": "File formats & custom CAD",
-  "answer": "Already have a model? Send .STL, .STEP, .3MF, or .OBJ, or just paste a link from MakerWorld, Printables, or Thingiverse. No 3D file yet? That's totally fine. Rey does custom CAD for replacement parts, electronics cases (Orange Pi, ESP32, relays), rack mounts, and custom multi-color tags. Just share photos and rough measurements."
+  "question": "File formats & simple designs",
+  "answer": "Already have a model? Send .STL, .STEP, .3MF, or .OBJ, or just paste a link from MakerWorld, Printables, or Thingiverse. No 3D file yet? Rey accepts simple custom designs and small changes to a file. He does not do major edits or complex new designs. Share photos and rough measurements so he can check."
  },
  {
   "id": "print-delivery",

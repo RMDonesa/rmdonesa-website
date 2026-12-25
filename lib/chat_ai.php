@@ -119,7 +119,10 @@ function chat_result(array $answer, array $facts, string $visitorText): array
         $why = chat_guard($reply, $used, $visitorText);
         if ($why !== '') {
             error_log('chat: reply held back (' . $why . ')');
-            $status = 'unsure';
+            // A pisowifi customer who writes "refund" still needs the way to the right page.
+            $safe = $status === 'wifi_help' ? array_column($facts, 'answer', 'id')['wifi-help'] ?? '' : '';
+            $status = $safe === '' ? 'unsure' : 'wifi_help';
+            $answer['reply'] = $safe;
         }
     }
     // The page knows only its own topics, for the buttons below the reply.
