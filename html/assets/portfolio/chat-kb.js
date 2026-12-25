@@ -6,7 +6,7 @@ window.RM_CHAT_KB = {
     '3d-printing': {
       text: [
         "Hey! Looking to get a part printed or prototyped?",
-        "Ask me about filament choices (PETG, PLA, TPU), file formats, GenSan or nationwide shipping, or how Rey quotes print jobs."
+        "Ask me about PETG prints, file formats, GenSan or nationwide shipping, or how Rey quotes print jobs."
       ],
       chips: ['print-materials', 'print-files', 'print-delivery', 'pricing']
     },
@@ -252,12 +252,12 @@ window.RM_CHAT_KB = {
     },
     {
       id: 'print-materials',
-      label: '3D print materials (PETG/PLA/TPU)',
+      label: '3D print material (PETG)',
       service: '3d-printing',
-      keywords: ['3d print', '3d printing', '3d', 'print', 'prints', 'printing', 'filament', 'material', 'materials', 'petg', 'pla', 'tpu', 'abs', 'outdoors', 'flexible', 'multicolor', 'enclosure', 'bracket', 'gear', 'pickleball', 'bag tag', 'keychain', 'keychains', 'nameplate', '~case', '~rack', '~strong', '~color'],
+      keywords: ['3d print', '3d printing', '3d', 'print', 'prints', 'printing', 'filament', 'material', 'materials', 'petg', 'pla', 'tpu', 'abs', 'asa', 'nylon', 'resin', 'rubber', 'outdoors', 'flexible', 'multicolor', 'enclosure', 'bracket', 'gear', 'pickleball', 'bag tag', 'keychain', 'keychains', 'nameplate', '~case', '~rack', '~strong', '~color'],
       answer: [
-        "RM 3D runs Klipper-tuned CoreXY and multi-color printers with actively dried filament. Here's how to pick a material:",
-        "<ul><li><strong>PETG (Workshop Favorite):</strong> Tough, UV-stable, handles up to ~75°C. Great for GenSan heat, electronics enclosures, rack trays, and outdoor or car parts.</li><li><strong>PLA:</strong> Crisp 0.12mm detail for display models, prototypes, and multi-color paddle or bag tags with no glue needed.</li><li><strong>TPU (95A):</strong> Flexible rubber-like filament for bumpers, vibration-damping feet, gaskets, and drone mounts.</li></ul>"
+        "Rey prints in <strong>PETG only</strong>, not in PLA, TPU, ABS or resin. PETG is tough and UV-stable and handles up to ~75°C, so it suits GenSan heat, electronics enclosures, rack trays, and outdoor or car parts.",
+        "Tags and nameplates can have several colors, with no glue needed. PETG is firm, so it does not suit parts that must be soft like rubber."
       ],
       links: [
         { label: 'See RM 3D workshop', href: '/3d-printing/' },
