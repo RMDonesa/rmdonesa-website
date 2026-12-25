@@ -11,12 +11,12 @@
     { key: 'PETG', soft: 75, color: '#38bdf8' }
   ];
   var PETG = { color: '#38bdf8', props: [4, 4, 3, 3, 4] };
-  var PROPS = ['Toughness', 'Heat', 'Flex', 'Fine detail', 'Outdoor / UV'];
+  var PROPS = ['Toughness', 'Heat', 'Flex', 'Fine detail', 'Indoor / shade'];
   var SPOTS = [
     { t: 26, label: 'Aircon room' },
     { t: 34, label: 'GenSan shade, noon' },
     { t: 60, label: 'Motorbike seat in sun' },
-    { t: 72, label: 'Parked car dashboard' }
+    { t: 80, label: 'Parked car dashboard' }
   ];
   var MAX = 90;
 
@@ -41,7 +41,7 @@
     html += '<div class="prop"><span>' + p + '</span><div class="pips" id="mt-p' + i + '">' +
       '<i></i><i></i><i></i><i></i><i></i></div></div>';
   });
-  html += '</div><p class="viz-note">Survives the sun, takes a knock, and doesn\'t shatter when dropped.</p></div></div>';
+  html += '</div><p class="viz-note">For indoors or in the shade. Takes a knock, and doesn\'t shatter when dropped.</p></div></div>';
   root.innerHTML = html;
 
   var range = document.getElementById('mt-range');

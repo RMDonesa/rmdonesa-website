@@ -60,7 +60,7 @@ window.RM_CHAT_KB = {
       service: 'other',
       first: true,
       keywords: ['warranty', 'garantiya', 'guarantee', 'after a month', 'breaks after', 'fails after', 'stops working after'],
-      answer: ["Yes. Rey's work has a <strong>3-month warranty</strong> that starts at handover. What it covers for your job is written in your quote."],
+      answer: ["Yes. Rey's work has a <strong>3-month warranty</strong> that starts at handover. What it covers for your job is written in your quote. <strong>3D prints</strong> have a 3-day warranty for print defects. Load-bearing use is not covered."],
       links: [{ label: 'Request a quote', href: '/quote/', primary: true }],
       followups: ['payment', 'hardware', 'contact']
     },
@@ -70,7 +70,7 @@ window.RM_CHAT_KB = {
       service: 'other',
       first: true,
       keywords: ['payment', 'downpayment', 'ng down', 'down', 'deposit', 'gcash', 'maya', 'bank transfer', 'installment', 'installments', 'hulugan', 'upfront', 'pay everything', 'how do i pay', 'pay you'],
-      answer: ["You pay <strong>50% to start and 50% at handover</strong>. The amounts and ways to pay are in your quote, before any work starts."],
+      answer: ["You pay <strong>50% to start and 50% at handover</strong>. For <strong>3D prints</strong> it is a 40% downpayment before printing. The amounts and ways to pay are in your quote, before any work starts."],
       links: [{ label: 'Request a quote', href: '/quote/', primary: true }],
       followups: ['pricing', 'warranty', 'site-visit']
     },
@@ -80,7 +80,7 @@ window.RM_CHAT_KB = {
       service: 'other',
       first: true,
       keywords: ['site visit', 'site inspection', 'inspection', 'ocular', 'come look', 'come to my', 'can you come', 'pagpunta', 'punta dito', 'moadto', 'charge for a visit', 'visit fee', 'visit free', 'libre ang visit', 'schedule'],
-      answer: ["Rey prefers to <strong>start online</strong>: a chat or call with clear photos often covers it. If the job needs a visit, it is <strong>free</strong> around GenSan and nearby Region XII, depending on his schedule."],
+      answer: ["Rey prefers to <strong>start online</strong>: a chat or call with clear photos often covers it. If the job needs a visit, it is <strong>free</strong> around GenSan and Polomolok, depending on his schedule. Farther away, Rey can help remotely when the job allows it."],
       links: [
         { label: 'Request a quote', href: '/quote/', primary: true },
         { label: 'Send photos on Messenger', href: 'https://m.me/RMDigitalGSC', external: true }
@@ -136,8 +136,8 @@ window.RM_CHAT_KB = {
       service: 'other',
       keywords: ['price', 'pricing', 'cost', 'rate', 'how much', 'magkano', 'presyo', 'quote', 'paquote', 'estimate', 'budget', 'minimum', 'moq', 'pila', 'tagpila', 'mag order', 'how to order'],
       answer: [
-        "Everything is <strong>quote-only</strong> since no two setups or 3D parts are the same, and there's <strong>no minimum order</strong> for 3D prints. Even a single bracket or prototype is welcome.",
-        "Estimates are free. Just tell Rey what you're trying to fix or build, whether you're in Region XII or remote, and drop any model numbers or STL/STEP links if it's a print."
+        "Everything is <strong>quote-only</strong> since no two setups or 3D parts are the same. <strong>3D prints</strong> have a ₱150 minimum order, because every print needs preparation. For something smaller, just send a message.",
+        "Estimates are free. Just tell Rey what you're trying to fix or build, whether you're in GenSan or remote, and drop any model numbers or STL/STEP links if it's a print."
       ],
       links: [
         { label: 'Request a free quote', href: '/quote/', primary: true },
@@ -152,7 +152,7 @@ window.RM_CHAT_KB = {
       keywords: ['location', 'located', 'where are you', 'where', 'gensan', 'general santos', 'polomolok', 'koronadal', 'alabel', 'region 12', 'region xii', 'soccsksargen', 'mindanao', 'davao', 'manila', 'cebu', 'remote', 'remotely', 'onsite', 'saan', 'nasaan', 'taga saan', 'taga', 'asa', 'asa mo', 'dapit', 'address', '~visit'],
       answer: [
         "Rey is based in <strong>General Santos City, South Cotabato</strong>.",
-        "<ul><li><strong>On-site work:</strong> GenSan, Polomolok, Koronadal, Alabel, and nearby Region XII areas for homes, boarding houses, cafes, and solar setups.</li><li><strong>Remote work (PH &amp; worldwide):</strong> MikroTik RouterOS scripting, multi-WAN failover, WireGuard VPNs, and self-hosted Docker/Flask dashboards.</li><li><strong>3D printing:</strong> Maxim or Lalamove delivery and mall meetups in GenSan, plus J&amp;T Express or LBC nationwide.</li></ul>"
+        "<ul><li><strong>On-site work:</strong> GenSan and Polomolok, for homes, boarding houses, cafes, and solar setups.</li><li><strong>Farther away:</strong> not served on-site for now, but Rey can help remotely when the job allows it.</li><li><strong>Remote work (PH &amp; worldwide):</strong> MikroTik RouterOS scripting, multi-WAN failover, WireGuard VPNs, and self-hosted Docker/Flask dashboards.</li><li><strong>3D printing:</strong> Maxim or Lalamove delivery and mall meetups in GenSan, plus J&amp;T Express or LBC nationwide.</li></ul>"
       ],
       links: [
         { label: 'Request a quote', href: '/quote/', primary: true }
@@ -256,7 +256,7 @@ window.RM_CHAT_KB = {
       service: '3d-printing',
       keywords: ['3d print', '3d printing', '3d', 'print', 'prints', 'printing', 'filament', 'material', 'materials', 'petg', 'pla', 'tpu', 'abs', 'asa', 'nylon', 'resin', 'rubber', 'outdoors', 'flexible', 'multicolor', 'enclosure', 'bracket', 'gear', 'pickleball', 'bag tag', 'keychain', 'keychains', 'nameplate', '~case', '~rack', '~strong', '~color'],
       answer: [
-        "Rey prints in <strong>PETG only</strong>, not in PLA, TPU, ABS or resin. PETG is tough and UV-stable and handles up to ~75°C, so it suits GenSan heat, electronics enclosures, rack trays, and outdoor or car parts.",
+        "Rey prints in <strong>PETG only</strong>, not in PLA, TPU, ABS or resin. PETG is tough and handles up to ~75°C, so it suits electronics enclosures, rack trays and other indoor parts. Outdoors it is fine only in the shade: direct sun or a parked car can get too hot for it.",
         "Tags and nameplates can have several colors, with no glue needed. PETG is firm, so it does not suit parts that must be soft like rubber."
       ],
       links: [
@@ -267,12 +267,12 @@ window.RM_CHAT_KB = {
     },
     {
       id: 'print-files',
-      label: 'File formats & custom CAD',
+      label: 'File formats & simple designs',
       service: '3d-printing',
       keywords: ['file', 'files', '3d file', 'stl', 'step', '3mf', 'obj', 'cad', 'custom design', 'makerworld', 'printables', 'thingiverse', 'no file', 'broken part', 'broken', 'replacement', 'kapalit', 'piyesa', 'sira', 'naguba', 'magpagawa', 'magpabuhat', 'measure', 'photo of', 'picture lang', '~design', '~print'],
       answer: [
         "Already have a model? Send <strong>.STL, .STEP, .3MF, or .OBJ</strong>, or just paste a link from <strong>MakerWorld, Printables, or Thingiverse</strong>.",
-        "No 3D file yet? That's totally fine. Rey does custom CAD for replacement parts, electronics cases (Orange Pi, ESP32, relays), rack mounts, and custom multi-color tags. Just share photos and rough measurements."
+        "No 3D file yet? Rey accepts simple custom designs and small changes to a file. He does not do major edits or complex new designs. Share photos and rough measurements so he can check."
       ],
       links: [
         { label: 'Send file or idea', href: '/quote/?service=3d-printing', primary: true },

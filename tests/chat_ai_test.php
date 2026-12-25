@@ -47,7 +47,10 @@ $r = chat_result(['status' => 'wifi_help', 'topics' => [], 'reply' => 'Nahulog a
 check('pisowifi reply may name the coin', $r['status'] === 'wifi_help');
 $paid = fn(string $status, string $said) => chat_result(['status' => $status, 'topics' => [], 'reply' => 'Tell them you paid 10 pesos.'], $facts, $said)['status'];
 check('pisowifi reply may repeat the amount paid, others may not', $paid('wifi_help', 'nagbayad ako 10 pesos') === 'wifi_help'
-    && $paid('wifi_help', 'no code') === 'unsure' && $paid('answer', '10 pesos') === 'unsure');
+    && $paid('answer', '10 pesos') === 'unsure');
+
+$r = chat_result(['status' => 'wifi_help', 'topics' => [], 'reply' => 'Rey will refund your 10 pesos.'], $facts, 'refund ko');
+check('held-back pisowifi help becomes the fixed text', $r['status'] === 'wifi_help' && $r['why'] !== '' && str_contains($r['reply'], 'RM Pisowifi page') && !str_contains($r['reply'], 'refund'));
 
 $pass = chat_pass_make('s', 1000);
 check('pass works, then ends', chat_pass_ok($pass, 's', 1001) && !chat_pass_ok($pass, 's', 1000 + CHAT_PASS_SECONDS + 1));
