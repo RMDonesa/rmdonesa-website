@@ -114,3 +114,8 @@
 @media (prefers-reduced-motion: reduce) {
   .rm-chat-launcher, .rm-chat-panel, .rm-typing span { transition: none; animation: none; }
 }
+
+/* AI answers */
+.rm-chat-note { margin: 0; padding: 0.5rem 0.9rem 0; font-size: 0.76rem; line-height: 1.4; color: var(--text-muted, #94a3b8); }
+.rm-chat-note a { color: inherit; text-decoration: underline; }
+.rm-chat-check:not(:empty) { margin-top: 0.5rem; max-width: 100%; }

@@ -2,6 +2,7 @@
 (() => {
   const KB = window.RM_CHAT_KB;
   const MATCH = window.RM_CHAT_MATCH;
+  const AI = window.RM_CHAT_AI; // answers typed questions when it is switched on
   if (!KB || !MATCH || document.getElementById('rmChatLauncher')) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,6 +31,9 @@
   try { log = JSON.parse(sessionStorage.getItem(LOG_KEY)) || []; } catch { /* storage blocked */ }
   function remember(kind, value) {
     log = [...log, [kind, value]].slice(-20);
+    save();
+  }
+  function save() {
     try { sessionStorage.setItem(LOG_KEY, JSON.stringify(log)); } catch { /* storage blocked */ }
   }
 
@@ -155,11 +159,15 @@
 
   function respondWithPace(renderFn) {
     if (reducedMotion) { renderFn(); return; }
+    pending = { typing: typingBubble(), renderFn, timer: setTimeout(flushPending, 260) };
+  }
+
+  function typingBubble() {
     const typing = document.createElement('div');
     typing.className = 'rm-msg rm-msg--bot';
     typing.innerHTML = '<div class="rm-bubble rm-typing" aria-label="Typing"><span></span><span></span><span></span></div>';
     bodyEl.appendChild(typing);
-    pending = { typing, renderFn, timer: setTimeout(flushPending, 260) };
+    return typing;
   }
 
   function greet() {
@@ -193,6 +201,11 @@
       ], ['services', 'contact']);
       return;
     }
+    unsure(query);
+  }
+
+  function unsure(query) {
+    const quoteHref = '/quote/?service=' + defaultServiceForPage();
     appendBotMsg([
       "I don't have a sure answer for that, and I'd rather not guess.",
       awayNow()
@@ -213,22 +226,54 @@
   function handleTopicClick(topic) { ask('topic', topic.id, topic.label, () => answerTopic(topic)); }
   function handleFreeText(raw) {
     const query = raw.trim();
-    if (query) ask('text', query, query, () => answerText(query));
+    if (!query) return;
+    if (!AI || !AI.on) { ask('text', query, query, () => answerText(query)); return; }
+    flushPending();
+    const earlier = log.filter(([kind]) => kind === 'text').map(([, text]) => text).slice(-4);
+    remember('text', query);
+    const entry = log[log.length - 1];
+    appendUserMsg(query);
+    // Until the AI answers, the ready-made answer is what a new question or a failure brings up.
+    const mine = { typing: typingBubble(), renderFn: () => answerText(query), timer: null };
+    pending = mine;
+    AI.ask(query, earlier, mine.typing).then((result) => {
+      if (pending !== mine) return;
+      if (result) {
+        entry[2] = result;
+        save();
+        mine.renderFn = () => answerAi(query, result);
+      }
+      flushPending();
+    });
+  }
+
+  function answerAi(query, result) {
+    if (result.status === 'unsure') { unsure(query); return; }
+    const ids = result.status === 'wifi_help' ? ['wifi-help'] : result.topics;
+    const first = topicMap.get(ids[0]);
+    const text = String(result.reply).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    appendBotMsg([text], first && first.links, first ? first.followups : ['services', 'contact']);
   }
 
   function restore() {
     greet();
-    for (const [kind, value] of log) {
+    for (const [kind, value, result] of log) {
       const topic = kind === 'topic' ? topicMap.get(value) : null;
       if (kind === 'topic' && !topic) continue;
       appendUserMsg(topic ? topic.label : String(value));
-      if (topic) answerTopic(topic); else answerText(String(value));
+      if (topic) answerTopic(topic);
+      else if (result) answerAi(String(value), result);
+      else answerText(String(value));
     }
   }
 
   function openPanel() {
     panel.hidden = false;
-    if (!initialized) { restore(); initialized = true; }
+    if (!initialized) {
+      restore();
+      initialized = true;
+      if (AI) AI.start(panel);
+    }
     requestAnimationFrame(() => panel.classList.add('is-open'));
     launcher.setAttribute('aria-expanded', 'true');
     setTimeout(() => inputEl.focus(), 60);

@@ -1,0 +1,107 @@
+[
+ {
+  "id": "wifi-help",
+  "question": "Problem with RM Pisowifi?",
+  "answer": "Using RM Pisowifi? Message the RM Pisowifi page for a lost code, a coin that gave no code, or no internet after paying. Tell them which vendo, how much and what time. Is it your own internet at home or in your shop? Rey can look at that as a network job."
+ },
+ {
+  "id": "warranty",
+  "question": "Is there a warranty?",
+  "answer": "Yes. Rey's work has a 3-month warranty that starts at handover. What it covers for your job is written in your quote."
+ },
+ {
+  "id": "payment",
+  "question": "How does payment work?",
+  "answer": "You pay 50% to start and 50% at handover. The amounts and ways to pay are in your quote, before any work starts."
+ },
+ {
+  "id": "site-visit",
+  "question": "Do you visit the site?",
+  "answer": "Rey prefers to start online: a chat or call with clear photos often covers it. If the job needs a visit, it is free around GenSan and nearby Region XII, depending on his schedule."
+ },
+ {
+  "id": "hours",
+  "question": "When do you reply?",
+  "answer": "Rey replies between 9 AM and 6 PM, Philippine time. You can send your request any time and he will see it when he is back."
+ },
+ {
+  "id": "demos",
+  "question": "Can I try a demo?",
+  "answer": "Yes, right in your browser and with sample data: a solar dashboard, backup internet that takes over when the fiber goes down, and guest Wi-Fi vouchers."
+ },
+ {
+  "id": "services",
+  "question": "What services do you offer?",
+  "answer": "Rey is a licensed Electronics Engineer in General Santos City. He builds and tests everything on his own equipment first: Solar: one screen for your inverter and battery, fans that start when it runs hot, and backup power for your router. Internet and Wi-Fi: backup internet that takes over by itself, smoother calls and games, and guest vouchers. Smart devices: lights, gates, pumps and alarms that keep working without internet. 3D printing: replacement parts, cases, brackets and tags."
+ },
+ {
+  "id": "pricing",
+  "question": "Pricing & how quotes work",
+  "answer": "Everything is quote-only since no two setups or 3D parts are the same, and there's no minimum order for 3D prints. Even a single bracket or prototype is welcome. Estimates are free. Just tell Rey what you're trying to fix or build, whether you're in Region XII or remote, and drop any model numbers or STL/STEP links if it's a print."
+ },
+ {
+  "id": "location",
+  "question": "Location, on-site & remote",
+  "answer": "Rey is based in General Santos City, South Cotabato. On-site work: GenSan, Polomolok, Koronadal, Alabel, and nearby Region XII areas for homes, boarding houses, cafes, and solar setups. Remote work (PH & worldwide): MikroTik RouterOS scripting, multi-WAN failover, WireGuard VPNs, and self-hosted Docker/Flask dashboards. 3D printing: Maxim or Lalamove delivery and mall meetups in GenSan, plus J&T Express or LBC nationwide."
+ },
+ {
+  "id": "solar",
+  "question": "Solar monitoring & cooling",
+  "answer": "Rey connects your inverter and battery to one screen on your phone, then lets the system act by itself: Cooling: fans start when the inverter gets hot. On Rey's own system the hottest reading dropped by about 15°C. Warnings: alerts for low battery, brownouts and inverter faults. Backup: your router and network stay on through a brownout."
+ },
+ {
+  "id": "inverter-compatibility",
+  "question": "Will it work with my inverter?",
+  "answer": "So far the solar dashboard is tested on one inverter: Rey's own GoodWe GW8000-ES-C10. Other brands and models may give different readings, so some features may not be available. Send the brand and model (a photo of the label is enough). Rey researches it and prepares a scanner, then does a site inspection to see which data your inverter really gives before quoting."
+ },
+ {
+  "id": "panel-cleaning",
+  "question": "Do my panels need cleaning?",
+  "answer": "Dirt lowers output slowly, so it is easy to miss. Rey's dashboard compares clear-sky output with what your panels made when they were clean, and suggests cleaning at 10% below that. It ignores cloudy days, points to the wiring when only one string drops, and shows how much output came back after each cleaning. You can try it with sample data."
+ },
+ {
+  "id": "mikrotik",
+  "question": "MikroTik, failover & Wi-Fi",
+  "answer": "Rey sets up MikroTik routers on-site around GenSan, or remotely anywhere: Backup internet: a second line takes over in under 15 seconds when the main one fails. Less lag: calls and games stay smooth while others download. Guest Wi-Fi: vouchers, JuanFi coin vendo and a login page with your name. Remote access: safe VPN access, and simple buttons for reboots and switching lines."
+ },
+ {
+  "id": "guest-wifi",
+  "question": "Guest Wi-Fi & vouchers",
+  "answer": "For boarding houses, hotels, inns and cafes, Rey sets up a MikroTik router with vouchers: each guest gets a code that ends on its own, so you never share or change a password. Every guest gets a fair speed, so one big download cannot slow down the rest. JuanFi coin vendo also works. You can make a sample voucher in the demo."
+ },
+ {
+  "id": "iot",
+  "question": "Offline IoT, relays & alerts",
+  "answer": "Many smart gadgets stop working when the internet drops. Rey's setups run on your own network, so they keep going: Switches: lights, fans, pumps and gates from one screen. Safety: loud sirens for earthquake alerts, and spoken warnings for smoke alarms. Farms and gardens: watering by soil moisture, with a safety timer. Cases: each controller can get its own 3D-printed box."
+ },
+ {
+  "id": "print-materials",
+  "question": "3D print materials (PETG/PLA/TPU)",
+  "answer": "RM 3D runs Klipper-tuned CoreXY and multi-color printers with actively dried filament. Here's how to pick a material: PETG (Workshop Favorite): Tough, UV-stable, handles up to ~75°C. Great for GenSan heat, electronics enclosures, rack trays, and outdoor or car parts. PLA: Crisp 0.12mm detail for display models, prototypes, and multi-color paddle or bag tags with no glue needed. TPU (95A): Flexible rubber-like filament for bumpers, vibration-damping feet, gaskets, and drone mounts."
+ },
+ {
+  "id": "print-files",
+  "question": "File formats & custom CAD",
+  "answer": "Already have a model? Send .STL, .STEP, .3MF, or .OBJ, or just paste a link from MakerWorld, Printables, or Thingiverse. No 3D file yet? That's totally fine. Rey does custom CAD for replacement parts, electronics cases (Orange Pi, ESP32, relays), rack mounts, and custom multi-color tags. Just share photos and rough measurements."
+ },
+ {
+  "id": "print-delivery",
+  "question": "3D print delivery & turnaround",
+  "answer": "RM 3D is a home-based technical workshop in GenSan (no walk-in retail counter), with easy handoff options: In GenSan: Maxim or Lalamove delivery, or scheduled mall/landmark meetups. Nationwide PH: Packed and shipped via J&T Express or LBC. Turnaround: Depends on print time, drying/prep, and quantity (from 1 prototype to 10-100+ short-run batches). Rey always gives a realistic ETA with your quote."
+ },
+ {
+  "id": "hardware",
+  "question": "Existing hardware & support",
+  "answer": "Rey can work with hardware you already own (your MikroTik, inverter, CCTV or Tuya gear) or recommend the exact parts to buy, so you don't overspend. After handover you get a simple web page to control things, a 3-month warranty, and remote help when you need changes later."
+ },
+ {
+  "id": "about",
+  "question": "Who is Rey? (Credentials & proof)",
+  "answer": "Rey is a Licensed Electronics Engineer (ECE) based in General Santos City. Instead of stock mockups, every system on this site (the 5U 3D-printed network rack, the solar inverter cooling loop, and the DC UPS) runs 24/7 on his own live bench hardware, with build logs and open-source repos you can check out yourself."
+ },
+ {
+  "id": "contact",
+  "question": "How to contact Rey directly",
+  "answer": "Want to talk directly with Rey? Pick whichever channel is easiest for you: Quote Form (best for projects): Choose SMS/Call, Email, or Messenger reply right on the form. Facebook Messenger: Fastest for 3D print files, photos, and quick GenSan questions. Email: Listed at the bottom of the Quote page for detailed specs or remote jobs."
+ }
+]
