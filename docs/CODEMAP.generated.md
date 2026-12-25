@@ -55,8 +55,6 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/RMP/voucher/template.html` | 356 | Print Vouchers |
 | `html/RMP/voucher/vouchers.php` | 19 |  |
 | `html/RMP/voucher/css/voucher.css` | 68 |  |
-| `html/api/generator.html` | 57 | ID Code Generator |
-| `html/api/index.html` | 111 | Tuya Device Control |
 | `html/assets/portfolio/article.css` | 118 |  |
 | `html/assets/portfolio/chat-kb.js` | 345 |  |
 | `html/assets/portfolio/chat-match.js` | 96 |  |
@@ -371,12 +369,6 @@ Feature-level map: `docs/CODEMAP.md`.
 **Modals**
 
 - 129 modal `settingsModal`
-
-
-## html/api/generator.html (57 lines)
-
-
-## html/api/index.html (111 lines)
 
 
 ## html/automation/index.html (1044 lines)
