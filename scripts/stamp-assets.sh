@@ -12,6 +12,7 @@ ASSETS=(
   assets/portfolio/nav-menu.js
   assets/portfolio/chat-kb.js
   assets/portfolio/chat-match.js
+  assets/portfolio/chat-ai.js
   assets/portfolio/chat-widget.js
   assets/portfolio/chat-widget.css
   assets/portfolio/demo-motion.js

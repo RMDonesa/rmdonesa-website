@@ -10,9 +10,9 @@ Feature-level map: `docs/CODEMAP.md`.
 | --- | --- | --- |
 | `index.html` | 35 | Welcome to our server |
 | `html/404.html` | 48 | Page not found | Rey Maurice Donesa |
-| `html/index.php` | 474 | Rey Maurice Donesa | Automation &amp; 3D Printing GenSan |
+| `html/index.php` | 475 | Rey Maurice Donesa | Automation &amp; 3D Printing GenSan |
 | `html/3d-printing/gallery.php` | 35 |  |
-| `html/3d-printing/index.html` | 958 | 3D Printing &amp; Prototyping GenSan | RM 3D |
+| `html/3d-printing/index.html` | 959 | 3D Printing &amp; Prototyping GenSan | RM 3D |
 | `html/3d-printing/viz.css` | 64 |  |
 | `html/3d-printing/js/materials.js` | 93 |  |
 | `html/3d-printing/js/print-hero.js` | 83 |  |
@@ -56,10 +56,11 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/RMP/voucher/vouchers.php` | 19 |  |
 | `html/RMP/voucher/css/voucher.css` | 68 |  |
 | `html/assets/portfolio/article.css` | 118 |  |
+| `html/assets/portfolio/chat-ai.js` | 89 |  |
 | `html/assets/portfolio/chat-kb.js` | 345 |  |
 | `html/assets/portfolio/chat-match.js` | 96 |  |
-| `html/assets/portfolio/chat-widget.css` | 117 |  |
-| `html/assets/portfolio/chat-widget.js` | 254 |  |
+| `html/assets/portfolio/chat-widget.css` | 122 |  |
+| `html/assets/portfolio/chat-widget.js` | 299 |  |
 | `html/assets/portfolio/demo-motion.css` | 47 |  |
 | `html/assets/portfolio/demo-motion.js` | 63 |  |
 | `html/assets/portfolio/demos.css` | 77 |  |
@@ -89,7 +90,7 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/assets/portfolio/solar-viewer.js` | 212 |  |
 | `html/assets/portfolio/stl-viewer.js` | 140 |  |
 | `html/assets/portfolio/studio.css` | 265 |  |
-| `html/automation/index.html` | 1044 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
+| `html/automation/index.html` | 1045 | Network, IoT &amp; Solar Automation GenSan | Rey Donesa |
 | `html/automation/stack-modules.css` | 46 |  |
 | `html/automation/viz.css` | 124 |  |
 | `html/automation/walkthrough.css` | 199 |  |
@@ -102,20 +103,21 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/automation/js/walkthrough-rack.js` | 49 |  |
 | `html/automation/js/walkthrough-room.js` | 153 |  |
 | `html/automation/js/walkthrough.js` | 250 |  |
-| `html/builds/index.html` | 117 | Build Logs: Network, Solar &amp; IoT Projects | Rey Donesa |
-| `html/builds/3d-printed-5u-rack/index.html` | 148 | 3D-Printed 5U Modular Network Rack | GenSan Build Log |
-| `html/builds/dc-ups-network-rack/index.html` | 154 | 24V LiFePO4 Direct-DC UPS for a Network Rack | Build Log |
-| `html/builds/earthquake-siren-alerts/index.html` | 146 | Earthquake Siren &amp; Voice Alert System | GenSan Build Log |
-| `html/builds/multi-wan-failover/index.html` | 172 | Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log |
-| `html/builds/orange-pi-home-server/index.html` | 167 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan |
-| `html/builds/petg-enclosures/index.html` | 185 | Custom PETG Enclosures &amp; Rack Trays | GenSan Build Log |
-| `html/builds/solar-inverter-cooling-dashboard/index.html` | 203 | Solar Inverter Cooling Dashboard | GenSan Build Log |
-| `html/demos/index.html` | 156 | Live Demos: Solar, Backup Internet, Guest Wi-Fi | Rey Donesa |
+| `html/builds/index.html` | 118 | Build Logs: Network, Solar &amp; IoT Projects | Rey Donesa |
+| `html/builds/3d-printed-5u-rack/index.html` | 149 | 3D-Printed 5U Modular Network Rack | GenSan Build Log |
+| `html/builds/dc-ups-network-rack/index.html` | 155 | 24V LiFePO4 Direct-DC UPS for a Network Rack | Build Log |
+| `html/builds/earthquake-siren-alerts/index.html` | 147 | Earthquake Siren &amp; Voice Alert System | GenSan Build Log |
+| `html/builds/multi-wan-failover/index.html` | 173 | Zero-Idle MikroTik Multi-WAN Failover in GenSan | Build Log |
+| `html/builds/orange-pi-home-server/index.html` | 168 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan |
+| `html/builds/petg-enclosures/index.html` | 186 | Custom PETG Enclosures &amp; Rack Trays | GenSan Build Log |
+| `html/builds/solar-inverter-cooling-dashboard/index.html` | 204 | Solar Inverter Cooling Dashboard | GenSan Build Log |
+| `html/chat/ask.php` | 102 |  |
+| `html/demos/index.html` | 157 | Live Demos: Solar, Backup Internet, Guest Wi-Fi | Rey Donesa |
 | `html/dns/dns.js` | 161 |  |
 | `html/dns/index.html` | 193 | DNS &amp; Connection Cache Reset | Rey Maurice Donesa |
 | `html/portfolio/index.html` | 178 | Portfolio | Rey Maurice Donesa, ECE |
-| `html/privacy/index.html` | 142 | Privacy Policy | RM WiFi and rmdonesa.com |
-| `html/quote/index.html` | 283 | Request a Quote | Rey Maurice Donesa, GenSan |
+| `html/privacy/index.html` | 150 | Privacy Policy | RM WiFi and rmdonesa.com |
+| `html/quote/index.html` | 284 | Request a Quote | Rey Maurice Donesa, GenSan |
 | `html/quote/quote.js` | 222 |  |
 | `html/quote/submit.php` | 175 |  |
 | `html/redtop/auth-gate.js` | 50 |  |
@@ -134,10 +136,12 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/redtop/viewer/refundvoucher.html` | 599 | RM Voucher |
 | `html/redtop/viewer/selectvoucher.html` | 605 | RM Voucher |
 | `html/redtop/viewer/vouchers.php` | 19 |  |
-| `html/services/index.html` | 118 | Services: Solar, MikroTik, IoT &amp; 3D Printing | Rey Dones |
-| `html/services/iot-automation/index.html` | 155 | Offline-First IoT &amp; Home Automation in GenSan | Rey Done |
-| `html/services/mikrotik-network/index.html` | 166 | MikroTik Network Setup &amp; Hotspots in GenSan | Rey Donesa |
-| `html/services/solar-automation/index.html` | 171 | Solar Automation &amp; Monitoring in GenSan | Rey Donesa |
+| `html/services/index.html` | 119 | Services: Solar, MikroTik, IoT &amp; 3D Printing | Rey Dones |
+| `html/services/iot-automation/index.html` | 156 | Offline-First IoT &amp; Home Automation in GenSan | Rey Done |
+| `html/services/mikrotik-network/index.html` | 167 | MikroTik Network Setup &amp; Hotspots in GenSan | Rey Donesa |
+| `html/services/solar-automation/index.html` | 172 | Solar Automation &amp; Monitoring in GenSan | Rey Donesa |
+| `lib/chat_ai.php` | 157 |  |
+| `lib/chat_limits.php` | 99 |  |
 | `lib/env.php` | 27 |  |
 | `lib/opi.php` | 24 |  |
 | `lib/quote_store.php` | 72 |  |
@@ -156,11 +160,22 @@ Feature-level map: `docs/CODEMAP.md`.
 | `movies/movie/js/tmdb-guard.js` | 74 |  |
 | `movies/movie/js/2026/app_updated5.js` | 1257 |  |
 | `movies/player/index.html` | 119 | Playing Media - RM Movies |
+| `tests/chat-facts.test.js` | 7 |  |
 | `tests/chat-match.test.js` | 47 |  |
+| `tests/chat_ai_test.php` | 86 |  |
 | `tests/hotspot-demo-model.test.js` | 53 |  |
 | `tests/quote_store_test.php` | 35 |  |
 | `tests/solar-demo-model.test.js` | 68 |  |
 | `tests/voucher_files_test.php` | 61 |  |
+
+
+## html/chat/ask.php (102 lines)
+
+**Functions**
+
+- 14 `respond()`
+- 20 `fallback()`
+- 41 `human_check()`
 
 
 ## html/quote/submit.php (175 lines)
@@ -177,6 +192,33 @@ Feature-level map: `docs/CODEMAP.md`.
 
 - 22 `read_json()`
 - 28 `write_json()`
+
+
+## lib/chat_ai.php (157 lines)
+
+**Functions**
+
+- 12 `chat_facts()`
+- 18 `chat_body()`
+- 56 `chat_request()`
+- 71 `chat_call()`
+- 78 `chat_read()`
+- 101 `chat_numbers()`
+- 108 `chat_guard()`
+- 141 `chat_result()`
+
+
+## lib/chat_limits.php (99 lines)
+
+**Functions**
+
+- 13 `chat_pass_make()`
+- 19 `chat_pass_ok()`
+- 27 `chat_visitor()`
+- 37 `chat_count()`
+- 64 `chat_place()`
+- 75 `chat_redact()`
+- 82 `chat_unanswered()`
 
 
 ## lib/env.php (27 lines)
@@ -222,6 +264,13 @@ Feature-level map: `docs/CODEMAP.md`.
 - 53 `voucher_write()`
 
 
+## tests/chat_ai_test.php (86 lines)
+
+**Functions**
+
+- 8 `check()`
+
+
 ## tests/quote_store_test.php (35 lines)
 
 **Functions**
@@ -240,7 +289,7 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/404.html (48 lines)
 
 
-## html/3d-printing/index.html (958 lines)
+## html/3d-printing/index.html (959 lines)
 
 **Landmark comments**
 
@@ -371,7 +420,7 @@ Feature-level map: `docs/CODEMAP.md`.
 - 129 modal `settingsModal`
 
 
-## html/automation/index.html (1044 lines)
+## html/automation/index.html (1045 lines)
 
 **Landmark comments**
 
@@ -395,31 +444,31 @@ Feature-level map: `docs/CODEMAP.md`.
 - 983 <!-- Local Service Coverage & 3D Additive Workshop -->
 
 
-## html/builds/index.html (117 lines)
+## html/builds/index.html (118 lines)
 
 
-## html/builds/3d-printed-5u-rack/index.html (148 lines)
+## html/builds/3d-printed-5u-rack/index.html (149 lines)
 
 
-## html/builds/dc-ups-network-rack/index.html (154 lines)
+## html/builds/dc-ups-network-rack/index.html (155 lines)
 
 
-## html/builds/earthquake-siren-alerts/index.html (146 lines)
+## html/builds/earthquake-siren-alerts/index.html (147 lines)
 
 
-## html/builds/multi-wan-failover/index.html (172 lines)
+## html/builds/multi-wan-failover/index.html (173 lines)
 
 
-## html/builds/orange-pi-home-server/index.html (167 lines)
+## html/builds/orange-pi-home-server/index.html (168 lines)
 
 
-## html/builds/petg-enclosures/index.html (185 lines)
+## html/builds/petg-enclosures/index.html (186 lines)
 
 
-## html/builds/solar-inverter-cooling-dashboard/index.html (203 lines)
+## html/builds/solar-inverter-cooling-dashboard/index.html (204 lines)
 
 
-## html/demos/index.html (156 lines)
+## html/demos/index.html (157 lines)
 
 
 ## html/dns/index.html (193 lines)
@@ -432,10 +481,10 @@ Feature-level map: `docs/CODEMAP.md`.
 - 8 <!-- Source for /portfolio/rmdonesa-portfolio.pdf (scripts/build-portfolio- -->
 
 
-## html/privacy/index.html (142 lines)
+## html/privacy/index.html (150 lines)
 
 
-## html/quote/index.html (283 lines)
+## html/quote/index.html (284 lines)
 
 
 ## html/redtop/generator/index.html (610 lines)
@@ -493,16 +542,16 @@ Feature-level map: `docs/CODEMAP.md`.
 - 290 modal `guestModal`
 
 
-## html/services/index.html (118 lines)
+## html/services/index.html (119 lines)
 
 
-## html/services/iot-automation/index.html (155 lines)
+## html/services/iot-automation/index.html (156 lines)
 
 
-## html/services/mikrotik-network/index.html (166 lines)
+## html/services/mikrotik-network/index.html (167 lines)
 
 
-## html/services/solar-automation/index.html (171 lines)
+## html/services/solar-automation/index.html (172 lines)
 
 
 ## movies/anime.html (67 lines)
@@ -559,6 +608,18 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/RMP/lazy/config.js (17 lines)
 
 
+## html/assets/portfolio/chat-ai.js (89 lines)
+
+**Functions**
+
+- 13 `pass()`
+- 20 `call()`
+- 32 `start()`
+- 41 `loadCheck()`
+- 61 `humanCheck()`
+- 77 `ask()`
+
+
 ## html/assets/portfolio/chat-kb.js (345 lines)
 
 
@@ -573,29 +634,33 @@ Feature-level map: `docs/CODEMAP.md`.
 - 74 `byId()`
 
 
-## html/assets/portfolio/chat-widget.js (254 lines)
+## html/assets/portfolio/chat-widget.js (299 lines)
 
 **Functions**
 
-- 10 `detectPageContext()`
-- 18 `defaultServiceForPage()`
-- 31 `remember()`
-- 36 `awayNow()`
-- 82 `showFrom()`
-- 86 `appendUserMsg()`
-- 97 `appendBotMsg()`
-- 147 `flushPending()`
-- 156 `respondWithPace()`
-- 165 `greet()`
-- 170 `reset()`
-- 178 `answerTopic()`
-- 180 `answerText()`
-- 207 `ask()`
-- 213 `handleTopicClick()`
-- 214 `handleFreeText()`
-- 219 `restore()`
-- 229 `openPanel()`
-- 237 `closePanel()`
+- 11 `detectPageContext()`
+- 19 `defaultServiceForPage()`
+- 32 `remember()`
+- 36 `save()`
+- 40 `awayNow()`
+- 86 `showFrom()`
+- 90 `appendUserMsg()`
+- 101 `appendBotMsg()`
+- 151 `flushPending()`
+- 160 `respondWithPace()`
+- 165 `typingBubble()`
+- 173 `greet()`
+- 178 `reset()`
+- 186 `answerTopic()`
+- 188 `answerText()`
+- 207 `unsure()`
+- 220 `ask()`
+- 226 `handleTopicClick()`
+- 227 `handleFreeText()`
+- 250 `answerAi()`
+- 258 `restore()`
+- 270 `openPanel()`
+- 282 `closePanel()`
 
 
 ## html/assets/portfolio/demo-motion.js (63 lines)
@@ -1136,6 +1201,16 @@ Feature-level map: `docs/CODEMAP.md`.
 - 1233 `updateSnowflakes()`
 
 **Warning, defined more than once (the last one wins):** `fetchPage`, `ShowModal`, `ShowSeriesModal`
+
+
+## scripts/build-chat-facts.js (21 lines)
+
+**Functions**
+
+- 10 `plain()`
+
+
+## tests/chat-facts.test.js (7 lines)
 
 
 ## tests/chat-match.test.js (47 lines)
