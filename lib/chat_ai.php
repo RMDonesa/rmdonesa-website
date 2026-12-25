@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/chat_guard.php';
+
 // The AI part of the website chat: asks Claude, then checks the reply before anyone sees it.
 // Design: docs/superpowers/specs/2026-12-25-chat-ai-design.md. Test: php tests/chat_ai_test.php
 
@@ -98,55 +100,12 @@ function chat_read(mixed $raw, int $status): ?array
     return $ok ? $answer : null;
 }
 
-function chat_numbers(string $text): array
-{
-    preg_match_all('/\d+(?:[.,:]\d+)*/', preg_replace('/\b3-?D\b/i', '', $text), $m); // "3D" is a word
-    return $m[0];
-}
-
-/** Why a reply may not be shown, or '' when it is fine. $facts: only those the reply is based on. */
-function chat_guard(string $reply, array $facts, string $visitorText): string
-{
-    if (trim($reply) === '' || mb_strlen($reply) > 900) {
-        return 'length';
-    }
-    if (preg_match('/₱|\$|\b(php|pesos?|piso(?!\s*wi-?fi)|usd|dollars?)\b/iu', $reply)) {
-        return 'money';
-    }
-    if (preg_match('/\b(discount\w*|promo\w*|tawad|refund\w*|guarantee\w*|garantisado)\b|%\s*(off|less)/iu', $reply)) {
-        return 'promise';
-    }
-    // Which ways to pay are accepted is not in the facts, so nothing may sound like a yes to one.
-    $ways = '/\b(g-?cash|maya|paymaya|credit card|debit card|card|bank|bdo|bpi|paypal|crypto|cheque|check)\b/iu';
-    if ((preg_match($ways, $visitorText) && preg_match('/^\W*(yes|opo|oo|sure|pwede|puwede)\b/iu', $reply)) || preg_match('/\b(g-?cash|paymaya|paypal)\b/iu', $reply)) {
-        return 'payment';
-    }
-    if (preg_match('~https?:|www\.|\S@\S|\b[a-z0-9-]+\.(com|ph|net|me)\b~i', preg_replace('~\brmdonesa\.com\b(?!/)~i', 'this site', $reply))) {
-        return 'link';
-    }
-    $count = 'one|two|three|four|five|six|seven|eight|nine|ten|isa|dalawa|tatlo|apat|lima|anim|pito|walo|siyam|sampu|isang|dalawang|tatlong|apat na|limang';
-    if (preg_match("/\\b($count)\\s+(hours?|days?|weeks?|oras|araw|linggo|adlaw|semana)\\b/iu", $reply)) {
-        return 'time';
-    }
-    $known = chat_numbers(implode(' ', array_map(fn($f) => $f['question'] . ' ' . $f['answer'], $facts)));
-    $asked = chat_numbers($visitorText);
-    foreach (chat_numbers($reply) as $number) {
-        if (in_array($number, $known, true)) {
-            continue;
-        }
-        // Repeating the visitor's "5" in "5 kW" is fine; confirming their "20%" is not.
-        if (!in_array($number, $asked, true) || preg_match('/' . preg_quote($number, '/') . '\s*%/', $reply)) {
-            return 'number';
-        }
-    }
-    return '';
-}
-
-/** The checked answer for the browser. `unsure` has no text: the page has its own words for it. */
+/** The checked answer. `unsure` has no text: the page has its own words for it. `why`: what held a reply back. */
 function chat_result(array $answer, array $facts, string $visitorText): array
 {
     $topics = array_slice(array_values(array_unique(array_intersect($answer['topics'], array_column($facts, 'id')))), 0, 3);
     $status = $answer['status'];
+    $why = '';
     if ($status !== 'unsure') {
         // A number counts only when it comes from a topic the reply names; the reply hours always do.
         $used = array_filter($facts, fn($f) => $f['id'] === 'hours' || in_array($f['id'], $topics, true));
@@ -162,6 +121,8 @@ function chat_result(array $answer, array $facts, string $visitorText): array
             $status = 'unsure';
         }
     }
-    return ['ok' => true, 'status' => $status, 'topics' => $status === 'unsure' ? [] : $topics,
+    // The page knows only its own topics, for the buttons below the reply.
+    $shown = $status === 'unsure' ? [] : array_values(array_filter($topics, fn($id) => !str_starts_with($id, 'own-')));
+    return ['status' => $status, 'topics' => $shown, 'used' => $topics, 'why' => $why,
         'reply' => $status === 'unsure' ? '' : trim($answer['reply'])];
 }

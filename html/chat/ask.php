@@ -37,6 +37,7 @@ if (!$on) {
 
 require_once $lib . '/chat_ai.php';
 require_once $lib . '/chat_limits.php';
+require_once $lib . '/chat_learn.php';
 
 function human_check(string $token, string $secret, string $ip): bool
 {
@@ -89,12 +90,12 @@ $place = chat_place($dir);
 if (!$place) {
     fallback('busy');
 }
-$facts = chat_facts();
+$facts = [...chat_taught($dir), ...chat_facts()];
 $answer = chat_call(chat_body($facts, $question, $earlier), $key);
 fclose($place);
 if ($answer === null) {
     fallback('claude');
 }
 $result = chat_result($answer, $facts, implode(' ', [...$earlier, $question]));
-chat_unanswered($dir, $result['status'] === 'unsure' ? $question : null, $now);
-respond($result + ['pass' => $pass]);
+chat_log($dir, ['question' => $question, 'status' => $result['status'], 'reply' => $result['reply']], $now);
+respond(['ok' => true, 'status' => $result['status'], 'topics' => $result['topics'], 'reply' => $result['reply'], 'pass' => $pass]);
