@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/portfolio/studio.css">
+  <link rel="stylesheet" href="../assets/portfolio/studio.css?v=d7d41d65">
   <link rel="stylesheet" href="../assets/portfolio/article.css">
   <style>
     .quote-card {
@@ -55,7 +55,7 @@
       border-radius: 10px;
       padding: 0.75rem 0.9rem;
       font: inherit;
-      font-size: 0.95rem;
+      font-size: 1rem;
       min-height: 44px;
       transition: border-color 0.2s ease;
     }
@@ -101,6 +101,7 @@
       line-height: 1.45;
       color: var(--text-muted);
     }
+    .contact-hint a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
     .messenger-handoff {
       display: flex;
       flex-wrap: wrap;
@@ -150,7 +151,7 @@
   }
   </script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=1475961e" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=1475961e"></noscript>
+  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=daa5b9d4" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=daa5b9d4"></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -188,6 +189,7 @@
           <div class="field">
             <label for="service">Service needed<span class="req" aria-hidden="true">*</span></label>
             <select id="service" name="service" required>
+              <option value="">Choose a service</option>
               <option value="solar">Solar Automation &amp; Monitoring</option>
               <option value="mikrotik">MikroTik Network / Hotspot / Failover</option>
               <option value="iot">Offline-First IoT &amp; Smart Controls</option>
@@ -234,9 +236,10 @@
           <label for="details">Project details<span class="req" aria-hidden="true">*</span></label>
           <textarea id="details" name="details" required maxlength="3000" placeholder="Describe your setup, what keeps breaking, or paste an STL / MakerWorld / photo link."></textarea>
           <p class="contact-hint">For solar, include your inverter brand and model (it is on the label), so I can research it and prepare a scanner before the site inspection.</p>
+          <p class="contact-hint">Have photos? This form takes text only. Send them on <a href="https://m.me/RMDigitalGSC" target="_blank" rel="noopener">Messenger</a>.</p>
         </div>
 
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGkZp-7qpBgvmLpa" data-action="quote" data-theme="dark"></div>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGkZp-7qpBgvmLpa" data-action="quote" data-theme="dark" data-callback="rmQuoteCheckOk" data-error-callback="rmQuoteCheckFailed"></div>
 
         <div id="quoteStatus" class="form-status" role="status" aria-live="polite"></div>
 
@@ -244,11 +247,12 @@
           <button type="submit" id="quoteSubmit" class="btn btn-primary">Send Quote Request</button>
           <span class="hint">No minimum order · Quote-only · On-site in Region XII or remote anywhere</span>
         </div>
+        <p class="contact-hint">I reply between 9 AM and 6 PM, Philippine time. If your project needs a site visit, we agree on the schedule and any cost first. See how your details are used in the <a href="/privacy/">privacy policy</a>.</p>
       </form>
 
       <div class="alt-contact">
         <span>Prefer email? <a href="mailto:rmdonesa@gmail.com">rmdonesa@gmail.com</a></span>
-        <span>3D printing photos &amp; updates: <a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener">RM Digital GSC (Facebook)</a></span>
+        <span>Prefer chat? <a href="https://m.me/RMDigitalGSC" target="_blank" rel="noopener">Message RM Digital GSC on Messenger</a></span>
       </div>
     </section>
   </article>
@@ -269,8 +273,10 @@
     </div>
   </div>
 </footer>
-<script src="/quote/quote.js" defer></script>
-  <script src="/assets/portfolio/chat-kb.js?v=78252df8" defer></script>
-  <script src="/assets/portfolio/chat-widget.js?v=01eaffc2" defer></script>
+<script src="/quote/quote.js?v=ef7197b8" defer></script>
+  <script src="/assets/portfolio/chat-kb.js?v=31be671d" defer></script>
+  <script src="/assets/portfolio/chat-match.js?v=b3dd655a" defer></script>
+  <script src="/assets/portfolio/chat-widget.js?v=55b49496" defer></script>
+  <script src="/assets/portfolio/nav-menu.js?v=0c4f9085" defer></script>
 </body>
 </html>

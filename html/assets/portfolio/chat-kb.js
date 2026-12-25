@@ -22,7 +22,7 @@ window.RM_CHAT_KB = {
         "Have a quick question before you send the form?",
         "Tap a topic below or type it in. I can cover scope, location, file formats, or what details help Rey price your project faster."
       ],
-      chips: ['pricing', 'location', 'hardware', 'contact']
+      chips: ['pricing', 'payment', 'warranty', 'site-visit']
     },
     default: {
       text: [
@@ -33,12 +33,78 @@ window.RM_CHAT_KB = {
     }
   },
 
+  // Asked often enough to look like a topic, but there is no confirmed answer: hand over to Rey.
+  unknown: ['install cctv', 'cctv cameras', 'camera cctv', 'my cctv', 'kayo ng cctv', 'mo ug cctv', 'install solar', 'kayo ng solar', 'how many panels',
+    'website', 'laptop', 'laptops', 'aircon', 'tarpaulin', 'food safe', 'metal or resin', 'biggest size', 'pisowifi machine', 'pisowifi machines', 'extend wifi', 'wifi reach',
+    'electrical wiring', 'hiring', 'receipt', 'invoice', 'cancel', 'personal information', 'weather', 'joke', 'are you an ai'],
+
   topics: [
+    {
+      id: 'wifi-help',
+      label: 'Problem with RM Pisowifi?',
+      service: 'other',
+      keywords: ['wifi problem', 'pisowifi problem', 'lost code', 'coin slot', 'nawala code', 'refund'],
+      answer: [
+        "<strong>Using RM Pisowifi?</strong> Message the RM Pisowifi page for a lost code, a coin that gave no code, or no internet after paying. Tell them which vendo, how much and what time.",
+        "<strong>Is it your own internet at home or in your shop?</strong> Rey can look at that as a network job."
+      ],
+      links: [
+        { label: 'Message RM Pisowifi', href: 'https://m.me/RMInquire', external: true, primary: true },
+        { label: 'Help with my own network', href: '/quote/?service=mikrotik' }
+      ],
+      followups: ['mikrotik', 'guest-wifi', 'contact']
+    },
+    {
+      id: 'warranty',
+      label: 'Is there a warranty?',
+      service: 'other',
+      first: true,
+      keywords: ['warranty', 'garantiya', 'guarantee', 'after a month', 'breaks after', 'fails after', 'stops working after'],
+      answer: ["Yes. Rey's work has a <strong>3-month warranty</strong> that starts at handover. What it covers for your job is written in your quote."],
+      links: [{ label: 'Request a quote', href: '/quote/', primary: true }],
+      followups: ['payment', 'hardware', 'contact']
+    },
+    {
+      id: 'payment',
+      label: 'How does payment work?',
+      service: 'other',
+      first: true,
+      keywords: ['payment', 'downpayment', 'ng down', 'down', 'deposit', 'gcash', 'maya', 'bank transfer', 'installment', 'installments', 'hulugan', 'upfront', 'pay everything', 'how do i pay', 'pay you'],
+      answer: ["A <strong>downpayment</strong> confirms your job, and you pay the balance at handover. The amounts and ways to pay are in your quote, before any work starts."],
+      links: [{ label: 'Request a quote', href: '/quote/', primary: true }],
+      followups: ['pricing', 'warranty', 'site-visit']
+    },
+    {
+      id: 'site-visit',
+      label: 'Do you visit the site?',
+      service: 'other',
+      first: true,
+      keywords: ['site visit', 'site inspection', 'inspection', 'ocular', 'come look', 'come to my', 'can you come', 'pagpunta', 'punta dito', 'moadto', 'charge for a visit', 'schedule'],
+      answer: ["Yes, when the job needs it, around GenSan and nearby Region XII. Rey agrees on the <strong>schedule and any visit cost with you first</strong>. Clear photos sometimes make a visit unnecessary."],
+      links: [
+        { label: 'Request a quote', href: '/quote/', primary: true },
+        { label: 'Send photos on Messenger', href: 'https://m.me/RMDigitalGSC', external: true }
+      ],
+      followups: ['location', 'payment', 'hours']
+    },
+    {
+      id: 'hours',
+      label: 'When do you reply?',
+      service: 'other',
+      first: true,
+      keywords: ['hours', 'working hours', 'are you open', 'open on', 'open today', 'open tonight', 'what time', 'anong oras', 'unsa oras', 'bukas', 'available', 'reply', 'nagrereply', 'response time', 'kailan po kayo', 'sunday', 'sundays'],
+      answer: ["Rey replies between <strong>9 AM and 6 PM, Philippine time</strong>. You can send your request any time and he will see it when he is back."],
+      links: [
+        { label: 'Send a request', href: '/quote/', primary: true },
+        { label: 'Messenger', href: 'https://m.me/RMDigitalGSC', external: true }
+      ],
+      followups: ['site-visit', 'pricing', 'contact']
+    },
     {
       id: 'demos',
       label: 'Can I try a demo?',
       service: 'other',
-      keywords: ['demo', 'demos', 'try', 'simulation', 'simulations', 'simulator', 'preview', 'show me', 'what does it look like'],
+      keywords: ['demo', 'demos', 'simulation', 'simulator', 'preview', 'sample', 'see an example', 'example first', 'what does it look like', 'show me', '~try', 'makita', '~dashboard'],
       answer: [
         "Yes, right in your browser and with sample data: a <strong>solar dashboard</strong>, <strong>backup internet</strong> that takes over when the fiber goes down, and <strong>guest Wi-Fi vouchers</strong>."
       ],
@@ -53,10 +119,10 @@ window.RM_CHAT_KB = {
       id: 'services',
       label: 'What services do you offer?',
       service: 'other',
-      keywords: ['service', 'services', 'offer', 'what do you do', 'capabilities', 'ano', 'gagawa', 'what can you do', 'projects'],
+      keywords: ['service', 'services', 'serbisyo', 'what do you do', 'what can you do', 'what can you build', 'what do you offer', 'capabilities', 'ginagawa niyo', 'mga ginagawa', 'ginabuhat', 'ginahimo', '~offer', '~projects'],
       answer: [
-        "Rey runs two hands-on workshops out of General Santos City, and everything is tested on his own live 24/7 bench hardware:",
-        "<ul><li><strong>Solar Automation:</strong> Inverter and LiFePO4 dashboards, auto cooling fans, battery-aware shutdowns, and direct-DC UPS racks.</li><li><strong>MikroTik &amp; Networking:</strong> Multi-WAN failover, anti-bufferbloat tuning (CAKE/FQ-CoDel), JuanFi or voucher hotspots, and WireGuard VPNs.</li><li><strong>Offline-First IoT:</strong> Local Tuya LAN relays, ESP32/Orange Pi controllers, gate locks, irrigation valves, and emergency sirens.</li><li><strong>RM 3D Printing:</strong> Functional PETG, PLA, and TPU parts, custom enclosures, modular racks, and short-run batch prints.</li></ul>"
+        "Rey is a licensed Electronics Engineer in General Santos City. He builds and tests everything on his own equipment first:",
+        "<ul><li><strong>Solar:</strong> one screen for your inverter and battery, fans that start when it runs hot, and backup power for your router.</li><li><strong>Internet and Wi-Fi:</strong> backup internet that takes over by itself, smoother calls and games, and guest vouchers.</li><li><strong>Smart devices:</strong> lights, gates, pumps and alarms that keep working without internet.</li><li><strong>3D printing:</strong> replacement parts, cases, brackets and tags.</li></ul>"
       ],
       links: [
         { label: 'Explore services', href: '/services/' },
@@ -68,7 +134,7 @@ window.RM_CHAT_KB = {
       id: 'pricing',
       label: 'Pricing & how quotes work',
       service: 'other',
-      keywords: ['price', 'pricing', 'cost', 'rate', 'rates', 'how much', 'magkano', 'presyo', 'quote', 'paquote', 'estimate', 'budget', 'minimum', 'moq', 'bayad', 'fee', 'pabili'],
+      keywords: ['price', 'pricing', 'cost', 'rate', 'how much', 'magkano', 'presyo', 'quote', 'paquote', 'estimate', 'budget', 'minimum', 'moq', 'pila', 'tagpila', 'mag order', 'how to order'],
       answer: [
         "Everything is <strong>quote-only</strong> since no two setups or 3D parts are the same, and there's <strong>no minimum order</strong> for 3D prints. Even a single bracket or prototype is welcome.",
         "Estimates are free. Just tell Rey what you're trying to fix or build, whether you're in Region XII or remote, and drop any model numbers or STL/STEP links if it's a print."
@@ -83,7 +149,7 @@ window.RM_CHAT_KB = {
       id: 'location',
       label: 'Location, on-site & remote',
       service: 'other',
-      keywords: ['location', 'where', 'gensan', 'general santos', 'polomolok', 'koronadal', 'alabel', 'region 12', 'region xii', 'soccsksargen', 'mindanao', 'davao', 'manila', 'remote', 'online', 'onsite', 'on-site', 'visit', 'saan', 'taga', 'address'],
+      keywords: ['location', 'located', 'where are you', 'where', 'gensan', 'general santos', 'polomolok', 'koronadal', 'alabel', 'region 12', 'region xii', 'soccsksargen', 'mindanao', 'davao', 'manila', 'cebu', 'remote', 'remotely', 'onsite', 'saan', 'nasaan', 'taga saan', 'taga', 'asa', 'asa mo', 'dapit', 'address', '~visit'],
       answer: [
         "Rey is based in <strong>General Santos City, South Cotabato</strong>.",
         "<ul><li><strong>On-site work:</strong> GenSan, Polomolok, Koronadal, Alabel, and nearby Region XII areas for homes, boarding houses, cafes, and solar setups.</li><li><strong>Remote work (PH &amp; worldwide):</strong> MikroTik RouterOS scripting, multi-WAN failover, WireGuard VPNs, and self-hosted Docker/Flask dashboards.</li><li><strong>3D printing:</strong> Maxim or Lalamove delivery and mall meetups in GenSan, plus J&amp;T Express or LBC nationwide.</li></ul>"
@@ -97,10 +163,10 @@ window.RM_CHAT_KB = {
       id: 'solar',
       label: 'Solar monitoring & cooling',
       service: 'solar',
-      keywords: ['solar', 'inverter', 'goodwe', 'lifepo4', 'battery', 'bms', 'cooling', 'fan', 'fans', 'heat', 'temperature', 'ups', 'brownout', 'outage', 'power', 'direct dc', 'dc ups', 'blackout', 'init'],
+      keywords: ['solar', 'inverter', 'goodwe', 'lifepo4', 'battery', 'bms', 'cooling', 'overheating', 'umiinit', 'init kaayo', 'sobrang init', 'too hot', 'temperature', 'ups', 'brownout', 'blackout', 'outage', 'direct dc', '~fan', '~power', '~init', '~hot'],
       answer: [
-        "If your inverter runs hot in GenSan weather or you want clean telemetry without cloud lock-in, here's what Rey builds:",
-        "<ul><li><strong>Auto Inverter Cooling:</strong> Polls inverter temps (like GoodWe) on an Orange Pi and turns fans on at 55°C, cutting peak core temps by about 15°C on his own bench.</li><li><strong>Battery-Aware Rules:</strong> Safe NAS or server shutdowns when battery voltage or SOC drops, plus brownout and fault alerts to the app you choose (Telegram, Pushover and others) or a speaker.</li><li><strong>Direct-DC LiFePO4 UPS:</strong> 24V bus with ideal diodes (&lt;1ms transfer, 10+ hrs rack runtime) so routers stay online through brownouts.</li></ul>"
+        "Rey connects your inverter and battery to one screen on your phone, then lets the system act by itself:",
+        "<ul><li><strong>Cooling:</strong> fans start when the inverter gets hot. On Rey's own system the hottest reading dropped by about 15°C.</li><li><strong>Warnings:</strong> alerts for low battery, brownouts and inverter faults.</li><li><strong>Backup:</strong> your router and network stay on through a brownout.</li></ul>"
       ],
       links: [
         { label: 'Solar automation details', href: '/services/solar-automation/' },
@@ -112,7 +178,7 @@ window.RM_CHAT_KB = {
       id: 'inverter-compatibility',
       label: 'Will it work with my inverter?',
       service: 'solar',
-      keywords: ['compatible', 'compatibility', 'inverter', 'with my inverter', 'inverter brand', 'inverter model', 'brand', 'model', 'supported', 'other inverter', 'deye', 'growatt', 'solis', 'sungrow', 'huawei', 'srne', 'sofar', 'luxpower', 'site inspection', 'inspection', 'scan', 'scanner'],
+      keywords: ['compatible', 'compatibility', 'my inverter', 'inverter brand', 'inverter model', 'ano pong inverter', 'anong inverter', 'supported', 'deye', 'growatt', 'solis', 'sungrow', 'huawei', 'srne', 'sofar', 'luxpower', 'victron', '~work with', '~brand', '~inverter'],
       answer: [
         "So far the solar dashboard is tested on one inverter: Rey's own <strong>GoodWe GW8000-ES-C10</strong>. Other brands and models may give different readings, so some features may not be available.",
         "Send the <strong>brand and model</strong> (a photo of the label is enough). Rey researches it and prepares a scanner, then does a site inspection to see which data your inverter really gives before quoting."
@@ -127,7 +193,7 @@ window.RM_CHAT_KB = {
       id: 'panel-cleaning',
       label: 'Do my panels need cleaning?',
       service: 'solar',
-      keywords: ['clean', 'cleaning', 'dirty', 'dust', 'dusty', 'dirt', 'wash', 'panel', 'panels', 'panel health', 'solar panel', 'solar panels', 'low output', 'string', 'mppt'],
+      keywords: ['clean', 'cleaning', 'dirty', 'dust', 'dusty', 'dirt', 'wash', 'hugaw', 'limpyo', 'linisin', 'maglinis', 'madumi', 'low output', 'solar output', 'lower than last year', 'panel health', 'my panels', 'mppt', '~panel', '~solar'],
       answer: [
         "Dirt lowers output slowly, so it is easy to miss. Rey's dashboard compares clear-sky output with what your panels made when they were clean, and suggests cleaning at 10% below that.",
         "It ignores cloudy days, points to the wiring when only one string drops, and shows how much output came back after each cleaning. You can try it with sample data."
@@ -142,10 +208,10 @@ window.RM_CHAT_KB = {
       id: 'mikrotik',
       label: 'MikroTik, failover & Wi-Fi',
       service: 'mikrotik',
-      keywords: ['mikrotik', 'router', 'routeros', 'failover', 'multi-wan', 'multiwan', 'dual wan', 'pldt', 'converge', 'dito', 'starlink', 'isp', 'internet', 'lag', 'ping', 'bufferbloat', 'cake', 'fq-codel', 'juanfi', 'pisowifi', 'vpn', 'wireguard', 'tailscale', 'winbox', 'wifi', 'wi-fi'],
+      keywords: ['mikrotik', 'routeros', 'failover', 'multi wan', 'multiwan', 'dual wan', 'two internet', 'automatic switch', 'pldt', 'converge', 'dito', 'starlink', 'isp', 'internet', 'lag', 'lags', 'ping', 'slow', 'bagal', 'mabagal', 'hinay', 'bufferbloat', 'cake', 'fq codel', 'juanfi', 'pisowifi', 'pisowifi business', 'vpn', 'wireguard', 'tailscale', 'winbox', 'firewall', '~router', '~wifi', '~games', '~dula'],
       answer: [
-        "Rey sets up reliable MikroTik networks both on-site in Region XII and remotely anywhere:",
-        "<ul><li><strong>Zero-Idle Multi-WAN Failover:</strong> Switches to backup fiber or LTE in under 15 seconds, and can keep backup modems powered off over LAN relays until needed (0W standby).</li><li><strong>Bufferbloat &amp; QoS:</strong> CAKE / FQ-CoDel tuning so video calls and gaming stay smooth even when the line is busy.</li><li><strong>Hotspots &amp; Remote Access:</strong> Custom JuanFi or voucher portals for boarding houses and cafes, WireGuard/Tailscale VPNs, and simple web panels so you don't have to touch Winbox.</li></ul>"
+        "Rey sets up MikroTik routers on-site around GenSan, or remotely anywhere:",
+        "<ul><li><strong>Backup internet:</strong> a second line takes over in under 15 seconds when the main one fails.</li><li><strong>Less lag:</strong> calls and games stay smooth while others download.</li><li><strong>Guest Wi-Fi:</strong> vouchers, JuanFi coin vendo and a login page with your name.</li><li><strong>Remote access:</strong> safe VPN access, and simple buttons for reboots and switching lines.</li></ul>"
       ],
       links: [
         { label: 'Try the backup internet demo', href: '/demos/#internet' },
@@ -158,7 +224,7 @@ window.RM_CHAT_KB = {
       id: 'guest-wifi',
       label: 'Guest Wi-Fi & vouchers',
       service: 'mikrotik',
-      keywords: ['hotspot', 'voucher', 'vouchers', 'guest', 'guests', 'guest wifi', 'boarding house', 'boarding', 'hotel', 'inn', 'resort', 'dorm', 'apartment', 'tenant', 'tenants', 'cafe', 'captive portal', 'login page', 'share wifi', 'wifi password'],
+      keywords: ['hotspot', 'voucher', 'vouchers', 'guest', 'guests', 'guest wifi', 'boarding house', 'hotel', 'inn', 'resort', 'dorm', 'apartment', 'tenant', 'tenants', 'cafe', 'captive portal', 'login page', 'share wifi', 'asking for the password', 'wifi na may code', 'hogging', '~wifi', '~password'],
       answer: [
         "For boarding houses, hotels, inns and cafes, Rey sets up a MikroTik router with <strong>vouchers</strong>: each guest gets a code that ends on its own, so you never share or change a password.",
         "Every guest gets a <strong>fair speed</strong>, so one big download cannot slow down the rest. JuanFi coin vendo also works. You can make a sample voucher in the demo."
@@ -173,10 +239,10 @@ window.RM_CHAT_KB = {
       id: 'iot',
       label: 'Offline IoT, relays & alerts',
       service: 'iot',
-      keywords: ['iot', 'smart', 'tuya', 'local', 'offline', 'relay', 'relays', 'esp32', 'esp8266', 'orange pi', 'orangepi', 'gpio', 'cctv', 'rtsp', 'gate', 'lock', 'solenoid', 'irrigation', 'valve', 'siren', 'earthquake', 'alarm', 'alert', 'dashboard', 'home automation'],
+      keywords: ['iot', 'smart home', 'smart switch', 'smart switches', 'tuya', 'relay', 'relays', 'esp32', 'esp8266', 'orange pi', 'gpio', 'gate', 'door lock', 'solenoid', 'irrigation', 'watering', 'valve', 'siren', 'earthquake', 'lindol', 'linog', 'smoke alarm', 'fire alarm', 'alarm', 'home automation', 'work without internet', 'motion', '~smart', '~offline', '~lock', '~farm', '~light'],
       answer: [
-        "Most smart gadgets stop working the second your internet drops. Rey builds <strong>offline-first</strong> controls that stay on your local LAN:",
-        "<ul><li><strong>Local Relays &amp; Microcontrollers:</strong> Tuya Local LAN (Port 6668), ESP32/ESP8266, and Orange Pi Zero 3 with optocoupled GPIO relays.</li><li><strong>Practical Facility Controls:</strong> CCTV-linked dashboard switches, 12V/24V DC solenoid gate locks, automated irrigation valves, and &lt;2s earthquake siren plus voice alerts.</li><li><strong>Custom Enclosures:</strong> Any board or relay can be fitted into a custom PETG case or 3D-printed rack tray.</li></ul>"
+        "Many smart gadgets stop working when the internet drops. Rey's setups run on your own network, so they keep going:",
+        "<ul><li><strong>Switches:</strong> lights, fans, pumps and gates from one screen.</li><li><strong>Safety:</strong> loud sirens for earthquake alerts, and spoken warnings for smoke alarms.</li><li><strong>Farms and gardens:</strong> watering by soil moisture, with a safety timer.</li><li><strong>Cases:</strong> each controller can get its own 3D-printed box.</li></ul>"
       ],
       links: [
         { label: 'IoT automation details', href: '/services/iot-automation/' },
@@ -188,7 +254,7 @@ window.RM_CHAT_KB = {
       id: 'print-materials',
       label: '3D print materials (PETG/PLA/TPU)',
       service: '3d-printing',
-      keywords: ['3d', 'print', 'printing', 'pa-print', 'paprint', 'filament', 'material', 'materials', 'petg', 'pla', 'tpu', 'abs', 'heat', 'outdoor', 'car', 'strong', 'flexible', 'multicolor', 'multi-color', 'color', 'enclosure', 'rack', 'case', 'bracket', 'gear', 'pickleball', 'paddle', 'tag', 'tags', 'drone', 'keychain', 'batch'],
+      keywords: ['3d print', '3d printing', '3d', 'print', 'prints', 'printing', 'filament', 'material', 'materials', 'petg', 'pla', 'tpu', 'abs', 'outdoors', 'flexible', 'multicolor', 'enclosure', 'bracket', 'gear', 'pickleball', 'bag tag', 'keychain', 'keychains', 'nameplate', '~case', '~rack', '~strong', '~color'],
       answer: [
         "RM 3D runs Klipper-tuned CoreXY and multi-color printers with actively dried filament. Here's how to pick a material:",
         "<ul><li><strong>PETG (Workshop Favorite):</strong> Tough, UV-stable, handles up to ~75°C. Great for GenSan heat, electronics enclosures, rack trays, and outdoor or car parts.</li><li><strong>PLA:</strong> Crisp 0.12mm detail for display models, prototypes, and multi-color paddle or bag tags with no glue needed.</li><li><strong>TPU (95A):</strong> Flexible rubber-like filament for bumpers, vibration-damping feet, gaskets, and drone mounts.</li></ul>"
@@ -203,7 +269,7 @@ window.RM_CHAT_KB = {
       id: 'print-files',
       label: 'File formats & custom CAD',
       service: '3d-printing',
-      keywords: ['file', 'files', 'stl', 'step', '3mf', 'obj', 'cad', 'design', 'model', 'modeling', 'custom cad', 'custom design', 'makerworld', 'printables', 'thingiverse', 'link', 'no file', 'broken part', 'replacement', 'measure'],
+      keywords: ['file', 'files', '3d file', 'stl', 'step', '3mf', 'obj', 'cad', 'custom design', 'makerworld', 'printables', 'thingiverse', 'no file', 'broken part', 'broken', 'replacement', 'kapalit', 'piyesa', 'sira', 'naguba', 'magpagawa', 'magpabuhat', 'measure', 'photo of', 'picture lang', '~design', '~print'],
       answer: [
         "Already have a model? Send <strong>.STL, .STEP, .3MF, or .OBJ</strong>, or just paste a link from <strong>MakerWorld, Printables, or Thingiverse</strong>.",
         "No 3D file yet? That's totally fine. Rey does custom CAD for replacement parts, electronics cases (Orange Pi, ESP32, relays), rack mounts, and custom multi-color tags. Just share photos and rough measurements."
@@ -218,7 +284,7 @@ window.RM_CHAT_KB = {
       id: 'print-delivery',
       label: '3D print delivery & turnaround',
       service: '3d-printing',
-      keywords: ['delivery', 'deliver', 'shipping', 'ship', 'courier', 'maxim', 'lalamove', 'meetup', 'meet up', 'pickup', 'pick up', 'mall', 'j&t', 'jnt', 'lbc', 'turnaround', 'lead time', 'how long', 'days', 'gaano katagal', 'rush', 'batch'],
+      keywords: ['delivery', 'deliver', 'madeliver', 'shipping', 'ship', 'do you ship', 'courier', 'maxim', 'lalamove', 'meetup', 'meet up', 'pickup', 'pick up', 'pick it up', 'j&t', 'jnt', 'lbc', 'turnaround', 'lead time', 'how long', 'gaano katagal', 'pila ka adlaw', 'matatapos', 'mahuman', 'rush', 'magpadala', 'shop i can visit', '~print', '~days'],
       answer: [
         "RM 3D is a home-based technical workshop in GenSan (no walk-in retail counter), with easy handoff options:",
         "<ul><li><strong>In GenSan:</strong> Maxim or Lalamove delivery, or scheduled mall/landmark meetups.</li><li><strong>Nationwide PH:</strong> Packed and shipped via J&amp;T Express or LBC.</li><li><strong>Turnaround:</strong> Depends on print time, drying/prep, and quantity (from 1 prototype to 10-100+ short-run batches). Rey always gives a realistic ETA with your quote.</li></ul>"
@@ -232,10 +298,10 @@ window.RM_CHAT_KB = {
       id: 'hardware',
       label: 'Existing hardware & support',
       service: 'other',
-      keywords: ['hardware', 'existing', 'buy', 'parts', 'supply', 'provide', 'warranty', 'support', 'maintenance', 'after', 'documentation', 'handover', 'lock-in', 'own'],
+      keywords: ['existing router', 'existing', 'my own router', 'luma kong', 'buy the parts', 'already have', 'do i need to buy', 'maintenance', 'documentation', 'handover', '~hardware', '~parts', '~buy', '~router'],
       answer: [
-        "Rey can work with <strong>hardware you already own</strong> (your current MikroTik, solar inverter, CCTV, or Tuya gear) or recommend exact parts to buy so you don't overspend.",
-        "After handoff, you get clean local web dashboards instead of raw terminal commands, plus remote support whenever you need tweaks or upgrades later."
+        "Rey can work with <strong>hardware you already own</strong> (your MikroTik, inverter, CCTV or Tuya gear) or recommend the exact parts to buy, so you don't overspend.",
+        "After handover you get a simple web page to control things, a 3-month warranty, and remote help when you need changes later."
       ],
       links: [
         { label: 'See real build logs', href: '/builds/' },
@@ -247,7 +313,7 @@ window.RM_CHAT_KB = {
       id: 'about',
       label: 'Who is Rey? (Credentials & proof)',
       service: 'other',
-      keywords: ['who', 'rey', 'donesa', 'about', 'engineer', 'ece', 'licensed', 'credential', 'experience', 'portfolio', 'proof', 'github', 'trust', 'legit', 'real', 'builds'],
+      keywords: ['who are you', 'who is rey', 'rey', 'donesa', 'engineer', 'licensed', 'license', 'credential', 'experience', 'portfolio', 'proof', 'github', 'trust', 'legit', 'scam', 'tinuod', '~real'],
       answer: [
         "<strong>Rey</strong> is a <strong>Licensed Electronics Engineer (ECE)</strong> based in General Santos City.",
         "Instead of stock mockups, every system on this site (the 5U 3D-printed network rack, the solar inverter cooling loop, and the DC UPS) runs 24/7 on his own live bench hardware, with build logs and open-source repos you can check out yourself."
@@ -263,7 +329,7 @@ window.RM_CHAT_KB = {
       id: 'contact',
       label: 'How to contact Rey directly',
       service: 'other',
-      keywords: ['contact', 'reach', 'talk', 'human', 'person', 'call', 'sms', 'email', 'messenger', 'facebook', 'fb', 'chat', 'message', 'inquire', 'inquiry'],
+      keywords: ['contact', 'contact number', 'phone number', 'number ninyo', 'number niyo', 'may number', 'talk to', 'makausap', 'makastorya', 'real person', 'human', 'call', 'sms', 'email', 'email address', 'messenger', 'facebook', 'fb', 'inquire', 'inquiry', '~number', '~message', '~chat'],
       answer: [
         "Want to talk directly with Rey? Pick whichever channel is easiest for you:",
         "<ul><li><strong>Quote Form (best for projects):</strong> Choose SMS/Call, Email, or Messenger reply right on the form.</li><li><strong>Facebook Messenger:</strong> Fastest for 3D print files, photos, and quick GenSan questions.</li><li><strong>Email:</strong> Listed at the bottom of the Quote page for detailed specs or remote jobs.</li></ul>"

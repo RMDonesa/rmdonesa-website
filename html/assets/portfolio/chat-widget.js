@@ -1,7 +1,8 @@
 /* Lightweight humanized FAQ chat widget for rmdonesa.com */
 (() => {
   const KB = window.RM_CHAT_KB;
-  if (!KB || document.getElementById('rmChatLauncher')) return;
+  const MATCH = window.RM_CHAT_MATCH;
+  if (!KB || !MATCH || document.getElementById('rmChatLauncher')) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const topicMap = new Map(KB.topics.map((t) => [t.id, t]));
@@ -23,27 +24,18 @@
     return 'other';
   }
 
-  function matchTopic(query) {
-    const clean = query.toLowerCase().replace(/[^a-z0-9&\-\s]/g, ' ').replace(/\s+/g, ' ').trim();
-    if (!clean) return null;
-    if (/^(hi|hello|hey|yo|good morning|good afternoon|good evening|kumusta|musta|boss|sir)\b/.test(clean) && clean.split(' ').length <= 3) return { greetingReply: true };
-    if (/^(thanks|thank you|salamat|ty|thx)\b/.test(clean) && clean.split(' ').length <= 4) return { thanksReply: true };
+  // The conversation follows the visitor from page to page, in this tab only.
+  const LOG_KEY = 'rmChatLog';
+  let log = [];
+  try { log = JSON.parse(sessionStorage.getItem(LOG_KEY)) || []; } catch { /* storage blocked */ }
+  function remember(kind, value) {
+    log = [...log, [kind, value]].slice(-20);
+    try { sessionStorage.setItem(LOG_KEY, JSON.stringify(log)); } catch { /* storage blocked */ }
+  }
 
-    const words = clean.split(' ').filter((w) => w.length > 1);
-    const hasPricingIntent = /\b(magkano|how much|price|pricing|cost|rate|rates|presyo|paquote|quote|estimate|budget|bayad|minimum|moq)\b/.test(clean);
-    let best = null, bestScore = 0;
-    for (const topic of KB.topics) {
-      let score = 0;
-      if (topic.id === 'pricing' && hasPricingIntent) score += 8;
-      for (const kw of topic.keywords) {
-        if (clean === kw) score += 10;
-        else if (kw.includes(' ') && clean.includes(kw)) score += 7;
-        else if (words.includes(kw)) score += 5;
-        else if (!kw.includes(' ') && kw.length >= 4 && words.some((w) => w.length >= 4 && (w.startsWith(kw) || kw.startsWith(w)))) score += 2.5;
-      }
-      if (score > bestScore) { bestScore = score; best = topic; }
-    }
-    return bestScore >= 2.5 ? best : null;
+  function awayNow() {
+    const hour = (new Date().getUTCHours() + 8) % 24; // Philippine time
+    return hour < 9 || hour >= 18;
   }
 
   const launcher = document.createElement('button');
@@ -52,7 +44,6 @@
   launcher.className = 'rm-chat-launcher';
   launcher.setAttribute('aria-expanded', 'false');
   launcher.setAttribute('aria-controls', 'rmChatPanel');
-  launcher.setAttribute('aria-label', "Open Rey's quick-answer desk");
   launcher.innerHTML =
     '<span class="rm-chat-dot" aria-hidden="true"></span>' +
     '<svg class="rm-chat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
@@ -65,7 +56,7 @@
   panel.setAttribute('aria-label', "Rey's Workshop Desk");
   panel.hidden = true;
   panel.innerHTML =
-    '<header class="rm-chat-head">' +
+    '<div class="rm-chat-head">' +
       '<div class="rm-chat-id"><div class="rm-chat-avatar" aria-hidden="true">RM</div>' +
         '<div><div class="rm-chat-title">Rey\'s Workshop Desk</div>' +
         '<div class="rm-chat-sub"><span class="rm-chat-dot" aria-hidden="true"></span><span>Quick answers, GenSan</span></div></div></div>' +
@@ -74,10 +65,10 @@
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>' +
         '<button type="button" class="rm-chat-icon-btn" id="rmChatClose" title="Close" aria-label="Close chat">' +
           '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>' +
-      '</div></header>' +
+      '</div></div>' +
     '<div class="rm-chat-body" id="rmChatBody" aria-live="polite"></div>' +
     '<form class="rm-chat-form" id="rmChatForm" autocomplete="off">' +
-      '<input class="rm-chat-input" id="rmChatInput" type="text" placeholder="Ask about solar, MikroTik, 3D prints..." aria-label="Type your question">' +
+      '<input class="rm-chat-input" id="rmChatInput" type="text" maxlength="500" placeholder="Ask about solar, MikroTik, 3D prints..." aria-label="Type your question">' +
       '<button class="rm-chat-send" type="submit">Send</button></form>';
 
   document.body.append(launcher, panel);
@@ -85,9 +76,12 @@
   const bodyEl = panel.querySelector('#rmChatBody');
   const formEl = panel.querySelector('#rmChatForm');
   const inputEl = panel.querySelector('#rmChatInput');
-  let initialized = false, typingTimer = null;
+  let initialized = false, pending = null;
 
-  const scrollBottom = () => { bodyEl.scrollTop = bodyEl.scrollHeight; };
+  // Show the start of an answer (and the question above it), not its last line.
+  function showFrom(el) {
+    bodyEl.scrollTop += el.getBoundingClientRect().top - bodyEl.getBoundingClientRect().top - 12;
+  }
 
   function appendUserMsg(text) {
     const wrap = document.createElement('div');
@@ -97,7 +91,7 @@
     bubble.textContent = text;
     wrap.appendChild(bubble);
     bodyEl.appendChild(wrap);
-    scrollBottom();
+    showFrom(wrap);
   }
 
   function appendBotMsg(paragraphs, links, chipIds) {
@@ -120,6 +114,10 @@
         a.textContent = item.label;
         a.className = item.primary ? 'rm-cta-link' : 'rm-cta-link rm-cta-link--ghost';
         if (item.external) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        a.addEventListener('click', () => {
+          if (item.details) { try { sessionStorage.setItem('rmQuoteDetails', item.details); } catch { /* storage blocked */ } }
+          if (!item.external && a.pathname === window.location.pathname) closePanel(false);
+        });
         linkRow.appendChild(a);
       }
       wrap.appendChild(linkRow);
@@ -140,96 +138,116 @@
       }
       wrap.appendChild(row);
     }
+    const asked = bodyEl.querySelector('.rm-msg--user:last-child');
     bodyEl.appendChild(wrap);
-    scrollBottom();
+    showFrom(asked || wrap);
+  }
+
+  // Finish the answer still being "typed" before anything new happens.
+  function flushPending() {
+    if (!pending) return;
+    const { timer, typing, renderFn } = pending;
+    clearTimeout(timer);
+    typing.remove();
+    pending = null;
+    renderFn();
   }
 
   function respondWithPace(renderFn) {
-    if (typingTimer) clearTimeout(typingTimer);
     if (reducedMotion) { renderFn(); return; }
     const typing = document.createElement('div');
     typing.className = 'rm-msg rm-msg--bot';
     typing.innerHTML = '<div class="rm-bubble rm-typing" aria-label="Typing"><span></span><span></span><span></span></div>';
     bodyEl.appendChild(typing);
-    scrollBottom();
-    typingTimer = setTimeout(() => { typing.remove(); renderFn(); }, 260);
+    pending = { typing, renderFn, timer: setTimeout(flushPending, 260) };
   }
 
   function greet() {
-    bodyEl.innerHTML = '';
     const g = KB.greetings[detectPageContext()] || KB.greetings.default;
     appendBotMsg(g.text, null, g.chips);
-    initialized = true;
   }
 
-  function handleTopicClick(topic) {
-    appendUserMsg(topic.label);
-    respondWithPace(() => appendBotMsg(topic.answer, topic.links, topic.followups));
+  function reset() {
+    if (pending) { clearTimeout(pending.timer); pending = null; }
+    log = [];
+    try { sessionStorage.removeItem(LOG_KEY); } catch { /* storage blocked */ }
+    bodyEl.innerHTML = '';
+    greet();
   }
 
+  function answerTopic(topic) { appendBotMsg(topic.answer, topic.links, topic.followups); }
+
+  function answerText(query) {
+    const hit = MATCH.match(query, KB);
+    if (hit && hit.topic) { answerTopic(hit.topic); return; }
+    if (hit && hit.greeting) {
+      const g = KB.greetings[detectPageContext()] || KB.greetings.default;
+      appendBotMsg(['Hey! Good to have you here. What are you looking to build or print?'], null, g.chips);
+      return;
+    }
+    const quoteHref = '/quote/?service=' + defaultServiceForPage();
+    if (hit && hit.thanks) {
+      appendBotMsg(["You're welcome! When you're ready, send the quote form or message Rey directly."], [
+        { label: 'Request a quote', href: quoteHref, primary: true },
+        { label: 'Messenger', href: KB.messengerBase, external: true }
+      ], ['services', 'contact']);
+      return;
+    }
+    appendBotMsg([
+      "I don't have a sure answer for that, and I'd rather not guess.",
+      awayNow()
+        ? 'Send it to Rey and he will reply when he is back, between <strong>9 AM and 6 PM</strong> Philippine time:'
+        : 'Send it straight to Rey, or tap a topic below:'
+    ], [
+      { label: 'Send to Rey', href: quoteHref, primary: true, details: query },
+      { label: 'Ask on Messenger', href: KB.messengerBase + '?text=' + encodeURIComponent('Hi Rey! Quick question from rmdonesa.com: ' + query), external: true }
+    ], ['services', 'pricing', 'wifi-help', 'contact']);
+  }
+
+  function ask(kind, value, shown, renderFn) {
+    flushPending();
+    remember(kind, value);
+    appendUserMsg(shown);
+    respondWithPace(renderFn);
+  }
+  function handleTopicClick(topic) { ask('topic', topic.id, topic.label, () => answerTopic(topic)); }
   function handleFreeText(raw) {
     const query = raw.trim();
-    if (!query) return;
-    appendUserMsg(query);
-    const hit = matchTopic(query);
-    respondWithPace(() => {
-      if (hit && hit.greetingReply) {
-        const g = KB.greetings[detectPageContext()] || KB.greetings.default;
-        appendBotMsg(["Hey! Good to have you here. What are you looking to build or print?"], null, g.chips);
-        return;
-      }
-      if (hit && hit.thanksReply) {
-        appendBotMsg(
-          ["You're welcome! Whenever you're ready to share your setup or 3D file, just hit the quote form or message Rey directly."],
-          [
-            { label: 'Request a quote', href: '/quote/?service=' + defaultServiceForPage(), primary: true },
-            { label: 'Messenger', href: KB.messengerBase, external: true }
-          ],
-          ['services', 'contact']
-        );
-        return;
-      }
-      if (hit) { appendBotMsg(hit.answer, hit.links, hit.followups); return; }
+    if (query) ask('text', query, query, () => answerText(query));
+  }
 
-      const service = defaultServiceForPage();
-      const quoteHref = '/quote/?service=' + encodeURIComponent(service) + '&details=' + encodeURIComponent(query);
-      const msgHref = KB.messengerBase + '?text=' + encodeURIComponent('Hi Rey! Quick question from rmdonesa.com: ' + query);
-      appendBotMsg(
-        [
-          "Good question! That's a bit specific for my quick-answer sheet, and I'd rather not guess on specs or pricing.",
-          "Send that exact question straight to Rey (it will pre-fill on the quote form), or tap a topic below:"
-        ],
-        [
-          { label: 'Send to Rey', href: quoteHref, primary: true },
-          { label: 'Ask on Messenger', href: msgHref, external: true }
-        ],
-        ['services', 'pricing', 'location', 'contact']
-      );
-    });
+  function restore() {
+    greet();
+    for (const [kind, value] of log) {
+      const topic = kind === 'topic' ? topicMap.get(value) : null;
+      if (kind === 'topic' && !topic) continue;
+      appendUserMsg(topic ? topic.label : String(value));
+      if (topic) answerTopic(topic); else answerText(String(value));
+    }
   }
 
   function openPanel() {
-    if (!initialized) greet();
     panel.hidden = false;
+    if (!initialized) { restore(); initialized = true; }
     requestAnimationFrame(() => panel.classList.add('is-open'));
     launcher.setAttribute('aria-expanded', 'true');
     setTimeout(() => inputEl.focus(), 60);
   }
 
-  function closePanel() {
+  function closePanel(refocus = true) {
     panel.classList.remove('is-open');
     launcher.setAttribute('aria-expanded', 'false');
     setTimeout(() => { if (!panel.classList.contains('is-open')) panel.hidden = true; }, reducedMotion ? 0 : 220);
-    launcher.focus();
+    if (refocus) launcher.focus();
   }
 
   launcher.addEventListener('click', openPanel);
-  panel.querySelector('#rmChatClose').addEventListener('click', closePanel);
-  panel.querySelector('#rmChatReset').addEventListener('click', () => { greet(); inputEl.focus(); });
+  panel.querySelector('#rmChatClose').addEventListener('click', () => closePanel());
+  panel.querySelector('#rmChatReset').addEventListener('click', () => { reset(); inputEl.focus(); });
   formEl.addEventListener('submit', (e) => { e.preventDefault(); const v = inputEl.value; inputEl.value = ''; handleFreeText(v); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('is-open')) closePanel(); });
   document.addEventListener('click', (e) => {
     if (!panel.classList.contains('is-open')) return;
-    if (!panel.contains(e.target) && !launcher.contains(e.target)) closePanel();
+    if (!panel.contains(e.target) && !launcher.contains(e.target) && e.target.isConnected) closePanel(false);
   });
 })();

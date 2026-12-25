@@ -35,7 +35,7 @@
     {"@type": "TechArticle", "@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#article", "headline": "Self-hosted solar dashboard with automatic inverter cooling", "description": "Build log: a self-hosted GenSan dashboard reads a GoodWe inverter and LiFePO4 battery and runs cooling fans over LAN. Peak core temp fell 15°C.", "datePublished": "2026-12-07", "dateModified": "2026-12-13", "inLanguage": "en-PH", "author": {"@id": "https://rmdonesa.com/#person"}, "publisher": {"@id": "https://rmdonesa.com/#studio"}, "mainEntityOfPage": {"@id": "https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/#webpage"}, "image": "https://rmdonesa.com/assets/portfolio/rack-5u.jpg", "about": ["Solar inverter monitoring", "Solar panel cleaning", "GoodWe", "Orange Pi", "Home automation"], "locationCreated": {"@type": "Place", "name": "General Santos City, Philippines"}}
   ]}
   </script>
-  <link rel="stylesheet" href="/assets/portfolio/studio.css">
+  <link rel="stylesheet" href="/assets/portfolio/studio.css?v=d7d41d65">
   <link rel="stylesheet" href="/assets/portfolio/motion.css">
   <link rel="stylesheet" href="/assets/portfolio/article.css">
   <link rel="stylesheet" href="/automation/viz.css">
@@ -43,16 +43,16 @@
   <link rel="stylesheet" href="/assets/portfolio/demo-motion.css?v=74032437">
   <link rel="stylesheet" href="/assets/portfolio/solar-demo.css?v=57b92350">
   <script src="/assets/portfolio/motion.js" defer></script>
-  <script src="/automation/js/thermal.js?v=b5b8570e" defer></script>
+  <script src="/automation/js/thermal.js?v=4225526e" defer></script>
   <script src="/assets/portfolio/demo-motion.js?v=90e6fe29" defer></script>
   <script src="/assets/portfolio/solar-demo-model.js?v=d0c2fa48" defer></script>
   <script src="/assets/portfolio/solar-demo-charts.js?v=f052982d" defer></script>
   <script src="/assets/portfolio/solar-demo-alerts.js?v=7378e334" defer></script>
   <script src="/assets/portfolio/solar-demo-flow.js?v=07e07237" defer></script>
   <script src="/assets/portfolio/solar-demo.js?v=25cac2a7" defer></script>
-  <script src="/assets/portfolio/solar-replay.js" defer></script>
+  <script src="/assets/portfolio/solar-replay.js?v=7327e599" defer></script>
   <script src="/assets/portfolio/solar-viewer.js" defer></script>
-  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=1475961e" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=1475961e"></noscript>
+  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=daa5b9d4" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=daa5b9d4"></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -100,16 +100,16 @@
     <li>From those readings it estimates time until the battery reaches a 21% safety reserve, and time to full charge.</li>
     <li>Chart.js draws 24-hour history curves on the dashboard.</li>
   </ul>
-  <h3>Automatic cooling with hysteresis</h3>
+  <h3>Automatic cooling</h3>
   <ul>
     <li>At 55°C or higher, the panel switches a Tuya smart plug over the LAN to start external cooling fans.</li>
-    <li>The fans hold for at least 10 minutes and stop only once the inverter is back at 50°C or lower.</li>
-    <li>The gap between 55°C and 50°C, plus the minimum run time, stops the fans from flicking on and off every few seconds around one threshold.</li>
+    <li>The fans run for 10 minutes, rest for 5, and the panel checks the temperature again. If the inverter is still at 55°C or higher, they start another round.</li>
+    <li>The fixed run and rest times stop the fans from flicking on and off every few seconds around one temperature.</li>
   </ul>
   <h3>Two-tier alerts</h3>
   <ul>
     <li><strong>Warning</strong> at 55°C for the inverter and 45°C for the battery management system (BMS).</li>
-    <li><strong>Critical</strong> at 65°C and 52°C: sirens plus a priority Pushover notification.</li>
+    <li><strong>Critical</strong> at 65°C and 52°C: a spoken warning plus a priority Pushover notification with a siren sound.</li>
     <li>The Orange Pi watches its own CPU temperature too, and runs a dedicated fan through relay 7.</li>
   </ul>
   <h3>Knowing when the panels need cleaning</h3>
@@ -147,7 +147,7 @@
     <div class="scene-3d-host" id="solar-3d-host">
       <div class="scene-3d-fallback">
         <strong>Solar Cooling Loop (PV → Inverter → Orange Pi → Exhaust Fan)</strong>
-        PV strings feed the GoodWe hybrid inverter; the Orange Pi Zero 3 polls core temperature over LAN and triggers external cooling fans at 55°C (off at 50°C).
+        PV strings feed the GoodWe hybrid inverter; the Orange Pi Zero 3 polls core temperature over LAN and triggers external cooling fans at 55°C, in 10-minute runs.
       </div>
     </div>
   </div>
@@ -194,7 +194,9 @@
   </div>
 </footer>
 
-  <script src="/assets/portfolio/chat-kb.js?v=78252df8" defer></script>
-  <script src="/assets/portfolio/chat-widget.js?v=01eaffc2" defer></script>
+  <script src="/assets/portfolio/chat-kb.js?v=31be671d" defer></script>
+  <script src="/assets/portfolio/chat-match.js?v=b3dd655a" defer></script>
+  <script src="/assets/portfolio/chat-widget.js?v=55b49496" defer></script>
+  <script src="/assets/portfolio/nav-menu.js?v=0c4f9085" defer></script>
 </body>
 </html>
