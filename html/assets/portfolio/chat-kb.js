@@ -70,7 +70,7 @@ window.RM_CHAT_KB = {
       service: 'other',
       first: true,
       keywords: ['payment', 'downpayment', 'ng down', 'down', 'deposit', 'gcash', 'maya', 'bank transfer', 'installment', 'installments', 'hulugan', 'upfront', 'pay everything', 'how do i pay', 'pay you'],
-      answer: ["A <strong>downpayment</strong> confirms your job, and you pay the balance at handover. The amounts and ways to pay are in your quote, before any work starts."],
+      answer: ["You pay <strong>50% to start and 50% at handover</strong>. The amounts and ways to pay are in your quote, before any work starts."],
       links: [{ label: 'Request a quote', href: '/quote/', primary: true }],
       followups: ['pricing', 'warranty', 'site-visit']
     },
@@ -79,8 +79,8 @@ window.RM_CHAT_KB = {
       label: 'Do you visit the site?',
       service: 'other',
       first: true,
-      keywords: ['site visit', 'site inspection', 'inspection', 'ocular', 'come look', 'come to my', 'can you come', 'pagpunta', 'punta dito', 'moadto', 'charge for a visit', 'schedule'],
-      answer: ["Yes, when the job needs it, around GenSan and nearby Region XII. Rey agrees on the <strong>schedule and any visit cost with you first</strong>. Clear photos sometimes make a visit unnecessary."],
+      keywords: ['site visit', 'site inspection', 'inspection', 'ocular', 'come look', 'come to my', 'can you come', 'pagpunta', 'punta dito', 'moadto', 'charge for a visit', 'visit fee', 'visit free', 'libre ang visit', 'schedule'],
+      answer: ["Rey prefers to <strong>start online</strong>: a chat or call with clear photos often covers it. If the job needs a visit, it is <strong>free</strong> around GenSan and nearby Region XII, depending on his schedule."],
       links: [
         { label: 'Request a quote', href: '/quote/', primary: true },
         { label: 'Send photos on Messenger', href: 'https://m.me/RMDigitalGSC', external: true }

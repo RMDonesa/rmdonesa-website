@@ -7,7 +7,7 @@ Read this first in every session, instead of scanning the code. For exact lines,
 - `lib/env.php` loads `.env` with `env('KEY')`. `lib/voucher_auth.php` handles the voucher login session (`voucher_require_login()`).
 - Shared portfolio styles & assets: `html/assets/portfolio/studio.css`, `motion.{css,js}`, `nav-menu.js` (phone menu), `chat-widget.{css,js}`, `chat-kb.js` (answers), `chat-match.js` (picks the answer; tests: `tests/chat-match.test.js`) (pages load these, `studio.css`, `solar-demo*`, `hotspot-demo*`, `demo-motion.*`, `demos.*`, `failover-sim.js` and `thermal.js` with a `?v=` content hash: run `scripts/stamp-assets.sh` after editing them), `rack-5u.jpg`, `rack-3d-parts.js`, `rack-3d.js`, `rack-viewer.js`. Local Three.js r160 lives at `html/automation/js/three/three.module.min.js`. Each portfolio page has its own `viz.css` and `js/`.
 - SEO & product context: `html/favicon.svg`, `html/sitemap.xml`, `html/robots.txt`, `html/llms.txt`, `PRODUCT.md`, `docs/3d-refs/5u-printed-rack.jpg`, plus `<title>`/meta/JSON-LD in each page.
-- Runtime data on the NAS only (gitignored, never read or overwrite): voucher JSON, `voucherprint/`, `html/api/router_data.json`, `html/api/devices.json`, logs, media.
+- Runtime data on the NAS only (gitignored, never read or overwrite): voucher JSON, `voucherprint/`, logs, media.
 
 ## Feature map
 ⚠ = controls MikroTik routers or customer access: ask before changing it.
@@ -29,7 +29,6 @@ Read this first in every session, instead of scanning the code. For exact lines,
 | RMP voucher tools ⚠ | `html/RMP/voucher/generator.html`, `selectvoucher.html`, `refundvoucher.html`, `template.html`, `ssend_script.html` | `html/RMP/voucher/*.php` (add-user, generate, delete, disconnect, send_script, save_json; all need the `lib/voucher_auth.php` login, lists served by `vouchers.php`) | inline | — |
 | Captive portal (lazy) ⚠ | `html/RMP/lazy/*.html` | — | `lazy/config.js` | — |
 | Wi-Fi purchase / codes | `html/RMP/gcash.html`, `html/RMP/code.php` | same files | inline | — |
-| Tuya device control | `html/api/index.html` | — | inline | — |
 | VPN and MikroTik helpers | `html/RMP/generator.html` (WireGuard), `ovpn_form.html`, `submit.php` | `submit.php` | inline | — |
 | Movies site | `movies/index.html`, `movies/main.html`, `movies/player/` | none | `movies/movie/js/tmdb-guard.js` (loads token, then app; error banner), `movies/movie/js/app_updated5.js` (live app; `app.js` is unused), `movie/css/style.css` | `movies/movie/js/tmdb-config.js` (gitignored, holds the TMDB key) |
 
