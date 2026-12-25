@@ -110,7 +110,8 @@ function chat_result(array $answer, array $facts, string $visitorText): array
         // A number counts only when it comes from a topic the reply names; the reply hours always do.
         $used = array_filter($facts, fn($f) => $f['id'] === 'hours' || in_array($f['id'], $topics, true));
         $reply = $answer['reply'];
-        if ($status === 'wifi_help') { // may repeat the amount the customer says they paid
+        if ($status === 'wifi_help') { // may repeat the amount the customer says they paid, or "piso" for the coin
+            $reply = preg_match('/\bpiso\b/iu', $visitorText) ? preg_replace('/\bpiso\b/iu', '', $reply) : $reply;
             foreach (chat_numbers($visitorText) as $n) {
                 $reply = preg_replace('/(?<![\d.,])₱?\s?' . preg_quote($n, '/') . '(?![\d.,]\d)(\s*(pesos?|piso|php))?/iu', ' ', $reply);
             }

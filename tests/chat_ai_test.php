@@ -43,6 +43,8 @@ check('a number from another topic does not count', $r['status'] === 'unsure');
 $r = chat_result(['status' => 'answer', 'topics' => ['warranty'], 'reply' => 'It has a 3-month warranty. Rey replies from 9 AM.'], $facts, '');
 check('a number from its own topic, and the reply hours, do', $r['status'] === 'answer');
 
+$r = chat_result(['status' => 'wifi_help', 'topics' => [], 'reply' => 'Nahulog ang imong piso?'], $facts, 'nihulog ko ug piso');
+check('pisowifi reply may name the coin', $r['status'] === 'wifi_help');
 $paid = fn(string $status, string $said) => chat_result(['status' => $status, 'topics' => [], 'reply' => 'Tell them you paid 10 pesos.'], $facts, $said)['status'];
 check('pisowifi reply may repeat the amount paid, others may not', $paid('wifi_help', 'nagbayad ako 10 pesos') === 'wifi_help'
     && $paid('wifi_help', 'no code') === 'unsure' && $paid('answer', '10 pesos') === 'unsure');
