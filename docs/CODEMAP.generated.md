@@ -12,9 +12,9 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/404.html` | 48 | Page not found | Rey Maurice Donesa |
 | `html/index.php` | 475 | Rey Maurice Donesa | Automation &amp; 3D Printing GenSan |
 | `html/3d-printing/gallery.php` | 35 |  |
-| `html/3d-printing/index.html` | 959 | 3D Printing &amp; Prototyping GenSan | RM 3D |
+| `html/3d-printing/index.html` | 942 | 3D Printing &amp; Prototyping GenSan | RM 3D |
 | `html/3d-printing/viz.css` | 64 |  |
-| `html/3d-printing/js/materials.js` | 93 |  |
+| `html/3d-printing/js/materials.js` | 81 |  |
 | `html/3d-printing/js/print-hero.js` | 83 |  |
 | `html/3d-printing/js/settings-explainer.js` | 88 |  |
 | `html/RMP/check.php` | 10 |  |
@@ -316,33 +316,33 @@ Feature-level map: `docs/CODEMAP.md`.
 ## html/404.html (48 lines)
 
 
-## html/3d-printing/index.html (959 lines)
+## html/3d-printing/index.html (942 lines)
 
 **Landmark comments**
 
 - 22 <!-- OpenGraph / Social Meta -->
 - 40 <!-- JSON-LD: page + breadcrumb -->
 - 92 <!-- JSON-LD Entity Schema 1: LocalBusiness & ProfessionalService -->
-- 211 <!-- JSON-LD Entity Schema 2: FAQPage (synced 1:1 with visible FAQ section) -->
-- 384 <!-- Hero Block -->
-- 412 <!-- Core Capabilities Section -->
-- 438 <!-- Materials & Finishing Section -->
-- 477 <!-- What moves the quote -->
-- 486 <!-- Hardware & Machines Section -->
-- 529 <!-- Custom Applications Section -->
-- 567 <!-- Clean Visual Prints Gallery Section -->
-- 579 <!-- Print Timelapses Section (YouTube Powered) -->
-- 591 <!-- From file to your hands -->
-- 626 <!-- Local Logistics & Courier Fulfillment Section -->
-- 650 <!-- FAQ Section -->
-- 683 <!-- Contact Callout -->
-- 719 <!-- Modal / Lightbox for Full-Scale Photos -->
+- 209 <!-- JSON-LD Entity Schema 2: FAQPage (synced 1:1 with visible FAQ section) -->
+- 382 <!-- Hero Block -->
+- 410 <!-- Core Capabilities Section -->
+- 436 <!-- Materials & Finishing Section -->
+- 461 <!-- What moves the quote -->
+- 470 <!-- Hardware & Machines Section -->
+- 513 <!-- Custom Applications Section -->
+- 550 <!-- Clean Visual Prints Gallery Section -->
+- 562 <!-- Print Timelapses Section (YouTube Powered) -->
+- 574 <!-- From file to your hands -->
+- 609 <!-- Local Logistics & Courier Fulfillment Section -->
+- 633 <!-- FAQ Section -->
+- 666 <!-- Contact Callout -->
+- 702 <!-- Modal / Lightbox for Full-Scale Photos -->
 
 **Modals**
 
-- 720 modal `image-modal`
-- 721 modal `modal-close-btn`
-- 722 modal `modal-img`
+- 703 modal `image-modal`
+- 704 modal `modal-close-btn`
+- 705 modal `modal-img`
 
 
 ## html/RMP/gcash.html (180 lines)
@@ -607,12 +607,12 @@ Feature-level map: `docs/CODEMAP.md`.
 ## movies/player/index.html (119 lines)
 
 
-## html/3d-printing/js/materials.js (93 lines)
+## html/3d-printing/js/materials.js (81 lines)
 
 **Functions**
 
-- 58 `heat()`
-- 76 `mat()`
+- 50 `heat()`
+- 67 `props()`
 
 
 ## html/3d-printing/js/print-hero.js (83 lines)

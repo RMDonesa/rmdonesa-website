@@ -342,5 +342,9 @@
 {"question":"pila magpa piso wifi","expect":"pricing|guest-wifi|mikrotik"},
 {"question":"timer relay for water pump","expect":"iot"},
 {"question":"can you come to Davao","expect":"location|site-visit|fallback"},
-{"question":"free ba talaga ang estimate","expect":"pricing"}
+{"question":"free ba talaga ang estimate","expect":"pricing"},
+{"question":"do you print in PLA","expect":"print-materials"},
+{"question":"TPU gasket please","expect":"print-materials"},
+{"question":"pwede ba ABS","expect":"print-materials"},
+{"question":"can you print soft rubber feet","expect":"print-materials"}
 ]

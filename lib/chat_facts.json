@@ -76,8 +76,8 @@
  },
  {
   "id": "print-materials",
-  "question": "3D print materials (PETG/PLA/TPU)",
-  "answer": "RM 3D runs Klipper-tuned CoreXY and multi-color printers with actively dried filament. Here's how to pick a material: PETG (Workshop Favorite): Tough, UV-stable, handles up to ~75°C. Great for GenSan heat, electronics enclosures, rack trays, and outdoor or car parts. PLA: Crisp 0.12mm detail for display models, prototypes, and multi-color paddle or bag tags with no glue needed. TPU (95A): Flexible rubber-like filament for bumpers, vibration-damping feet, gaskets, and drone mounts."
+  "question": "3D print material (PETG)",
+  "answer": "Rey prints in PETG only, not in PLA, TPU, ABS or resin. PETG is tough and UV-stable and handles up to ~75°C, so it suits GenSan heat, electronics enclosures, rack trays, and outdoor or car parts. Tags and nameplates can have several colors, with no glue needed. PETG is firm, so it does not suit parts that must be soft like rubber."
  },
  {
   "id": "print-files",

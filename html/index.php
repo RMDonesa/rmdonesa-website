@@ -419,7 +419,7 @@ $year = date("Y");
             <ul class="studio-list">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Active-dried engineering PETG, crisp PLA &amp; flexible TPU
+                Printed in active-dried engineering PETG
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -465,7 +465,7 @@ $year = date("Y");
       </div>
     </div>
   </footer>
-  <script src="/assets/portfolio/chat-kb.js?v=efb5a32d" defer></script>
+  <script src="/assets/portfolio/chat-kb.js?v=b60fa409" defer></script>
   <script src="/assets/portfolio/chat-match.js?v=b3dd655a" defer></script>
   <script src="/assets/portfolio/chat-ai.js?v=6493d312" defer></script>
   <script src="/assets/portfolio/chat-widget.js?v=72a19586" defer></script>

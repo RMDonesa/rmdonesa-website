@@ -16,8 +16,8 @@
 `html/chat/ask.php`, `lib/chat_*`, `html/assets/portfolio/chat-{ai,widget,match,kb}.js`, `html/privacy/`, `html/quote/`, `lib/quote_store.php`, `scripts/{build-chat-facts.js,try_chat.php,chat-unanswered.sh}`, `tests/`, `docs/CODEMAP*.md`.
 
 ## Not verified / risks
-- The hub needs `CHAT_LEARN_KEY` in the NAS `.env` (same value as the shop's `WEBSITE_CHAT_KEY`); not there yet on 2026-12-25.
-- The site offers PLA and TPU, but the shop's notes say PETG only. Asked, not answered.
+- The hub's shared key is in both NAS `.env` files; reading chats and Try it work. Not verified: a saved answer reaching the live chat.
+- 3D prints are PETG only (owner, 2026-12-25). PLA is named only to explain why.
 - Not confirmed by the owner: the $5 monthly limit in the Claude Console; a real quote request and its alert; the Messenger link on a phone.
 - `.env.example` lacks `CHAT_AI` and `CHAT_ANTHROPIC_API_KEY` unless the owner added them: Claude may not read `.env.*`.
 - Accepted payment methods are unknown, so the bot says the quote lists them. When known: edit `chat-kb.js`, `node scripts/build-chat-facts.js`, the GCash lines in `lib/chat_prompt.md` and `chat_guard` in `lib/chat_ai.php`, then `scripts/stamp-assets.sh`.
@@ -25,10 +25,10 @@
 - Run `cf` from outside the repo. The pre-commit hook blocks the owner's email.
 
 ## Current bug / blocker
-None. Waiting for the owner to add the shared key.
+None.
 
 ## Exact next step
-After the key: open AI learning in the hub, check that no red message shows, save one answer and see that `data/chat/taught.json` on the NAS has it.
+After the owner saves a first answer in the hub, see that `data/chat/taught.json` on the NAS has it.
 
 ## Suggested model for next step
 Sonnet 5.6 (routine check).

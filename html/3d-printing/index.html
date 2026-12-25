@@ -164,7 +164,7 @@
           "itemOffered": {
             "@type": "Service",
             "name": "Custom Electronics Enclosure Fabrication",
-            "description": "Custom CAD design and dimensionally accurate PETG/PLA enclosures with threaded brass inserts, DIN rail mounts, and ventilation."
+            "description": "Custom CAD design and dimensionally accurate PETG enclosures with threaded brass inserts, DIN rail mounts, and ventilation."
           }
         },
         {
@@ -180,15 +180,15 @@
           "itemOffered": {
             "@type": "Service",
             "name": "Functional Replacement Parts & Brackets",
-            "description": "High-infill mechanical prototypes, drone mounts, camera brackets, and gears in PETG and TPU."
+            "description": "High-infill mechanical prototypes, drone mounts, camera brackets, and gears in PETG."
           }
         },
         {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Multi-Color Dual/Quad Material 3D Printing",
-            "description": "Integrated multi-color text, logos, dual-material support interface, and customized paddle tags."
+            "name": "Multi-Color 3D Printing",
+            "description": "Integrated multi-color text, logos, and customized paddle tags in PETG."
           }
         }
       ]
@@ -197,8 +197,6 @@
       "Fused Deposition Modeling (FDM) Additive Manufacturing",
       "CoreXY High-Speed 3D Printers (Snapmaker U1, Elegoo Centauri Carbon)",
       "Polyethylene Terephthalate Glycol (PETG) Material Science",
-      "Thermoplastic Polyurethane (TPU) Flexible Printing",
-      "Polylactic Acid (PLA) Dual-Material Support Interface Techniques",
       "Active Heated Filament Dehumidification (Sunlu S4, FixDry)",
       "CAD Mechanical Design & Prototyping (.STEP, .STL, .3MF)",
       "Rapid Electronics Enclosure Prototyping for SBCs & Relays",
@@ -232,10 +230,10 @@
       },
       {
         "@type": "Question",
-        "name": "Why do you recommend PETG over standard PLA for functional parts?",
+        "name": "Why do you print in PETG only, and not PLA?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Standard PLA deforms and sags under prolonged sun exposure or inside hot vehicles (glass transition ~55°C). We use PETG as our primary material because it withstands tropical temperatures up to 75°C, resists impact, and does not degrade under outdoor UV exposure."
+          "text": "Standard PLA deforms and sags under prolonged sun exposure or inside hot vehicles (glass transition ~55°C). We print everything in PETG because it withstands tropical temperatures up to 75°C, resists impact, and does not degrade under outdoor UV exposure."
         }
       },
       {
@@ -360,7 +358,7 @@
   <link rel="stylesheet" href="viz.css">
   <script src="../assets/portfolio/motion.js" defer></script>
   <script src="js/print-hero.js" defer></script>
-  <script src="js/materials.js?v=20261207" defer></script>
+  <script src="js/materials.js?v=20261225" defer></script>
   <script src="js/settings-explainer.js" defer></script>
   <link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=c2c78e24" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=c2c78e24"></noscript>
 </head>
@@ -402,7 +400,7 @@
     </div>
     <div class="trust-strip">
       <span><i class="trust-dot" aria-hidden="true"></i>GenSan CoreXY Workshop</span>
-      <span>Active-Dried PETG · PLA · TPU</span>
+      <span>Active-Dried PETG</span>
       <span>Quote-only · No minimum order</span>
     </div>
     </div>
@@ -421,8 +419,8 @@
         <p>Replacement gears, motor mounts, brackets, adapter flanges, and camera rigs printed in impact-resistant, weather-tolerant PETG with high infill densities and optimized layer bond orientation.</p>
       </div>
       <div class="domain-card">
-        <h3>Multi-Color &amp; Multi-Material</h3>
-        <p>Seamless automated multi-filament printing with zero glue joints. Perfect for contrasting text on nameplates, dual-color pickleball paddle tags, company logos, and complex geometries using PLA support interface.</p>
+        <h3>Multi-Color Prints</h3>
+        <p>Seamless automated multi-filament printing with zero glue joints. Perfect for contrasting text on nameplates, dual-color pickleball paddle tags, and company logos.</p>
       </div>
       <div class="domain-card">
         <h3>Batch Production &amp; Giveaways</h3>
@@ -438,30 +436,16 @@
   <!-- Materials & Finishing Section -->
   <section id="materials">
     <div class="section-head">
-      <h2>Engineering Filaments &amp; Post-Processing Finishes</h2>
+      <h2>PETG &amp; Post-Processing Finishes</h2>
       <p>Every spool is stored in actively dehumidified dryboxes (Sunlu S4 / FixDry) to keep stringing low and layers bonding well.</p>
     </div>
     <div class="domain-grid reveal-stagger">
       <div class="domain-card">
-        <h3>PETG (Primary Inventory)</h3>
-        <p>Our workhorse engineering material. Resists heat up to 75°C, withstands intense tropical UV exposure, and absorbs mechanical shock without shattering. Ideal for automotive brackets, solar housings, and drone accessories.</p>
+        <h3>PETG, for everything we print</h3>
+        <p>The one material we print in. Resists heat up to 75°C, withstands intense tropical UV exposure, and absorbs mechanical shock without shattering. Ideal for automotive brackets, solar housings, and drone accessories.</p>
         <span class="tech-pill">Heat Resistant</span>
         <span class="tech-pill">UV Stable</span>
         <span class="tech-pill">Structural Infill</span>
-      </div>
-      <div class="domain-card">
-        <h3>PLA &amp; Support Interface</h3>
-        <p>Ultra-crisp detail and vibrant color pigments for decorative items, display toys, and architectural models. Also utilized as a zero-gap support interface material for PETG, yielding glass-smooth overhang surfaces.</p>
-        <span class="tech-pill">Crisp 0.12mm Layers</span>
-        <span class="tech-pill">Vibrant Colors</span>
-        <span class="tech-pill">Support Interface</span>
-      </div>
-      <div class="domain-card">
-        <h3>Flexible TPU (Rubber-like)</h3>
-        <p>Impact-absorbing elastomeric filament for protective phone cases, camera bumper boots, vibration-dampening feet for electronics, drone landing skids, and weather-sealing gaskets.</p>
-        <span class="tech-pill">Shore 95A</span>
-        <span class="tech-pill">Impact Damping</span>
-        <span class="tech-pill">Tear Resistant</span>
       </div>
       <div class="domain-card">
         <h3>Post-Processing &amp; Sealing</h3>
@@ -492,8 +476,8 @@
     <div class="hardware-grid reveal-stagger">
       <div class="hw-card">
         <div class="hw-badge accent">MULTI-TOOLHEAD COREXY</div>
-        <h3>Multi-Material / Multi-Toolhead Rig</h3>
-        <p>Engineered for complex multi-material assemblies and dual-filament interfaces (e.g., PETG structures with zero-gap PLA support).</p>
+        <h3>Multi-Toolhead Rig</h3>
+        <p>For multi-color PETG parts, with a separate toolhead for each filament.</p>
         <div class="hw-specs">
           <div>• Kinematics: High-Speed CoreXY + Klipper</div>
           <div>• Bed Surfaces: Textured PEI &amp; BIQU Cryo Plates</div>
@@ -549,9 +533,8 @@
       </div>
       <div class="solution-card">
         <h3><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>Drone &amp; Action Camera Accessories</h3>
-        <p>Precision-molded camera cages, shock-absorbing propeller guards, and GoPro quick-release mounts for DJI Neo 2 and Avata 360 platforms.</p>
-        <span class="tech-pill">TPU / PETG</span>
-        <span class="tech-pill">Vibration Damped</span>
+        <p>Camera cages, propeller guards, and GoPro quick-release mounts for DJI Neo 2 and Avata 360 platforms.</p>
+        <span class="tech-pill">PETG</span>
         <span class="tech-pill">Lightweight</span>
       </div>
       <div class="solution-card">
@@ -665,8 +648,8 @@
     </div>
 
     <div class="faq-block reveal">
-      <h3 class="faq-q">Why do you recommend PETG over standard PLA for functional parts?</h3>
-      <div class="faq-a">Standard PLA deforms and sags under prolonged sun exposure or inside hot vehicles (glass transition ~55°C). We use PETG as our primary material because it withstands tropical temperatures up to 75°C, resists impact, and does not degrade under outdoor UV exposure.</div>
+      <h3 class="faq-q">Why do you print in PETG only, and not PLA?</h3>
+      <div class="faq-a">Standard PLA deforms and sags under prolonged sun exposure or inside hot vehicles (glass transition ~55°C). We print everything in PETG because it withstands tropical temperatures up to 75°C, resists impact, and does not degrade under outdoor UV exposure.</div>
     </div>
 
     <div class="faq-block reveal">
@@ -771,7 +754,7 @@
       if (loadedCount > 0) {
         galleryStatus.textContent = `Showing ${loadedCount} workshop print${loadedCount === 1 ? '' : 's'}:`;
       } else if (settledCount >= total) {
-        galleryStatus.innerHTML = `Workshop print photos load on the live GenSan gallery. <a href="${messengerUrl}" target="_blank" rel="noopener">Message RM 3D on Messenger</a> to see recent samples in PETG, PLA, or TPU.`;
+        galleryStatus.innerHTML = `Workshop print photos load on the live GenSan gallery. <a href="${messengerUrl}" target="_blank" rel="noopener">Message RM 3D on Messenger</a> to see recent PETG samples.`;
       }
     }
 
@@ -950,7 +933,7 @@
   });
 </script>
 
-  <script src="/assets/portfolio/chat-kb.js?v=efb5a32d" defer></script>
+  <script src="/assets/portfolio/chat-kb.js?v=b60fa409" defer></script>
   <script src="/assets/portfolio/chat-match.js?v=b3dd655a" defer></script>
   <script src="/assets/portfolio/chat-ai.js?v=6493d312" defer></script>
   <script src="/assets/portfolio/chat-widget.js?v=72a19586" defer></script>

@@ -5,7 +5,7 @@
 ## Pages
 - [Studio home](https://rmdonesa.com/): Overview of the automation studio and RM 3D workshop, contact links.
 - [Network, IoT & Solar Automation](https://rmdonesa.com/automation/): MikroTik engineering, zero-idle failover, solar telemetry dashboards, offline-first relays, the 3D-printed 5U rack walkthrough, and FAQ.
-- [RM 3D Printing & Prototyping](https://rmdonesa.com/3d-printing/): Materials (PETG, PLA, TPU), CoreXY production hardware, enclosures, batch runs, delivery options in GenSan, and FAQ.
+- [RM 3D Printing & Prototyping](https://rmdonesa.com/3d-printing/): PETG only, CoreXY production hardware, enclosures, batch runs, delivery options in GenSan, and FAQ.
 - [Live demos](https://rmdonesa.com/demos/): Try in the browser with sample data: solar dashboard (panel health, alerts, inverter cooling), automatic backup internet on MikroTik, and voucher guest Wi-Fi for hotels, boarding houses and cafes. FAQ.
 - [Services overview](https://rmdonesa.com/services/): All four services (solar, MikroTik, IoT, 3D printing), who they are for and how quotes work.
 - [Request a Quote](https://rmdonesa.com/quote/): Direct quote request form for solar automation, MikroTik networks, IoT, and 3D printing.
@@ -70,10 +70,7 @@
 - Service URL: https://rmdonesa.com/3d-printing/
 - Location & Operational Base: General Santos City (GenSan), South Cotabato, Philippines
 - Fulfillment Model: Home-based technical workshop; order fulfillment via local on-demand courier (Maxim, Lalamove), scheduled GenSan landmark meetups, or regional courier dispatch (J&T Express, LBC).
-- Core Materials:
-  - PETG (Primary Inventory): Heat resistant up to 75°C, high impact strength, UV-stable for tropical outdoor and automotive applications.
-  - PLA: High detail (0.12mm layer height) for decorative figures and zero-gap support interface material for complex PETG geometries.
-  - TPU (Shore 95A): Flexible impact bumpers, vibration-damping feet, gaskets, and drone landing gear.
+- Material: PETG only (no PLA, TPU or ABS). Heat resistant up to 75°C, high impact strength, UV-stable for tropical outdoor and automotive applications.
 - Production Hardware:
   - Multi-Toolhead CoreXY (Klipper firmware, BIQU/PEI build plates, 2.5mm ID PTFE feeding).
   - Enclosed multi-color CoreXY unit with 4-channel automatic filament switching for seamless multi-color nameplates and toys without glue.
