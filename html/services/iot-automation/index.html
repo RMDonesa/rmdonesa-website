@@ -36,11 +36,11 @@
     {"@type": "FAQPage", "@id": "https://rmdonesa.com/services/iot-automation/#faq", "mainEntity": [{"@type": "Question", "name": "Will my smart home keep working if the internet goes down?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if it is set up offline first. The controller, relays and dashboard run on your local network, so switches, schedules and sensor rules keep working. Only remote access and push notifications wait for the internet."}}, {"@type": "Question", "name": "Can you automate switches and devices I already have?", "acceptedAnswer": {"@type": "Answer", "text": "Often, yes. Many Tuya-based devices can be controlled locally once paired. For anything else I add a relay or a small ESP32 controller. Send me the models and I will check."}}, {"@type": "Question", "name": "Can you connect CCTV cameras to lights, sirens or gates?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The camera feed shows on the dashboard next to buttons for floodlights, sirens or a gate strike, so you can see what is happening and act from the same screen."}}, {"@type": "Question", "name": "Where do you work and how much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "I am based in General Santos City. I install on-site in GenSan, Polomolok, Koronadal and across Region XII (SOCCSKSARGEN), and do remote work anywhere. Pricing is quote-only: message me with photos and what you want it to do."}}]}
   ]}
   </script>
-  <link rel="stylesheet" href="/assets/portfolio/studio.css">
+  <link rel="stylesheet" href="/assets/portfolio/studio.css?v=d7d41d65">
   <link rel="stylesheet" href="/assets/portfolio/motion.css">
   <link rel="stylesheet" href="/assets/portfolio/article.css">
   <script src="/assets/portfolio/motion.js" defer></script>
-  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=1475961e" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=1475961e"></noscript>
+  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=daa5b9d4" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=daa5b9d4"></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -75,6 +75,8 @@
     <div class="fit-item"><strong>Farms and gardens</strong>Irrigation valves driven by soil moisture, with safety timeouts.</div>
   </div>
 
+  <figure class="photo-shot is-phone"><img src="/builds/orange-pi-home-server/img/dash-devices.jpg" width="560" height="1059" loading="lazy" decoding="async" alt="Dashboard on a phone with on and off buttons for alarms, lights and the gate"><figcaption>My own dashboard: lights, alarms and the gate on one screen.</figcaption></figure>
+
   <h2>What I build</h2>
   <ul>
     <li><strong>Local control, no cloud delay.</strong> Tuya-based switches controlled straight over your LAN, so they react instantly and keep working when the internet is down.</li>
@@ -105,11 +107,11 @@
   <div class="faq-block"><h3 class="faq-q">Will my smart home keep working if the internet goes down?</h3><div class="faq-a">Yes, if it is set up offline first. The controller, relays and dashboard run on your local network, so switches, schedules and sensor rules keep working. Only remote access and push notifications wait for the internet.</div></div>
   <div class="faq-block"><h3 class="faq-q">Can you automate switches and devices I already have?</h3><div class="faq-a">Often, yes. Many Tuya-based devices can be controlled locally once paired. For anything else I add a relay or a small ESP32 controller. Send me the models and I will check.</div></div>
   <div class="faq-block"><h3 class="faq-q">Can you connect CCTV cameras to lights, sirens or gates?</h3><div class="faq-a">Yes. The camera feed shows on the dashboard next to buttons for floodlights, sirens or a gate strike, so you can see what is happening and act from the same screen.</div></div>
-  <div class="faq-block"><h3 class="faq-q">Where do you work and how much does it cost?</h3><div class="faq-a">I am based in General Santos City. I install on-site in GenSan, Polomolok, Koronadal and across Region XII (SOCCSKSARGEN), and do remote work anywhere. Pricing is quote-only: <a href="https://www.facebook.com/messages/t/1223528970839245" target="_blank" rel="noopener">message me</a> with photos and what you want it to do.</div></div>
+  <div class="faq-block"><h3 class="faq-q">Where do you work and how much does it cost?</h3><div class="faq-a">I am based in General Santos City. I install on-site in GenSan, Polomolok, Koronadal and across Region XII (SOCCSKSARGEN), and do remote work anywhere. Pricing is quote-only: <a href="https://m.me/RMDigitalGSC" target="_blank" rel="noopener">message me</a> with photos and what you want it to do.</div></div>
   <h2>Builds and related services</h2>
   <div class="related">
-    <a href="/builds/earthquake-siren-alerts/"><span class="r-title">Earthquake siren and voice announcer</span><span class="r-sub">Emergency broadcasts become a siren and a spoken alert in under 2 seconds.</span></a>
-    <a href="/builds/orange-pi-home-server/"><span class="r-title">Orange Pi home server: four jobs on one board</span><span class="r-sub">Smart-device dashboard, internet watchdog, battery-aware NAS shutdown and printer auto-off.</span></a>
+    <a href="/builds/earthquake-siren-alerts/"><span class="r-title">Earthquake siren and voice announcer</span><span class="r-sub">Emergency broadcasts become a loud siren in under 2 seconds. Smoke alarms add a spoken warning.</span></a>
+    <a href="/builds/orange-pi-home-server/"><span class="r-title">Orange Pi home server: four jobs on one board</span><span class="r-sub">Smart-device dashboard, internet status, battery-aware NAS shutdown and printer auto-off.</span></a>
     <a href="/builds/multi-wan-failover/"><span class="r-title">Zero-idle multi-WAN failover</span><span class="r-sub">MikroTik Netwatch, an Orange Pi and a backup modem that stays off until the fiber drops.</span></a>
     <a href="/services/solar-automation/"><span class="r-title">Service: Solar automation and monitoring</span><span class="r-sub">Inverter and battery dashboards, automatic cooling, DC backup.</span></a>
     <a href="/services/mikrotik-network/"><span class="r-title">Service: MikroTik network setup</span><span class="r-sub">Failover, hotspots and vouchers, bufferbloat fixes, WireGuard.</span></a>
@@ -144,7 +146,9 @@
   </div>
 </footer>
 
-  <script src="/assets/portfolio/chat-kb.js?v=78252df8" defer></script>
-  <script src="/assets/portfolio/chat-widget.js?v=01eaffc2" defer></script>
+  <script src="/assets/portfolio/chat-kb.js?v=31be671d" defer></script>
+  <script src="/assets/portfolio/chat-match.js?v=b3dd655a" defer></script>
+  <script src="/assets/portfolio/chat-widget.js?v=55b49496" defer></script>
+  <script src="/assets/portfolio/nav-menu.js?v=0c4f9085" defer></script>
 </body>
 </html>

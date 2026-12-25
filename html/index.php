@@ -116,7 +116,7 @@ $year = date("Y");
   }
   </script>
 
-  <link rel="stylesheet" href="assets/portfolio/studio.css">
+  <link rel="stylesheet" href="assets/portfolio/studio.css?v=d7d41d65">
   <link rel="stylesheet" href="/assets/portfolio/demos.css?v=356950f5">
   <style>
     /* Homepage-specific layout */
@@ -259,7 +259,7 @@ $year = date("Y");
       .studio-card:hover, .hero-media:hover img { transform: none; }
     }
   </style>
-  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=1475961e" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=1475961e"></noscript>
+  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=daa5b9d4" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=daa5b9d4"></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -294,9 +294,8 @@ $year = date("Y");
             <a href="/demos/" class="btn btn-outline">
               Try the Demos
             </a>
-            <a href="mailto:rmdonesa@gmail.com" class="btn btn-outline">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              rmdonesa@gmail.com
+            <a href="https://m.me/RMDigitalGSC" target="_blank" rel="noopener" class="btn btn-outline">
+              Message on Messenger
             </a>
           </div>
           <div class="hero-meta">
@@ -466,7 +465,9 @@ $year = date("Y");
       </div>
     </div>
   </footer>
-  <script src="/assets/portfolio/chat-kb.js?v=78252df8" defer></script>
-  <script src="/assets/portfolio/chat-widget.js?v=01eaffc2" defer></script>
+  <script src="/assets/portfolio/chat-kb.js?v=31be671d" defer></script>
+  <script src="/assets/portfolio/chat-match.js?v=b3dd655a" defer></script>
+  <script src="/assets/portfolio/chat-widget.js?v=55b49496" defer></script>
+  <script src="/assets/portfolio/nav-menu.js?v=0c4f9085" defer></script>
 </body>
 </html>

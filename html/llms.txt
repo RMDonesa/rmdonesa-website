@@ -17,10 +17,10 @@
 ## Build logs (case studies)
 - [Build logs index](https://rmdonesa.com/builds/)
 - [Zero-idle MikroTik multi-WAN failover](https://rmdonesa.com/builds/multi-wan-failover/): PLDT fiber with DITO and Converge backups powered over LAN; under 15 s detection, 0 W standby.
-- [Solar dashboard with automatic inverter cooling](https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/): GoodWe and LiFePO4 telemetry on an Orange Pi; fans on at 55°C, off at 50°C; peak core temperature down 15°C. Includes an interactive Solar tab demo with sample data: panel health, cleaning advice, string balance, brownout alerts. Tested on a GoodWe GW8000-ES-C10 only; other inverters need a site inspection and data scan first.
+- [Solar dashboard with automatic inverter cooling](https://rmdonesa.com/builds/solar-inverter-cooling-dashboard/): GoodWe and LiFePO4 telemetry on an Orange Pi; fans on at 55°C in 10-minute runs; peak core temperature down 15°C. Includes an interactive Solar tab demo with sample data: panel health, cleaning advice, string balance, brownout alerts. Tested on a GoodWe GW8000-ES-C10 only; other inverters need a site inspection and data scan first.
 - [Direct-DC LiFePO4 UPS for a network rack](https://rmdonesa.com/builds/dc-ups-network-rack/): 24 V 100 Ah via ideal diodes; under 1 ms transfer, 10+ hours runtime, no reboots in brownouts.
-- [Earthquake siren and voice announcer](https://rmdonesa.com/builds/earthquake-siren-alerts/): Emergency broadcasts to siren and Philippine English TTS in under 2 s.
-- [Orange Pi home server, four jobs on one board](https://rmdonesa.com/builds/orange-pi-home-server/): Orange Pi Zero 3 running a local smart-device dashboard, a 10 s internet watchdog that switches relays, a battery-aware NAS shutdown at 15% charge and 3D printer auto-off.
+- [Earthquake siren and voice announcer](https://rmdonesa.com/builds/earthquake-siren-alerts/): Emergency broadcasts to a loud siren in under 2 s; smoke alarms add a spoken Philippine English warning.
+- [Orange Pi home server, four jobs on one board](https://rmdonesa.com/builds/orange-pi-home-server/): Orange Pi Zero 3 running a local smart-device dashboard, internet line status, nightly guest Wi-Fi codes, a battery-aware NAS shutdown at 15% charge and 3D printer auto-off.
 - [3D-printed 5U modular network rack](https://rmdonesa.com/builds/3d-printed-5u-rack/): Lab Rax 10" 5U frame (open MakerWorld design) with custom trays; PETG rack for a MikroTik, managed switch, Orange Pi, relays and DC distribution; interactive 3D model.
 - [Custom PETG enclosures, rack trays and holders](https://rmdonesa.com/builds/petg-enclosures/): 3D-printed PETG cases for ESP32 and Orange Pi boards, custom 1U rack trays, holders and brackets, made to fit in General Santos City.
 
@@ -33,7 +33,7 @@
 - Community Handle: R_M_Don
 - Quote Form (Primary): https://rmdonesa.com/quote/
 - Facebook Page (3D Printing & Updates): https://www.facebook.com/RMDigitalGSC/ (RM Digital GSC)
-- Facebook Messenger (3D Printing Inquiries): https://www.facebook.com/messages/t/1223528970839245
+- Facebook Messenger (3D Printing Inquiries): https://m.me/RMDigitalGSC
 - Email: rmdonesa@gmail.com
 - Pricing Model: Quote-only (no minimum order on 3D prints)
 - Studio Hub: https://rmdonesa.com/
@@ -60,9 +60,9 @@
 
 ## Real-World Production References & Benchmarks
 - Zero-Idle Multi-WAN Failover: MikroTik Netwatch monitors link health, boots backup LTE/5G modems via Tuya relays over LAN, meters byte quotas, and throttles hotspot guest profiles during outages (0W standby waste, <15s failover).
-- Custom Unified Equipment Dashboard: Self-hosted responsive control panel polling equipment APIs (DirectSEMS), with automated thermal cooling loops and Pushover/voice escalation alerts (-15°C core temp reduction).
+- Custom Unified Equipment Dashboard: Self-hosted responsive control panel reading equipment over the LAN, with automated thermal cooling loops and Pushover/voice escalation alerts (-15°C core temp reduction).
 - Solid-State DC UPS Bus: 24V LiFePO4 battery pack paralleled with mains power via Ideal Diodes for sub-millisecond bus transfer with zero inverter losses (<1ms transfer, 10+ hours rack runtime).
-- Sensor-Driven Emergency Voice & Siren: Real-time webhook ingestion triggering audible room-specific alarms and neural TTS voice announcements (<2s alert dispatch, LAN-resilient).
+- Sensor-Driven Emergency Voice & Siren: Real-time webhook ingestion triggering a loud siren, plus spoken room-specific smoke warnings (<2s alert dispatch, LAN-resilient).
 
 ## 3D Printing, Rapid Prototyping & Additive Manufacturing (RM 3D)
 - Workshop Brand: RM 3D
@@ -83,7 +83,7 @@
   - Functional mechanical replacements (obsolete gears, custom camera mounts for DJI Neo 2 and Avata 360).
   - Short-run batch production runs (10–100+ units) of fidget clickers and promotional merchandise from customer-supplied .STL, .STEP, or .3MF files.
 - File Ingestion & Platforms: .STEP, .STL, .3MF, .OBJ, and direct design links from MakerWorld, Printables, and Thingiverse.
-- Contact for Quotes: Facebook Messenger (https://www.facebook.com/messages/t/1223528970839245), Facebook Page (https://www.facebook.com/RMDigitalGSC/), or Email (rmdonesa@gmail.com).
+- Contact for Quotes: Facebook Messenger (https://m.me/RMDigitalGSC), Facebook Page (https://www.facebook.com/RMDigitalGSC/), or the quote form (https://rmdonesa.com/quote/).
 
 ## Optional
 - [Sitemap](https://rmdonesa.com/sitemap.xml): Canonical list of public URLs.

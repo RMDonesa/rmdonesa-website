@@ -24,7 +24,7 @@
   ];
 
   const RELAYS = [
-    { ch: 'CH1', name: 'Inverter Fan', detail: '55°C on / 50°C off' },
+    { ch: 'CH1', name: 'Inverter Fan', detail: 'On at 55°C, 10-min runs' },
     { ch: 'CH2', name: 'Backup Modem', detail: 'Zero-idle DITO 5G' },
     { ch: 'CH3', name: 'Gate Solenoid', detail: '12V DC latch' },
     { ch: 'CH4', name: 'Emergency Siren', detail: 'Armed 24/7 LAN' },

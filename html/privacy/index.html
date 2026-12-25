@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/portfolio/studio.css">
+  <link rel="stylesheet" href="../assets/portfolio/studio.css?v=d7d41d65">
   <link rel="stylesheet" href="../assets/portfolio/article.css">
   <style>
     .short { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 1.1rem 1.25rem; margin: 1.25rem 0; }
@@ -25,6 +25,7 @@
     .keep td:last-child { width: 38%; padding-right: 0; }
     .prose h2 { scroll-margin-top: 90px; }
   </style>
+  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=daa5b9d4" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=daa5b9d4"></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -46,7 +47,7 @@
 <article class="article">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Privacy</span></nav>
   <header class="article-hero">
-    <div class="article-meta">LAST UPDATED: DECEMBER 24, 2026</div>
+    <div class="article-meta">LAST UPDATED: DECEMBER 25, 2026</div>
     <h1>Privacy Policy</h1>
     <p class="lead">This page covers the RM WiFi chat assistant ("RM AI") on the Facebook page <a href="https://www.facebook.com/RMInquire">RM Pisowifi</a>, and the website rmdonesa.com. Both are run by Rey Maurice Donesa in General Santos City, Philippines.</p>
   </header>
@@ -108,7 +109,7 @@
     <p>You can always ask for a person instead of the AI. Just say so in the chat.</p>
 
     <h2>The website rmdonesa.com</h2>
-    <p>The <a href="/quote/">quote form</a> sends us what you type in: your name, contact details, location and project details. We use it to answer you, and we delete it when you ask. Cloudflare Turnstile checks that the form is sent by a person. The site also loads its fonts from Google, which then sees your IP address.</p>
+    <p>The <a href="/quote/">quote form</a> sends us what you type in: your name, contact details, location and project details. It also records your IP address, to stop spam, and the page you came from. We use all of this to answer you, and we delete it when you ask. Cloudflare Turnstile checks that the form is sent by a person. The "Ask Rey" chat on the website is not an AI: it picks ready answers inside your browser. Your messages stay in that browser tab until you close it, unless you choose to send one to us. The site also loads its fonts from Google, which then sees your IP address.</p>
 
     <h2>Changes and contact</h2>
     <p>If this policy changes, we update this page and the date at the top. For questions, message <a href="https://m.me/RMInquire">RM Pisowifi</a> or use the <a href="/quote/">contact form</a>.</p>
@@ -132,7 +133,9 @@
   </div>
 </footer>
 
-  <script src="/assets/portfolio/chat-kb.js?v=78252df8" defer></script>
-  <script src="/assets/portfolio/chat-widget.js?v=01eaffc2" defer></script>
+  <script src="/assets/portfolio/chat-kb.js?v=31be671d" defer></script>
+  <script src="/assets/portfolio/chat-match.js?v=b3dd655a" defer></script>
+  <script src="/assets/portfolio/chat-widget.js?v=55b49496" defer></script>
+  <script src="/assets/portfolio/nav-menu.js?v=0c4f9085" defer></script>
 </body>
 </html>

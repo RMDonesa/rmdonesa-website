@@ -250,14 +250,14 @@
         "name": "How can we work together?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Message me on Facebook Messenger (RM Digital GSC) or email rmdonesa@gmail.com with what you have in place and what you want to achieve. You can also browse my code on GitHub (github.com/RMDonesa)."
+          "text": "Message me on Facebook Messenger (RM Digital GSC) or use the quote form with what you have in place and what you want to achieve. You can also browse my code on GitHub (github.com/RMDonesa)."
         }
       }
     ]
   }
   </script>
 
-  <link rel="stylesheet" href="../assets/portfolio/studio.css">
+  <link rel="stylesheet" href="../assets/portfolio/studio.css?v=d7d41d65">
   <style>
     /* Automation-specific styles */
     .metrics-row {
@@ -368,7 +368,7 @@
   <script src="../assets/portfolio/rack-viewer.js" defer></script>
   <script src="js/walkthrough-dash.js" defer></script>
   <script src="js/walkthrough.js?v=20261207" defer></script>
-  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=1475961e" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=1475961e"></noscript>
+  <link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=daa5b9d4" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/portfolio/chat-widget.css?v=daa5b9d4"></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -400,9 +400,9 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         Request a Quote
       </a>
-      <a href="mailto:rmdonesa@gmail.com" class="btn btn-outline">
-        Email Me
-      </a>
+      <a href="https://m.me/RMDigitalGSC" target="_blank" rel="noopener" class="btn btn-outline">
+              Message on Messenger
+            </a>
       <a href="#systems" class="btn btn-outline">
         See the builds ↓
       </a>
@@ -577,7 +577,7 @@
           </div>
           <div class="case-step">
             <span class="case-step-label">What I Built</span>
-            <p>A self-hosted control panel querying the inverter API every 300s and commanding local Wi-Fi relays over LAN to run external cooling fans at 55°C with a 10-minute hold down to 50°C.</p>
+            <p>A self-hosted control panel querying the inverter API every 300s and commanding local Wi-Fi relays over LAN to run external cooling fans at 55°C, in 10-minute runs.</p>
           </div>
           <div class="case-step">
             <span class="case-step-label">Result</span>
@@ -596,7 +596,7 @@
           <ul>
             <li>The inverter is read over the LAN every 60 seconds for alarms and daily records, with the GoodWe cloud as fallback. The dashboard and fan rule update every 300 seconds, capturing PV string voltages (PV1/PV2), battery charge/discharge rates, SOH, and core temperatures.</li>
             <li>Calculates dynamic battery time-to-depletion (down to 21% safety reserve) and time-to-full-charge, rendering 24-hour historical curves via Chart.js.</li>
-            <li><strong>Automated Active Inverter Cooling:</strong> Monitor polls inverter core temperature; upon hitting &ge; 55°C, it triggers a Tuya smart plug over LAN to energize cooling fans, maintaining a 10-minute hold and shutting down at &le; 50°C.</li>
+            <li><strong>Automated Active Inverter Cooling:</strong> Monitor polls inverter core temperature; upon hitting &ge; 55°C, it triggers a Tuya smart plug over LAN to energize cooling fans, running them for 10 minutes, resting for 5, then checking again.</li>
             <li><strong>Two-Tier Escalation:</strong> Warning alerts dispatch at 55°C (Inverter) and 45°C (BMS). Critical alarms (sirens + Pushover priority dispatch) trigger at 65°C and 52°C.</li>
             <li>Orange Pi CPU thermal bounds are regulated via Hardware Relay 7 driving a dedicated SBC cooling fan.</li>
           </ul>
@@ -688,15 +688,15 @@
           </div>
           <div class="case-step">
             <span class="case-step-label">What I Built</span>
-            <p>An Android gateway posting emergency broadcasts over local LAN webhooks to the edge server, triggering debounced high-dB sirens and Philippine English TTS voice alerts.</p>
+            <p>An Android gateway posting emergency broadcasts over local LAN webhooks to the edge server, triggering a debounced siren. Smoke alarms add a spoken warning in Philippine English that names the room.</p>
           </div>
           <div class="case-step">
             <span class="case-step-label">Result</span>
-            <p>Under 2-second end-to-end audible alert dispatch armed 24/7 with offline TTS fallback, while routine status audio stays muted overnight.</p>
+            <p>Under 2-second end-to-end audible alert dispatch armed 24/7, while routine status audio stays muted overnight.</p>
           </div>
         </div>
         <div class="viz" id="siren-viz"></div>
-        <p class="build-aside">Why I built it: a phone on silent in another room won't wake anyone up. A siren and a spoken alert will.</p>
+        <p class="build-aside">Why I built it: a phone on silent in another room won't wake anyone up. A siren will.</p>
         <p class="build-aside"><a href="/builds/earthquake-siren-alerts/" style="color:var(--accent);">Read the full build log &rarr;</a></p>
       </div>
       <details>
@@ -704,7 +704,7 @@
         <div class="details-body">
           <p><strong>Safety Integration:</strong></p>
           <ul>
-            <li>High-fidelity neural voice synthesis driven by <code>edge-tts</code> using Philippine English (with automatic offline fallback) played directly to a hardware speaker.</li>
+            <li>High-fidelity neural voice synthesis driven by <code>edge-tts</code> using Philippine English (warning phrases are saved on the board, so they play without internet) played directly to a hardware speaker.</li>
             <li>Dedicated Android sensor gateway dispatches real-time webhooks to the edge server upon detecting seismic broadcast alerts.</li>
             <li>Automated sirens sound immediately with debounced false-positive protection, cutting through noisy environments.</li>
             <li>Mute schedule matrix suppresses routine operational audio milestones during nighttime sleeping hours while keeping emergency sirens armed 24/7.</li>
@@ -794,7 +794,7 @@
           <li>• Integrated top exhaust fan mount &amp; tidy DC barrel / terminal bus</li>
           <li>• Fabricated in-house via <a href="/3d-printing/" style="color:var(--accent);">RM 3D Workshop</a></li>
         </ul>
-        <a href="https://www.facebook.com/messages/t/1223528970839245" class="btn btn-outline" target="_blank" rel="noopener">
+        <a href="https://m.me/RMDigitalGSC" class="btn btn-outline" target="_blank" rel="noopener">
           Ask About a Custom Rack Build
         </a>
         <p class="build-aside"><a href="/builds/3d-printed-5u-rack/" style="color:var(--accent);">Read the full build log &rarr;</a></p>
@@ -975,7 +975,7 @@
 
     <div class="faq-block reveal">
       <h3 class="faq-q">How can we work together?</h3>
-      <div class="faq-a">Message me on <a href="https://www.facebook.com/messages/t/1223528970839245" target="_blank" rel="noopener" style="color:var(--accent);">Facebook Messenger</a> (<a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener" style="color:var(--accent);">RM Digital GSC</a>) or email <a href="mailto:rmdonesa@gmail.com" style="color:var(--accent);">rmdonesa@gmail.com</a> with what you have in place and what you want to achieve. You can also browse my code on <a href="https://github.com/RMDonesa" target="_blank" rel="noopener" style="color:var(--accent);">GitHub</a>.</div>
+      <div class="faq-a">Message me on <a href="https://m.me/RMDigitalGSC" target="_blank" rel="noopener" style="color:var(--accent);">Facebook Messenger</a> (<a href="https://www.facebook.com/RMDigitalGSC/" target="_blank" rel="noopener" style="color:var(--accent);">RM Digital GSC</a>) or use <a href="/quote/" style="color:var(--accent);">the quote form</a> with what you have in place and what you want to achieve. You can also browse my code on <a href="https://github.com/RMDonesa" target="_blank" rel="noopener" style="color:var(--accent);">GitHub</a>.</div>
     </div>
   </section>
 
@@ -1036,7 +1036,9 @@
   </div>
 </footer>
 
-  <script src="/assets/portfolio/chat-kb.js?v=78252df8" defer></script>
-  <script src="/assets/portfolio/chat-widget.js?v=01eaffc2" defer></script>
+  <script src="/assets/portfolio/chat-kb.js?v=31be671d" defer></script>
+  <script src="/assets/portfolio/chat-match.js?v=b3dd655a" defer></script>
+  <script src="/assets/portfolio/chat-widget.js?v=55b49496" defer></script>
+  <script src="/assets/portfolio/nav-menu.js?v=0c4f9085" defer></script>
 </body>
 </html>

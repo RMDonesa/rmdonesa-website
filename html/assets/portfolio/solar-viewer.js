@@ -22,7 +22,7 @@
     { id: 'overview', name: 'Overview', az: 0.22, el: 0.32, dist: 6.4, spec: 'Complete loop: PV array feeds the hybrid inverter while the Orange Pi polls core temp and triggers cooling over LAN.' },
     { id: 'solar-panel', name: 'Solar Panel', az: -0.58, el: 0.34, dist: 4.5, spec: 'PV strings feed high-voltage DC into the inverter MPPT inputs; peak midday irradiance drives peak inverter heat.' },
     { id: 'hybrid-inverter', name: 'Hybrid Inverter', az: 0.08, el: 0.22, dist: 3.9, spec: 'GoodWe hybrid inverter with aluminum heatsink fins. Core temperature is polled every 300s over local LAN.' },
-    { id: 'exhaust-fan', name: 'Exhaust Fan', az: 0.75, el: 0.26, dist: 4.2, spec: 'External exhaust fan switches on at >=55°C and holds until <=50°C, cutting peak core temp by ~15°C.' },
+    { id: 'exhaust-fan', name: 'Exhaust Fan', az: 0.75, el: 0.26, dist: 4.2, spec: 'External exhaust fan switches on at 55°C and runs in 10-minute rounds, cutting peak core temp by ~15°C.' },
     { id: 'opi-controller', name: 'Orange Pi + LAN', az: 0.55, el: 0.42, dist: 3.8, spec: 'Orange Pi Zero 3 runs the local dashboard and toggles Tuya smart plugs directly on LAN port 6668 (zero cloud lag).' },
   ];
 
@@ -120,7 +120,7 @@
     const labelEl = hud.querySelector('#sol-label');
 
     function syncState() {
-      const targetFan = autoCool && (preset.rawTemp >= 55 || (fanOn && preset.rawTemp > 50));
+      const targetFan = autoCool && preset.rawTemp >= 55;
       fanOn = targetFan;
       const targetTemp = fanOn ? preset.rawTemp - 15 : preset.rawTemp;
       tempCur = targetTemp;

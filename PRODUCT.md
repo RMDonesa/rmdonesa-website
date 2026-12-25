@@ -25,7 +25,7 @@ Both hardware automation and additive manufacturing are built and tested on Rey'
 - **Base:** General Santos City, South Cotabato, Philippines (on-site around GenSan, Polomolok, Koronadal, Alabel / Region XII; remote worldwide).
 - **Fulfillment (RM 3D):** Dedicated home-based technical workshop; local delivery via Maxim/Lalamove, agreed GenSan mall meetups, or J&T Express / LBC nationwide.
 - **Primary contact channels:**
-  - Facebook Messenger (3D printing & local inquiries): `https://www.facebook.com/messages/t/1223528970839245`
+  - Facebook Messenger (3D printing & local inquiries): `https://m.me/RMDigitalGSC`
   - Facebook Page: `https://www.facebook.com/RMDigitalGSC/` (`RM Digital GSC`)
   - Email: `rmdonesa@gmail.com`
   - Code / technical portfolio: `https://github.com/RMDonesa`

@@ -1,4 +1,4 @@
-/* Emergency alert chain: steps light up in order, ending in a siren + voice "waveform".
+/* Emergency alert chain: steps light up in order, ending in a siren "waveform".
    Mount: <div class="viz" id="siren-viz"></div> */
 (function () {
   'use strict';
@@ -10,8 +10,7 @@
     ['Phone', 'Android receives the quake / emergency broadcast'],
     ['Webhook', 'gateway posts it to the edge server on the LAN'],
     ['Debounce', 'duplicates and test alerts are filtered out'],
-    ['Siren relay', 'high-dB siren on, even inside quiet hours'],
-    ['Voice', 'edge-tts reads the alert in Philippine English']
+    ['Siren', 'loud siren on the speaker, even inside quiet hours']
   ];
 
   var html = '<div class="viz-head"><span class="viz-label">Alert chain · under 2 seconds end to end</span>' +
@@ -24,7 +23,7 @@
   html += '</div><div class="readouts">' +
     '<div class="readout"><span>Routine audio</span><b>muted at night</b></div>' +
     '<div class="readout"><span>Emergency siren</span><b class="ok">armed 24/7</b></div>' +
-    '<div class="readout"><span>Voice fallback</span><b>offline TTS</b></div></div>';
+    '<div class="readout"><span>Siren path</span><b>local network</b></div></div>';
   root.innerHTML = html;
 
   var items = root.querySelectorAll('#sr-chain li');

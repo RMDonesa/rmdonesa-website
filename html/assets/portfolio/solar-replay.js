@@ -1,14 +1,14 @@
 /* Solar day replay: one real day of 5-minute readings from my GoodWe system (Orange Pi log).
    Data: /assets/portfolio/solar-day.json (exported from solar_data.csv, nothing else).
    Fan state and alerts are worked out in the browser from those readings with the live rules:
-   fan on at 55°C, off at 50°C, 10-minute minimum run. Alert thresholds are simplified.
+   fan on at 55°C for 10 minutes, rest 5 minutes, then check again. Alert thresholds are simplified.
    Mount: <div class="viz" id="solar-replay"></div>  (needs motion.css; PF from motion.js is optional) */
 (function () {
   'use strict';
   var root = document.getElementById('solar-replay');
   if (!root) return;
   var SRC = '/assets/portfolio/solar-day.json';
-  var FAN_ON = 55, FAN_OFF = 50, HOLD = 10, HI_DISCHARGE = -2000, PEAK_SUN = 7000;
+  var FAN_ON = 55, RUN = 10, REST = 5, HI_DISCHARGE = -2000, PEAK_SUN = 7000;
   var reduced = !!(window.PF && window.PF.reduced);
   var $ = function (id) { return document.getElementById(id); };
 
@@ -24,14 +24,13 @@
 
   // turn raw rows into points with fan state and the alerts the rules would raise
   function prepare(d) {
-    var pts = [], fan = false, onFor = 0, full = false, peak = false, dis = false, solar = false;
+    var pts = [], fan = false, fanEnd = 0, full = false, peak = false, dis = false, solar = false;
     d.rows.forEach(function (r) {
       var p = { t: r[0], m: +r[0].slice(0, 2) * 60 + +r[0].slice(3), pv: r[1] || 0, soc: r[2], batt: r[3] || 0,
         grid: r[4] || 0, load: r[5] || 0, gen: r[6] || 0, temp: r[7], ev: [] };
       if (p.temp != null) {
-        if (!fan && p.temp >= FAN_ON) { fan = true; onFor = 0; p.ev.push(['info', 'Inverter at ' + p.temp + '°C: fan ON over LAN']); }
-        else if (fan && onFor >= HOLD && p.temp <= FAN_OFF) { fan = false; p.ev.push(['ok', 'Inverter back to ' + p.temp + '°C: fan off']); }
-        if (fan) onFor += d.interval_min;
+        if (fan && p.m >= fanEnd) { fan = false; p.ev.push(['ok', 'Fan run finished at ' + p.temp + '°C']); }
+        else if (!fan && p.temp >= FAN_ON && p.m >= fanEnd + REST) { fan = true; fanEnd = p.m + RUN; p.ev.push(['info', 'Inverter at ' + p.temp + '°C: fan ON over LAN']); }
       }
       p.fan = fan;
       if (!solar && p.pv > 50) { solar = true; p.ev.push(['ok', 'Solar producing']); }
@@ -85,7 +84,7 @@
       '<div class="readout"><span>Inverter</span><b id="sr-temp">--</b></div></div>' +
       '<div class="evlog" id="sr-log" aria-live="polite"></div>' +
       '<p class="viz-note"><b>Real data:</b> 5-minute readings my Orange Pi logged from a GoodWe hybrid inverter on ' + fmtDate(d.date) +
-      '. The fan and alert events are worked out from those readings using my live rules (fan on at 55°C, off at 50°C). ' +
+      '. The fan and alert events are worked out from those readings using my live rules (fan on at 55°C, 10 minutes on, 5 off). ' +
       'Solar, battery, grid and load are available from most inverter brands; inverter temperature depends on the brand.</p>';
 
     var range = $('sr-range'), timer = null;

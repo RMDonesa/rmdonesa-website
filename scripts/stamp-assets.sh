@@ -8,7 +8,10 @@ cd "$(dirname "$0")/.."
 
 # Files under html/ to stamp. Add a path here when another shared asset needs it.
 ASSETS=(
+  assets/portfolio/studio.css
+  assets/portfolio/nav-menu.js
   assets/portfolio/chat-kb.js
+  assets/portfolio/chat-match.js
   assets/portfolio/chat-widget.js
   assets/portfolio/chat-widget.css
   assets/portfolio/demo-motion.js
@@ -27,6 +30,9 @@ ASSETS=(
   assets/portfolio/demos.css
   automation/js/failover-sim.js
   automation/js/thermal.js
+  automation/js/siren.js
+  assets/portfolio/solar-replay.js
+  quote/quote.js
 )
 
 check=0

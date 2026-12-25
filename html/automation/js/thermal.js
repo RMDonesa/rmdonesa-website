@@ -1,5 +1,5 @@
 /* Inverter cooling chart: one sunny day, with and without the fan logic.
-   Fan thresholds (on 55°C, off 50°C, 10-min hold) match the controller; warn 60°C and critical 65°C are reference lines.
+   Fan thresholds (on at 55°C, 10 min on, 5 min rest) match the controller; warn 60°C and critical 65°C are reference lines.
    The temperature curve itself is modelled, and the note under the chart says so.
    Mount: <div class="viz" id="thermal-viz"></div> */
 (function () {
@@ -8,21 +8,20 @@
   if (!root || !window.PF) return;
   var PF = window.PF;
 
-  var START = 6 * 60, END = 18 * 60, ON = 55, OFF = 50, HOLD = 10, WARN = 60, CRIT = 65;
+  var START = 6 * 60, END = 18 * 60, ON = 55, RUN = 10, REST = 5, WARN = 60, CRIT = 65;
   // wider canvas on desktop so labels stay a readable size
   var VW = root.clientWidth > 620 ? 600 : 330;
   var X0 = 34, X1 = VW - 8, Y0 = 12, Y1 = 172, TMIN = 25, TMAX = 70;
 
   // first-order thermal model: core temp chases a sun-driven target
   function simulate(fanLogic) {
-    var T = 31, fan = false, onFor = 0, cool = 0, out = [];
+    var T = 31, fan = false, fanEnd = -REST, cool = 0, out = [];
     for (var m = START; m <= END; m++) {
       var h = m / 60;
       var target = 31 + 34 * Math.exp(-Math.pow((h - 13) / 2.6, 2));
       if (fanLogic) {
-        if (!fan && T >= ON) { fan = true; onFor = 0; }
-        else if (fan && onFor >= HOLD && T <= OFF) fan = false;
-        if (fan) onFor++;
+        if (fan && m >= fanEnd) fan = false;
+        else if (!fan && T >= ON && m >= fanEnd + REST) { fan = true; fanEnd = m + RUN; }
         cool += ((fan ? 22 : 0) - cool) / 6; // airflow takes a few minutes to bite
         target -= cool;
       }
@@ -69,7 +68,7 @@
     '<svg viewBox="0 0 ' + VW + ' 194" role="img" aria-label="Chart of inverter temperature from 6am to 6pm. With the fan logic the peak stays near 55°C; without it the peak reaches the 65°C critical line.">' +
     '<g id="th-bands">' + bands(withFan) + '</g>' +
     hline(CRIT, 'critical 65°', 'var(--fault)') + hline(WARN, 'warn 60°', 'var(--warn)') +
-    hline(ON, 'fan on 55°', 'var(--accent)', true) + hline(OFF, 'fan off 50°', '#64748b', true) +
+    hline(ON, 'fan on 55°', 'var(--accent)', true) +
     ticks +
     '<path id="th-nofan" d="' + line(noFan) + '" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/>' +
     '<path id="th-fan" d="' + line(withFan) + '" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>' +
@@ -84,7 +83,7 @@
     '<div class="readout"><span>Fan relay</span><b><i id="th-relay" style="font-style:normal">--</i> <svg id="th-spin" viewBox="0 0 24 24" aria-hidden="true" style="display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em"><path fill="currentColor" d="M12 10.5C9 8 9 3 12 2c3 1 3 6 0 8.5zM13.3 12.7c3.600-1.3 7.900 1.200 7.3 4.3-2.400 2.100-6.7-.4-7.3-4.3zM10.7 12.7c-.6 3.900-4.900 6.400-7.3 4.3-.6-3.100 3.7-5.600 7.3-4.3z"/></svg></b></div>' +
     '<div class="readout"><span>Alert</span><b id="th-alert">--</b></div></div>' +
     '<p class="viz-note"><b>Solid line:</b> with the fan logic. <b>Dashed:</b> same day, no fan. Shaded = fan running. ' +
-    'The curve is modelled to show the behaviour; the thresholds and the 10-minute hold are the real controller settings.</p>';
+    'The curve is modelled to show the behaviour; the 55°C start, 10-minute runs and 5-minute rests are the real controller settings.</p>';
 
   var range = document.getElementById('th-range');
   var fanOn = true;
@@ -103,7 +102,7 @@
     $('th-relay').className = p.fan ? 'ok' : '';
     $('th-spin').style.color = p.fan ? 'var(--ok)' : 'var(--border-strong)';
     if (spin) { if (p.fan) spin.play(); else spin.pause(); }
-    var a = p.T >= CRIT ? 'siren + push' : p.T >= WARN ? 'warning push' : 'none';
+    var a = p.T >= CRIT ? 'priority push' : p.T >= WARN ? 'warning push' : 'none';
     $('th-alert').textContent = a;
     $('th-alert').className = p.T >= CRIT ? 'fault' : p.T >= WARN ? 'warn' : 'ok';
     $('th-cursor').setAttribute('x1', x(p.m)); $('th-cursor').setAttribute('x2', x(p.m));

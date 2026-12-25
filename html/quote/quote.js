@@ -14,6 +14,10 @@
   if (!form || !statusEl || !submitBtn) return;
 
   const MESSENGER_BASE = 'https://m.me/RMDigitalGSC';
+  const CHECK_WAIT_MS = 10000; // after this, a missing Turnstile check counts as blocked
+  let checkFailed = false;
+  window.rmQuoteCheckFailed = () => { checkFailed = true; return true; };
+  window.rmQuoteCheckOk = () => { checkFailed = false; };
 
   const params = new URLSearchParams(window.location.search);
   const preset = (params.get('service') || '').toLowerCase();
@@ -22,7 +26,13 @@
     serviceEl.value = preset;
   }
   const detailsEl = document.getElementById('details');
-  const presetDetails = (params.get('details') || '').trim();
+  // A question typed in the chat arrives through sessionStorage, not the address bar.
+  let chatDetails = '';
+  try {
+    chatDetails = sessionStorage.getItem('rmQuoteDetails') || '';
+    sessionStorage.removeItem('rmQuoteDetails');
+  } catch { /* storage blocked */ }
+  const presetDetails = (chatDetails || params.get('details') || '').trim();
   if (detailsEl && presetDetails && !detailsEl.value) {
     detailsEl.value = presetDetails.slice(0, 1000);
   }
@@ -70,69 +80,67 @@
     statusEl.textContent = msg;
   }
 
-  function buildMessengerSummary(quoteId, serviceLabel, payload) {
+  function buildSummary(quoteId, serviceLabel, payload) {
     const snippet = payload.details.length > 240
       ? payload.details.slice(0, 237).trimEnd() + '...'
       : payload.details;
-    const lines = [
-      'Hi! I just submitted Quote #' + quoteId + ' on rmdonesa.com',
+    return [
+      quoteId ? 'Hi! I just submitted Quote #' + quoteId + ' on rmdonesa.com' : 'Hi! I would like a quote (from rmdonesa.com)',
       'Service: ' + serviceLabel,
       'Name: ' + payload.name,
       'Location: ' + payload.location,
       'Details: ' + snippet,
-    ];
-    return lines.join('\n');
+    ].join('\n');
   }
 
-  function renderMessengerSuccess(msg, quoteId, serviceLabel, payload) {
-    const summary = buildMessengerSummary(quoteId, serviceLabel, payload);
-    const messengerHref = MESSENGER_BASE + '?text=' + encodeURIComponent(summary);
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+  }
 
-    statusEl.className = 'form-status is-visible is-ok';
-    statusEl.textContent = '';
-
+  // Message plus buttons that carry the typed request to Messenger (or email).
+  function renderHandoff(kind, msg, summary, withEmail) {
+    setStatus(kind, '');
     const p = document.createElement('p');
     p.style.margin = '0';
     p.textContent = msg;
-    statusEl.appendChild(p);
 
     const actions = document.createElement('div');
     actions.className = 'messenger-handoff';
-
-    const openLink = document.createElement('a');
-    openLink.href = messengerHref;
-    openLink.target = '_blank';
-    openLink.rel = 'noopener';
-    openLink.className = 'btn btn-primary';
-    openLink.textContent = 'Continue in Messenger';
-    actions.appendChild(openLink);
-
+    const addLink = (label, href, cls) => {
+      const a = document.createElement('a');
+      a.href = href;
+      a.className = 'btn ' + cls;
+      a.textContent = label;
+      if (!href.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener'; }
+      actions.appendChild(a);
+    };
+    addLink('Continue in Messenger', MESSENGER_BASE + '?text=' + encodeURIComponent(summary), 'btn-primary');
+    const mail = document.querySelector('.alt-contact a[href^="mailto:"]');
+    if (withEmail && mail) {
+      addLink('Send by email', mail.getAttribute('href') + '?subject=' + encodeURIComponent('Quote request') + '&body=' + encodeURIComponent(summary), 'btn-outline');
+    }
     const copyBtn = document.createElement('button');
     copyBtn.type = 'button';
     copyBtn.className = 'btn btn-outline';
     copyBtn.textContent = 'Copy quote message';
     copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(summary);
-        copyBtn.textContent = 'Copied! Paste in Messenger';
-      } catch {
-        const ta = document.createElement('textarea');
-        ta.value = summary;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        copyBtn.textContent = 'Copied! Paste in Messenger';
-      }
-      setTimeout(() => {
-        copyBtn.textContent = 'Copy quote message';
-      }, 3000);
+      await copyText(summary);
+      copyBtn.textContent = 'Copied! Paste in Messenger';
+      setTimeout(() => { copyBtn.textContent = 'Copy quote message'; }, 3000);
     });
     actions.appendChild(copyBtn);
-
-    statusEl.appendChild(actions);
+    statusEl.append(p, actions);
   }
 
   function resetTurnstile() {
@@ -147,28 +155,37 @@
     if (!form.reportValidity()) return;
 
     const fd = new FormData(form);
-    const token = (fd.get('cf-turnstile-response') || '').toString().trim();
-    if (!token) {
-      setStatus('is-err', 'Please wait for the verification check to finish, then try again.');
+    const val = (key) => (fd.get(key) || '').toString().trim();
+    const blank = ['name', 'location', 'details'].find((key) => !val(key));
+    if (blank) {
+      setStatus('is-err', 'Please fill in your name, location, and project details.');
+      form.elements[blank].focus();
       return;
     }
 
-    const serviceLabel = serviceEl && serviceEl.selectedOptions[0]
-      ? serviceEl.selectedOptions[0].textContent.trim()
-      : (fd.get('service') || '').toString().trim();
-
+    const serviceLabel = serviceEl ? serviceEl.selectedOptions[0].textContent.trim() : val('service');
+    const token = val('cf-turnstile-response');
     const payload = {
-      service: (fd.get('service') || '').toString().trim(),
-      location: (fd.get('location') || '').toString().trim(),
-      name: (fd.get('name') || '').toString().trim(),
-      phone: (fd.get('phone') || '').toString().trim(),
-      email: (fd.get('email') || '').toString().trim(),
-      contact_pref: (fd.get('contact_pref') || '').toString().trim(),
-      details: (fd.get('details') || '').toString().trim(),
+      service: val('service'),
+      location: val('location'),
+      name: val('name'),
+      phone: val('phone'),
+      email: val('email'),
+      contact_pref: val('contact_pref'),
+      details: val('details'),
       website: (fd.get('website') || '').toString(),
-      source_page: document.referrer || window.location.href,
+      source_page: document.referrer || window.location.origin + window.location.pathname,
       'cf-turnstile-response': token,
     };
+
+    if (!token) {
+      if (checkFailed || performance.now() > CHECK_WAIT_MS) {
+        renderHandoff('is-err', 'The verification check is not loading on your connection. Please send your request this way instead. What you typed is already filled in.', buildSummary('', serviceLabel, payload), true);
+      } else {
+        setStatus('is-err', 'The verification check is still loading. Please try again in a few seconds.');
+      }
+      return;
+    }
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
@@ -183,25 +200,20 @@
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         const okMsg = data.message || 'Quote request received. I will get back to you shortly.';
-        if (payload.contact_pref === 'Messenger' && data.id) {
-          renderMessengerSuccess(okMsg, data.id, serviceLabel, payload);
-        } else {
-          setStatus('is-ok', okMsg);
-        }
+        if (data.handoff) renderHandoff('is-ok', okMsg, buildSummary(data.id, serviceLabel, payload), false);
+        else setStatus('is-ok', okMsg);
         form.reset();
-        if (serviceEl && validServices.includes(preset)) {
-          serviceEl.value = preset;
-        }
+        if (serviceEl && validServices.includes(preset)) serviceEl.value = preset;
         syncContactRequirements();
-        resetTurnstile();
+      } else if (data.handoff || res.status >= 500 || !data.error) {
+        renderHandoff('is-err', data.error || 'Your request could not be sent. Please send it this way instead.', buildSummary('', serviceLabel, payload), true);
       } else {
-        setStatus('is-err', data.error || 'Could not send request. Please try again or email rmdonesa@gmail.com.');
-        resetTurnstile();
+        setStatus('is-err', data.error);
       }
     } catch {
-      setStatus('is-err', 'Network error while sending. Please try again or email rmdonesa@gmail.com.');
-      resetTurnstile();
+      renderHandoff('is-err', 'Network error while sending. Please try again, or send it this way.', buildSummary('', serviceLabel, payload), true);
     } finally {
+      resetTurnstile();
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send Quote Request';
     }

@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 require_once dirname(__DIR__, 2) . '/lib/env.php';
+require_once dirname(__DIR__, 2) . '/lib/quote_store.php';
 
 function respond(int $code, array $payload): void
 {
@@ -38,7 +39,8 @@ if (trim((string)($input['website'] ?? '')) !== '') {
 
 $clientIp = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? 'unknown';
 
-// Basic per-IP rate limit: 5 requests per 10 minutes.
+// Basic per-IP rate limit: 5 requests per 10 minutes. Counted further down, once the
+// form is complete, so a customer fixing a typo is not locked out.
 $rateFile = sys_get_temp_dir() . '/rmd_quote_' . hash('sha256', $clientIp) . '.json';
 $now = time();
 $hits = [];
@@ -51,8 +53,6 @@ if (is_readable($rateFile)) {
 if (count($hits) >= 5) {
     respond(429, ['ok' => false, 'error' => 'Too many requests. Please wait a few minutes or email rmdonesa@gmail.com.']);
 }
-$hits[] = $now;
-@file_put_contents($rateFile, json_encode($hits), LOCK_EX);
 
 $serviceMap = [
     'solar' => 'Solar Automation & Monitoring',
@@ -110,6 +110,9 @@ if ($token === '' || strlen($token) > 2048) {
     respond(403, ['ok' => false, 'error' => 'Verification check failed. Please reload and try again.']);
 }
 
+$hits[] = $now;
+@file_put_contents($rateFile, json_encode($hits), LOCK_EX);
+
 $ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
 curl_setopt_array($ch, [
     CURLOPT_POST => true,
@@ -154,43 +157,18 @@ $record = [
     'ip' => $clientIp,
 ];
 
-// Save local backup outside web root (data/quotes.jsonl, gitignored).
+// Keep a copy outside the web root (data/, gitignored), then alert through n8n.
 $dataDir = dirname(__DIR__, 2) . '/data';
-if (!is_dir($dataDir)) {
-    @mkdir($dataDir, 0750, true);
-}
-@file_put_contents(
-    $dataDir . '/quotes.jsonl',
-    json_encode($record, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n",
-    FILE_APPEND | LOCK_EX
-);
+$saved = quote_append($dataDir . '/quotes.jsonl', $record);
+$forwarded = quote_forward($record, env('QUOTE_WEBHOOK_URL'), env('QUOTE_WEBHOOK_SECRET'));
 
-// Forward to n8n webhook if configured.
-$webhookUrl = env('QUOTE_WEBHOOK_URL');
-if ($webhookUrl !== '') {
-    $headers = ['Content-Type: application/json'];
-    $webhookSecret = env('QUOTE_WEBHOOK_SECRET');
-    if ($webhookSecret !== '') {
-        $headers[] = 'X-Quote-Secret: ' . $webhookSecret;
-    }
-    $wh = curl_init($webhookUrl);
-    curl_setopt_array($wh, [
-        CURLOPT_POST => true,
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT => 8,
-        CURLOPT_HTTPHEADER => $headers,
-        CURLOPT_POSTFIELDS => json_encode($record, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
-    ]);
-    curl_exec($wh);
-    curl_close($wh);
+if (!$saved) {
+    error_log('quote ' . $record['id'] . ': could not be saved to data/quotes.jsonl');
+}
+if (!$forwarded) {
+    error_log('quote ' . $record['id'] . ': the n8n webhook did not accept it');
+    quote_append($dataDir . '/quotes-unsent.jsonl', $record);
 }
 
-$okMessage = $contactPref === 'Messenger'
-    ? 'Thanks, ' . $name . '! Quote #' . $record['id'] . ' is saved. Tap below to open Messenger and send it directly.'
-    : 'Thanks, ' . $name . '! Your quote request is in. I will reach out via ' . $contactPref . ' soon.';
-
-respond(200, [
-    'ok' => true,
-    'id' => $record['id'],
-    'message' => $okMessage,
-]);
+[$code, $answer] = quote_answer($saved, $forwarded, $record);
+respond($code, $answer);
