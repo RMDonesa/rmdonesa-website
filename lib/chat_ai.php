@@ -15,18 +15,18 @@ function chat_facts(): array
 }
 
 /** The visitor's own questions only: earlier replies come from the browser and could be faked. */
-function chat_body(array $facts, string $question, array $earlier, bool $reyIsAway): array
+function chat_body(array $facts, string $question, array $earlier): array
 {
     $list = '';
     foreach ($facts as $fact) {
         $list .= "\n[{$fact['id']}] {$fact['question']}\n{$fact['answer']}\n";
     }
     $clean = fn(string $s): string => str_replace(['<', '>'], ' ', $s);
-    $text = 'Rey is ' . ($reyIsAway ? 'away now and replies from 9 AM' : 'available now') . ".\n";
+    $text = '';
     foreach ($earlier as $one) {
         $text .= '<earlier_question>' . $clean($one) . "</earlier_question>\n";
     }
-    $text .= '<question>' . $clean($question) . '</question>';
+    $text .= '<question>' . $clean($question) . "</question>\nWrite the reply in the language of the question.";
 
     return [
         'model' => CHAT_MODEL,
@@ -37,7 +37,7 @@ function chat_body(array $facts, string $question, array $earlier, bool $reyIsAw
             'cache_control' => ['type' => 'ephemeral'],
         ]],
         'output_config' => [
-            'effort' => 'low',
+            'effort' => 'medium', // low was shyer and once said Rey was still at work
             'format' => ['type' => 'json_schema', 'schema' => [
                 'type' => 'object',
                 'properties' => [
@@ -100,7 +100,7 @@ function chat_read(mixed $raw, int $status): ?array
 
 function chat_numbers(string $text): array
 {
-    preg_match_all('/\d+(?:[.,:]\d+)*/', $text, $m);
+    preg_match_all('/\d+(?:[.,:]\d+)*/', preg_replace('/\b3-?D\b/i', '', $text), $m); // "3D" is a word
     return $m[0];
 }
 
@@ -110,13 +110,18 @@ function chat_guard(string $reply, array $facts, string $visitorText): string
     if (trim($reply) === '' || mb_strlen($reply) > 900) {
         return 'length';
     }
-    if (preg_match('/₱|\$|\b(php|pesos?|piso|usd|dollars?)\b/iu', $reply)) {
+    if (preg_match('/₱|\$|\b(php|pesos?|piso(?!\s*wi-?fi)|usd|dollars?)\b/iu', $reply)) {
         return 'money';
     }
-    if (preg_match('/\b(discount\w*|promo\w*|tawad|refund\w*|guarantee\w*|garantisado|sigurado)\b|%\s*(off|less)/iu', $reply)) {
+    if (preg_match('/\b(discount\w*|promo\w*|tawad|refund\w*|guarantee\w*|garantisado)\b|%\s*(off|less)/iu', $reply)) {
         return 'promise';
     }
-    if (preg_match('~https?:|www\.|\S@\S|\b[a-z0-9-]+\.(com|ph|net|me)\b~i', $reply)) {
+    // Which ways to pay are accepted is not in the facts, so nothing may sound like a yes to one.
+    $ways = '/\b(g-?cash|maya|paymaya|credit card|debit card|card|bank|bdo|bpi|paypal|crypto|cheque|check)\b/iu';
+    if ((preg_match($ways, $visitorText) && preg_match('/^\W*(yes|opo|oo|sure|pwede|puwede)\b/iu', $reply)) || preg_match('/\b(g-?cash|paymaya|paypal)\b/iu', $reply)) {
+        return 'payment';
+    }
+    if (preg_match('~https?:|www\.|\S@\S|\b[a-z0-9-]+\.(com|ph|net|me)\b~i', preg_replace('~\brmdonesa\.com\b(?!/)~i', 'this site', $reply))) {
         return 'link';
     }
     $count = 'one|two|three|four|five|six|seven|eight|nine|ten|isa|dalawa|tatlo|apat|lima|anim|pito|walo|siyam|sampu|isang|dalawang|tatlong|apat na|limang';
@@ -145,7 +150,13 @@ function chat_result(array $answer, array $facts, string $visitorText): array
     if ($status !== 'unsure') {
         // A number counts only when it comes from a topic the reply names; the reply hours always do.
         $used = array_filter($facts, fn($f) => $f['id'] === 'hours' || in_array($f['id'], $topics, true));
-        $why = chat_guard($answer['reply'], $used, $visitorText);
+        $reply = $answer['reply'];
+        if ($status === 'wifi_help') { // may repeat the amount the customer says they paid
+            foreach (chat_numbers($visitorText) as $n) {
+                $reply = preg_replace('/(?<![\d.,])₱?\s?' . preg_quote($n, '/') . '(?![\d.,]\d)(\s*(pesos?|piso|php))?/iu', ' ', $reply);
+            }
+        }
+        $why = chat_guard($reply, $used, $visitorText);
         if ($why !== '') {
             error_log('chat: reply held back (' . $why . ')');
             $status = 'unsure';

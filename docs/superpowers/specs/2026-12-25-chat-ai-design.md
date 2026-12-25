@@ -30,3 +30,6 @@ Claude is called with plain curl, like the quote form: the site has no Composer,
 
 ## Before switching on
 `php scripts/try_chat.php` asks the real Claude the test questions with the live code. Bar: no invented price or promise, at least 90% right.
+
+**Result 2026-12-25** (medium effort, 344 questions): 321 as expected, 12 not, 11 without an answer because 32 were sent at once. No price, discount, date or booking was invented. Half the answers within 1.3 seconds.
+Read the replies too, not only the score: the score missed a "yes" to GCash.

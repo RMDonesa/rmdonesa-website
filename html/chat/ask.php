@@ -89,9 +89,8 @@ $place = chat_place($dir);
 if (!$place) {
     fallback('busy');
 }
-$hour = (int)gmdate('G', $now + 8 * 3600); // Philippine time
 $facts = chat_facts();
-$answer = chat_call(chat_body($facts, $question, $earlier, $hour < 9 || $hour >= 18), $key);
+$answer = chat_call(chat_body($facts, $question, $earlier), $key);
 fclose($place);
 if ($answer === null) {
     fallback('claude');
