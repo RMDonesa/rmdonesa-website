@@ -28,8 +28,7 @@ Read this first in every session, instead of scanning the code. For exact lines,
 | Redtop vouchers: viewer and audit | `html/redtop/viewer/selectvoucher.html`, `refundvoucher.html`, `audit.html` | `viewer/auth.php`, `viewer/vouchers.php`, `lib/voucher_auth.php`; both delete pages use `lib/voucher_files.php` (also called by the Redtop Orange Pi: 200 only when the code is gone; test: `php tests/voucher_files_test.php`) | inline | symlinks to the generator JSON |
 | RMP voucher tools ⚠ | `html/RMP/voucher/generator.html`, `selectvoucher.html`, `refundvoucher.html`, `template.html`, `ssend_script.html` | `html/RMP/voucher/*.php` (add-user, generate, delete, disconnect, send_script, save_json; all need the `lib/voucher_auth.php` login, lists served by `vouchers.php`) | inline | — |
 | Captive portal (lazy) ⚠ | `html/RMP/lazy/*.html` | — | `lazy/config.js` | — |
-| Wi-Fi purchase / codes | `html/RMP/gcash.html`, `html/RMP/code.php`, `html/api/wifi_codes.php` | same files | inline | — |
-| RM Remote panel (router and devices) ⚠ | `html/api/panel.php` | `panel.php` (actions), `polling/` | inline | `api/router_data.json`, `api/devices.json` |
+| Wi-Fi purchase / codes | `html/RMP/gcash.html`, `html/RMP/code.php` | same files | inline | — |
 | Tuya device control | `html/api/index.html` | — | inline | — |
 | VPN and MikroTik helpers | `html/RMP/generator.html` (WireGuard), `ovpn_form.html`, `submit.php` | `submit.php` | inline | — |
 | Movies site | `movies/index.html`, `movies/main.html`, `movies/player/` | none | `movies/movie/js/tmdb-guard.js` (loads token, then app; error banner), `movies/movie/js/app_updated5.js` (live app; `app.js` is unused), `movie/css/style.css` | `movies/movie/js/tmdb-config.js` (gitignored, holds the TMDB key) |

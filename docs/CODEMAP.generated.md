@@ -57,8 +57,6 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/RMP/voucher/css/voucher.css` | 68 |  |
 | `html/api/generator.html` | 57 | ID Code Generator |
 | `html/api/index.html` | 111 | Tuya Device Control |
-| `html/api/panel.php` | 736 | RM Remote |
-| `html/api/wifi_codes.php` | 111 | RM Wifi Codes |
 | `html/assets/portfolio/article.css` | 118 |  |
 | `html/assets/portfolio/chat-kb.js` | 345 |  |
 | `html/assets/portfolio/chat-match.js` | 96 |  |
@@ -165,29 +163,6 @@ Feature-level map: `docs/CODEMAP.md`.
 | `tests/quote_store_test.php` | 35 |  |
 | `tests/solar-demo-model.test.js` | 68 |  |
 | `tests/voucher_files_test.php` | 61 |  |
-
-
-## html/api/panel.php (736 lines)
-
-**Functions**
-
-- 279 `checkAdmin()`
-- 297 `renderDevices()`
-- 328 `getDeviceTypeText()`
-- 332 `generateButtonsHTML()`
-- 536 `showNotification()`
-- 561 `openScriptModal()`
-- 592 `copyScript()`
-- 614 `closeModal()`
-- 694 `showTab()`
-- 711 `copyCode()`
-
-
-## html/api/wifi_codes.php (111 lines)
-
-**Functions**
-
-- 99 `copyCode()`
 
 
 ## html/quote/submit.php (175 lines)
