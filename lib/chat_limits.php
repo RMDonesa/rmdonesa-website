@@ -1,14 +1,13 @@
 <?php
 declare(strict_types=1);
 
-// Limits, the visitor's pass, and the list of unanswered questions for the AI chat.
+// Limits and the visitor's pass for the AI chat.
 // Everything is kept in data/chat/ (outside the web root, gitignored).
 
 const CHAT_PER_VISITOR = 20;   // questions a day
 const CHAT_PER_DAY = 300;      // whole site
 const CHAT_AT_ONCE = 2;        // PHP has 5 workers, shared with the voucher tools
 const CHAT_PASS_SECONDS = 7200;
-const CHAT_KEEP_DAYS = 30;
 
 function chat_pass_make(string $secret, int $now): string
 {
@@ -70,29 +69,4 @@ function chat_place(string $dir)
         }
     }
     return null;
-}
-
-function chat_redact(string $text): string
-{
-    $text = preg_replace('/\S+@\S+/u', '[email]', $text) ?? '';
-    return preg_replace('/\+?\d(?:[\s().-]*\d){6,}/u', '[number]', $text) ?? '';
-}
-
-/** Drops unanswered questions older than 30 days, and adds one when given. */
-function chat_unanswered(string $dir, ?string $question, int $now): void
-{
-    $file = @fopen($dir . '/unanswered.jsonl', 'c+');
-    if (!$file || !flock($file, LOCK_EX)) {
-        return;
-    }
-    $oldest = gmdate('c', $now - CHAT_KEEP_DAYS * 86400);
-    $lines = array_filter(explode("\n", (string)stream_get_contents($file)),
-        fn($line) => (json_decode($line, true)['at'] ?? '') >= $oldest);
-    if ($question !== null) {
-        $lines[] = json_encode(['at' => gmdate('c', $now), 'question' => chat_redact($question)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-    }
-    rewind($file);
-    ftruncate($file, 0);
-    fwrite($file, $lines ? implode("\n", array_slice($lines, -1000)) . "\n" : '');
-    fclose($file);
 }

@@ -111,7 +111,8 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/builds/orange-pi-home-server/index.html` | 168 | Orange Pi Zero 3 Home Server: 4 Jobs on One Board | GenSan |
 | `html/builds/petg-enclosures/index.html` | 186 | Custom PETG Enclosures &amp; Rack Trays | GenSan Build Log |
 | `html/builds/solar-inverter-cooling-dashboard/index.html` | 204 | Solar Inverter Cooling Dashboard | GenSan Build Log |
-| `html/chat/ask.php` | 101 |  |
+| `html/chat/ask.php` | 102 |  |
+| `html/chat/learn.php` | 52 |  |
 | `html/demos/index.html` | 157 | Live Demos: Solar, Backup Internet, Guest Wi-Fi | Rey Donesa |
 | `html/dns/dns.js` | 161 |  |
 | `html/dns/index.html` | 193 | DNS &amp; Connection Cache Reset | Rey Maurice Donesa |
@@ -140,8 +141,10 @@ Feature-level map: `docs/CODEMAP.md`.
 | `html/services/iot-automation/index.html` | 156 | Offline-First IoT &amp; Home Automation in GenSan | Rey Done |
 | `html/services/mikrotik-network/index.html` | 167 | MikroTik Network Setup &amp; Hotspots in GenSan | Rey Donesa |
 | `html/services/solar-automation/index.html` | 172 | Solar Automation &amp; Monitoring in GenSan | Rey Donesa |
-| `lib/chat_ai.php` | 168 |  |
-| `lib/chat_limits.php` | 99 |  |
+| `lib/chat_ai.php` | 130 |  |
+| `lib/chat_guard.php` | 74 |  |
+| `lib/chat_learn.php` | 85 |  |
+| `lib/chat_limits.php` | 73 |  |
 | `lib/env.php` | 27 |  |
 | `lib/opi.php` | 24 |  |
 | `lib/quote_store.php` | 72 |  |
@@ -162,20 +165,27 @@ Feature-level map: `docs/CODEMAP.md`.
 | `movies/player/index.html` | 119 | Playing Media - RM Movies |
 | `tests/chat-facts.test.js` | 7 |  |
 | `tests/chat-match.test.js` | 47 |  |
-| `tests/chat_ai_test.php` | 94 |  |
+| `tests/chat_ai_test.php` | 111 |  |
 | `tests/hotspot-demo-model.test.js` | 53 |  |
 | `tests/quote_store_test.php` | 35 |  |
 | `tests/solar-demo-model.test.js` | 68 |  |
 | `tests/voucher_files_test.php` | 61 |  |
 
 
-## html/chat/ask.php (101 lines)
+## html/chat/ask.php (102 lines)
 
 **Functions**
 
 - 14 `respond()`
 - 20 `fallback()`
-- 41 `human_check()`
+- 42 `human_check()`
+
+
+## html/chat/learn.php (52 lines)
+
+**Functions**
+
+- 15 `respond()`
 
 
 ## html/quote/submit.php (175 lines)
@@ -194,31 +204,48 @@ Feature-level map: `docs/CODEMAP.md`.
 - 28 `write_json()`
 
 
-## lib/chat_ai.php (168 lines)
+## lib/chat_ai.php (130 lines)
 
 **Functions**
 
-- 12 `chat_facts()`
-- 18 `chat_body()`
-- 56 `chat_request()`
-- 71 `chat_call()`
-- 78 `chat_read()`
-- 101 `chat_numbers()`
-- 108 `chat_guard()`
-- 146 `chat_result()`
+- 14 `chat_facts()`
+- 20 `chat_body()`
+- 58 `chat_request()`
+- 73 `chat_call()`
+- 80 `chat_read()`
+- 104 `chat_result()`
 
 
-## lib/chat_limits.php (99 lines)
+## lib/chat_guard.php (74 lines)
 
 **Functions**
 
-- 13 `chat_pass_make()`
-- 19 `chat_pass_ok()`
-- 27 `chat_visitor()`
-- 37 `chat_count()`
-- 64 `chat_place()`
-- 75 `chat_redact()`
-- 82 `chat_unanswered()`
+- 9 `chat_numbers()`
+- 16 `chat_owner_said()`
+- 28 `chat_guard()`
+
+
+## lib/chat_learn.php (85 lines)
+
+**Functions**
+
+- 12 `chat_redact()`
+- 19 `chat_log()`
+- 43 `chat_logged()`
+- 51 `chat_taught_check()`
+- 70 `chat_taught()`
+- 76 `chat_taught_save()`
+
+
+## lib/chat_limits.php (73 lines)
+
+**Functions**
+
+- 12 `chat_pass_make()`
+- 18 `chat_pass_ok()`
+- 26 `chat_visitor()`
+- 36 `chat_count()`
+- 63 `chat_place()`
 
 
 ## lib/env.php (27 lines)
@@ -264,11 +291,11 @@ Feature-level map: `docs/CODEMAP.md`.
 - 53 `voucher_write()`
 
 
-## tests/chat_ai_test.php (94 lines)
+## tests/chat_ai_test.php (111 lines)
 
 **Functions**
 
-- 8 `check()`
+- 9 `check()`
 
 
 ## tests/quote_store_test.php (35 lines)

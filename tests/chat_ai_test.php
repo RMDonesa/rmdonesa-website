@@ -2,6 +2,7 @@
 // Run: php tests/chat_ai_test.php   (a stand-in answers instead of Claude; nothing leaves the machine)
 require __DIR__ . '/../lib/chat_ai.php';
 require __DIR__ . '/../lib/chat_limits.php';
+require __DIR__ . '/../lib/chat_learn.php';
 ini_set('error_log', '/dev/null');
 
 $fails = 0;
@@ -42,6 +43,8 @@ check('a number from another topic does not count', $r['status'] === 'unsure');
 $r = chat_result(['status' => 'answer', 'topics' => ['warranty'], 'reply' => 'It has a 3-month warranty. Rey replies from 9 AM.'], $facts, '');
 check('a number from its own topic, and the reply hours, do', $r['status'] === 'answer');
 
+$r = chat_result(['status' => 'wifi_help', 'topics' => [], 'reply' => 'Nahulog ang imong piso?'], $facts, 'nihulog ko ug piso');
+check('pisowifi reply may name the coin', $r['status'] === 'wifi_help');
 $paid = fn(string $status, string $said) => chat_result(['status' => $status, 'topics' => [], 'reply' => 'Tell them you paid 10 pesos.'], $facts, $said)['status'];
 check('pisowifi reply may repeat the amount paid, others may not', $paid('wifi_help', 'nagbayad ako 10 pesos') === 'wifi_help'
     && $paid('wifi_help', 'no code') === 'unsure' && $paid('answer', '10 pesos') === 'unsure');
@@ -63,14 +66,28 @@ check('two at once, not three', $p1 && $p2 && chat_place($dir) === null);
 fclose($p1);
 check('a finished answer frees its place', chat_place($dir) !== null);
 
-chat_unanswered($dir, 'old', 1000);
-chat_unanswered($dir, 'call me 0917 123 4567 or a@b.com about 24V', 1000 + 31 * 86400);
-$kept = file_get_contents("$dir/unanswered.jsonl");
-check('old question dropped, contact details removed', !str_contains($kept, 'old') && !str_contains($kept, '4567')
+$said = fn(string $q) => ['question' => $q, 'status' => 'unsure', 'reply' => ''];
+chat_log($dir, $said('old'), 1000);
+chat_log($dir, $said('call me 0917 123 4567 or a@b.com about 24V'), 1000 + 31 * 86400);
+$kept = file_get_contents("$dir/chats.jsonl");
+check('old chat dropped, contact details removed', !str_contains($kept, 'old') && !str_contains($kept, '4567')
     && !str_contains($kept, 'a@b.com') && str_contains($kept, '24V'));
+check('the hub gets id, time, question, status and reply', array_keys(chat_logged($dir, 1000 + 31 * 86400)[0]) === ['id', 'at', 'question', 'status', 'reply']);
+check('the list empties without new chats', chat_logged($dir, 1000 + 90 * 86400) === []);
 
-chat_unanswered($dir, null, 1000 + 90 * 86400);
-check('the list empties without new questions', trim(file_get_contents("$dir/unanswered.jsonl")) === '');
+$mine = [['id' => 1, 'question' => 'GCash? Is it 9000?', 'answer' => 'Yes, GCash is OK. A name tag is ₱80, 10% off for 5 or more, ready in two days.']];
+$own = chat_taught_check($mine);
+check('answers from the hub are saved and read back', chat_taught_save($dir, $own) && chat_taught($dir) === $own && $own[0]['id'] === 'own-1');
+check('a list that is not in order is refused', chat_taught_check('x') === null && chat_taught_check([['id' => 1, 'question' => '', 'answer' => 'a']]) === null
+    && chat_taught_check([['id' => '1', 'question' => 'q', 'answer' => 'a']]) === null && chat_taught_check([]) === []);
+$with = fn(string $r, string $q = '') => chat_guard($r, $own, $q);
+check('what the owner wrote may be said', $with('Yes, GCash is OK.', 'gcash?') === '' && $with('A name tag is ₱80, 10% off for 5 or more.') === '' && $with('Ready in two days.') === '');
+check('nothing beyond it', $with('A name tag is ₱90.') === 'money' && $with('It is ₱9000.', 'is it 9000') === 'money' && $with('Yes, PayPal too.') === 'payment'
+    && $with('Yes, that works.', 'credit card?') === 'payment' && $with('Ready in three days.') === 'time' && $with('We refund you.') === 'promise');
+$r = chat_result(['status' => 'answer', 'topics' => [], 'reply' => 'Yes, GCash is OK.'], [...$own, ...$facts], 'gcash?');
+check('and only when the reply names that answer', $r['status'] === 'unsure' && $r['why'] === 'payment');
+$r = chat_result(['status' => 'answer', 'topics' => ['own-1', 'payment'], 'reply' => 'Yes, GCash is OK.'], [...$own, ...$facts], 'gcash?');
+check('the page gets only its own topics', $r['topics'] === ['payment'] && $r['used'] === ['own-1', 'payment']);
 
 // A stand-in for Claude on this machine
 $fake = "$dir/fake.php";
